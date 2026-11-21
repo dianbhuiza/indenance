@@ -5,6 +5,8 @@ import {
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type {
+  Account,
+  Category,
   Loan,
   LoanInstallment,
   PlannedTransaction,
@@ -30,8 +32,8 @@ const LOAN_INCLUDE = {
 } as const;
 
 type LoanWithRelations = Loan & {
-  account?: unknown;
-  category?: unknown;
+  account: Account;
+  category: Category | null;
   installmentRecords: LoanInstallment[];
   plannedTransaction: PlannedTransaction | null;
 };

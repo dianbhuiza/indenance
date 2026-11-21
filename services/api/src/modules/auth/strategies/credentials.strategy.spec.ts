@@ -60,7 +60,6 @@ describe('CredentialsStrategy', () => {
         providerAccountId: 'juan@example.com',
         password: 'hashed-password',
       },
-      select: { id: true, provider: true },
     });
     expect(result).toEqual({ id: 'method-1', provider: 'credentials' });
   });

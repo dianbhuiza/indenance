@@ -9,9 +9,13 @@ import {
   Post,
   Request,
 } from '@nestjs/common';
-import type { Budget } from '../../generated/prisma/client';
+import type {
+  BudgetResponse,
+  BudgetWithUsageResponse,
+  ServiceResponse,
+} from '@indenance/contracts';
 import type { AuthenticatedRequest } from '../auth/guards/auth.guard';
-import { BudgetsService, type BudgetWithUsage } from './budgets.service';
+import { BudgetsService } from './budgets.service';
 import { CreateBudgetDto } from './dto/create-budget.dto';
 import { UpdateBudgetDto } from './dto/update-budget.dto';
 
@@ -23,14 +27,14 @@ export class BudgetsController {
   create(
     @Request() request: AuthenticatedRequest,
     @Body() dto: CreateBudgetDto,
-  ): Promise<Budget> {
+  ): Promise<ServiceResponse<BudgetResponse>> {
     return this.budgetsService.create(request.user.tenantId, dto);
   }
 
   @Get()
   findAll(
     @Request() request: AuthenticatedRequest,
-  ): Promise<BudgetWithUsage[]> {
+  ): Promise<ServiceResponse<BudgetWithUsageResponse[]>> {
     return this.budgetsService.findAll(request.user.tenantId);
   }
 
@@ -38,7 +42,7 @@ export class BudgetsController {
   findOne(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<BudgetWithUsage> {
+  ): Promise<ServiceResponse<BudgetWithUsageResponse>> {
     return this.budgetsService.findOne(request.user.tenantId, id);
   }
 
@@ -47,7 +51,7 @@ export class BudgetsController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateBudgetDto,
-  ): Promise<Budget> {
+  ): Promise<ServiceResponse<BudgetResponse>> {
     return this.budgetsService.update(request.user.tenantId, id, dto);
   }
 
@@ -55,7 +59,7 @@ export class BudgetsController {
   remove(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<Budget> {
+  ): Promise<ServiceResponse<BudgetResponse>> {
     return this.budgetsService.remove(request.user.tenantId, id);
   }
 }

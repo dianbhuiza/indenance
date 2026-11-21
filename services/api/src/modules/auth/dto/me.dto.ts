@@ -1,7 +1,8 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsOptional, IsString, MaxLength } from 'class-validator';
+import type { AsDto, UpdateMePayload } from '@indenance/contracts';
 
-export class UpdateMeDto {
+export class UpdateMeDto implements AsDto<UpdateMePayload> {
   @ApiPropertyOptional({ example: 'Juan Pérez' })
   @IsOptional()
   @IsString()

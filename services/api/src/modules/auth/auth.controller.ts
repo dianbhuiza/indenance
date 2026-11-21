@@ -18,6 +18,14 @@ import type {
   Response,
 } from 'express';
 import { AppConfig } from '../../config/app.config';
+import type {
+  MessageResponse,
+  ProfileResponse,
+  RegisterResponse,
+  ServiceResponse,
+  SessionResponse,
+  SessionWithRefreshResponse,
+} from '@indenance/contracts';
 import { AuthService } from './auth.service';
 import { LoginDto, RegisterDto, VerifyEmailDto } from './dto/register.dto';
 import { RefreshTokenDto } from './dto/refresh.dto';
@@ -100,29 +108,36 @@ export class AuthController {
     return token;
   }
 
-  private sessionResponse<T extends { refreshToken: string }>(
+  private sessionResponse(
     req: ExpressRequest,
-    session: T,
-  ) {
+    session: ServiceResponse<SessionWithRefreshResponse>,
+  ): ServiceResponse<SessionResponse> {
     if (isNativeClient(req)) return session;
     const { refreshToken: _refreshToken, ...rest } = session;
     return rest;
   }
 
   @Get('me')
-  me(@Req() req: AuthenticatedRequest) {
+  me(
+    @Req() req: AuthenticatedRequest,
+  ): Promise<ServiceResponse<ProfileResponse>> {
     return this.authService.me(req.user.userId);
   }
 
   @Patch('me')
-  updateMe(@Req() req: AuthenticatedRequest, @Body() dto: UpdateMeDto) {
+  updateMe(
+    @Req() req: AuthenticatedRequest,
+    @Body() dto: UpdateMeDto,
+  ): Promise<ServiceResponse<ProfileResponse>> {
     return this.authService.updateMe(req.user.userId, dto);
   }
 
   @Public()
   @Post('register')
   @Throttle({ default: { limit: 10, ttl: 60000 } })
-  register(@Body() dto: RegisterDto) {
+  register(
+    @Body() dto: RegisterDto,
+  ): Promise<ServiceResponse<RegisterResponse>> {
     return this.authService.register(dto);
   }
 
@@ -132,7 +147,7 @@ export class AuthController {
     @Body() dto: VerifyEmailDto,
     @Req() req: ExpressRequest,
     @Res({ passthrough: true }) res: Response,
-  ) {
+  ): Promise<ServiceResponse<SessionResponse>> {
     const session = await this.authService.verifyEmail(dto.token);
     this.setRefreshCookie(res, session.refreshToken);
     return this.sessionResponse(req, session);
@@ -145,7 +160,7 @@ export class AuthController {
     @Body() dto: LoginDto,
     @Req() req: ExpressRequest,
     @Res({ passthrough: true }) res: Response,
-  ) {
+  ): Promise<ServiceResponse<SessionResponse>> {
     const session = await this.authService.login(dto);
     this.setRefreshCookie(res, session.refreshToken);
     return this.sessionResponse(req, session);
@@ -158,7 +173,7 @@ export class AuthController {
     @Req() req: ExpressRequest,
     @Body() body: RefreshTokenDto,
     @Res({ passthrough: true }) res: Response,
-  ) {
+  ): Promise<ServiceResponse<SessionResponse>> {
     const token = this.refreshTokenFromRequest(req, body);
     const session = await this.authService.refresh(token);
     this.setRefreshCookie(res, session.refreshToken);
@@ -170,7 +185,7 @@ export class AuthController {
     @Req() req: ExpressRequest,
     @Body() body: RefreshTokenDto,
     @Res({ passthrough: true }) res: Response,
-  ) {
+  ): Promise<MessageResponse> {
     const token = this.readRefreshToken(req, body);
     if (token) await this.authService.logout(token);
     this.clearRefreshCookie(res);
@@ -180,7 +195,9 @@ export class AuthController {
   @Public()
   @Post('forgot-password')
   @Throttle({ default: { limit: 5, ttl: 60000 } })
-  async forgotPassword(@Body() dto: RequestPasswordResetDto) {
+  async forgotPassword(
+    @Body() dto: RequestPasswordResetDto,
+  ): Promise<MessageResponse> {
     await this.authService.requestPasswordReset(dto.email);
     return {
       message:
@@ -191,7 +208,7 @@ export class AuthController {
   @Public()
   @Post('reset-password')
   @Throttle({ default: { limit: 10, ttl: 60000 } })
-  resetPassword(@Body() dto: ResetPasswordDto) {
+  resetPassword(@Body() dto: ResetPasswordDto): Promise<MessageResponse> {
     return this.authService.resetPassword(dto.token, dto.newPassword);
   }
 
@@ -204,9 +221,9 @@ export class AuthController {
   @Get('google/callback')
   @UseGuards(PassportProtector(GOOGLE_PROVIDER))
   async googleCallback(
-    @Req() req: { user: OAuthProfile },
+    @Req() req: ExpressRequest & { user: OAuthProfile },
     @Res() res: Response,
-  ) {
+  ): Promise<void | ServiceResponse<SessionResponse>> {
     const session = await this.authService.oauthLogin(req.user);
     this.setRefreshCookie(res, session.refreshToken);
 
@@ -216,7 +233,6 @@ export class AuthController {
         `${frontendUrl}/auth/callback?token=${encodeURIComponent(session.accessToken)}`,
       );
     }
-    const { refreshToken: _refreshToken, ...rest } = session;
-    return rest;
+    return this.sessionResponse(req, session);
   }
 }

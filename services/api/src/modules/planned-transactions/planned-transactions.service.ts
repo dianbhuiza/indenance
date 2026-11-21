@@ -4,10 +4,12 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type {
+  Account,
+  Category,
   Interval,
-  Prisma,
   PlannedTransaction,
   PlannedTransactionStatus,
+  Prisma,
 } from '../../generated/prisma/client';
 import { assertTenant } from '../shared/assert-tenant';
 import { assertCategoryBelongsToTenant } from '../shared/assert-category';
@@ -15,6 +17,11 @@ import { PrismaService } from '../prisma/prisma.service';
 import { TransactionContextService } from '../shared/transaction-context/transaction-context.service';
 import { CreatePlannedTransactionDto } from './dto/create-planned-transaction.dto';
 import { UpdatePlannedTransactionDto } from './dto/update-planned-transaction.dto';
+
+type PlannedTransactionWithRelations = PlannedTransaction & {
+  account: Account;
+  category: Category | null;
+};
 
 @Injectable()
 export class PlannedTransactionsService {
@@ -82,7 +89,7 @@ export class PlannedTransactionsService {
     userId: string,
     tenantId: string | null,
     status?: string,
-  ): Promise<PlannedTransaction[]> {
+  ): Promise<PlannedTransactionWithRelations[]> {
     assertTenant(tenantId);
     const validStatuses = ['ACTIVE', 'COMPLETED'];
     if (status && !validStatuses.includes(status)) {

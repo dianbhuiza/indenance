@@ -17,10 +17,13 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@indenance/contracts": "workspace:*",
     "axios": "^1.20.0",
+    "colord": "^2.11.0",
     "zod": "^3.25.76",
     "zustand": "^5.0.15"
   },

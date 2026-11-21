@@ -7,7 +7,11 @@ import {
   Query,
   Request,
 } from '@nestjs/common';
-import { PlannedTransactionAlert } from '../../generated/prisma/client';
+import type {
+  PlannedTransactionAlertResponse,
+  PlannedTransactionAlertWithRelationsResponse,
+  ServiceResponse,
+} from '@indenance/contracts';
 import type { AuthenticatedRequest } from '../auth/guards/auth.guard';
 import { PlannedTransactionAlertsService } from './planned-transaction-alerts.service';
 
@@ -21,7 +25,7 @@ export class PlannedTransactionAlertsController {
   findAll(
     @Request() request: AuthenticatedRequest,
     @Query('status') status?: string,
-  ): Promise<PlannedTransactionAlert[]> {
+  ): Promise<ServiceResponse<PlannedTransactionAlertWithRelationsResponse[]>> {
     return this.alertsService.findAll(
       request.user.userId,
       request.user.tenantId,
@@ -33,7 +37,7 @@ export class PlannedTransactionAlertsController {
   approve(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<PlannedTransactionAlert> {
+  ): Promise<ServiceResponse<PlannedTransactionAlertResponse>> {
     return this.alertsService.approve(
       request.user.userId,
       request.user.tenantId,
@@ -45,7 +49,7 @@ export class PlannedTransactionAlertsController {
   reject(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<PlannedTransactionAlert> {
+  ): Promise<ServiceResponse<PlannedTransactionAlertResponse>> {
     return this.alertsService.reject(
       request.user.userId,
       request.user.tenantId,

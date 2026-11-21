@@ -12,3 +12,4 @@ export { RadioGroup } from './radio-group';
 export { Field } from './field';
 export { Popover } from './popover';
 export { Accordion } from './accordion';
+export { CategoryIcon } from './category-icon';

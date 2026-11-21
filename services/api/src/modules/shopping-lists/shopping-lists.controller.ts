@@ -11,9 +11,11 @@ import {
   Request,
 } from '@nestjs/common';
 import type {
-  ShoppingList,
-  ShoppingListItem,
-} from '../../generated/prisma/client';
+  ServiceResponse,
+  ShoppingListItemResponse,
+  ShoppingListResponse,
+  ShoppingListWithItemsResponse,
+} from '@indenance/contracts';
 import type { AuthenticatedRequest } from '../auth/guards/auth.guard';
 import { CreateShoppingListItemDto } from './dto/create-shopping-list-item.dto';
 import { CreateShoppingListDto } from './dto/create-shopping-list.dto';
@@ -30,7 +32,7 @@ export class ShoppingListsController {
   create(
     @Request() request: AuthenticatedRequest,
     @Body() dto: CreateShoppingListDto,
-  ): Promise<ShoppingList> {
+  ): Promise<ServiceResponse<ShoppingListWithItemsResponse>> {
     return this.shoppingListsService.create(
       request.user.userId,
       request.user.tenantId,
@@ -42,7 +44,7 @@ export class ShoppingListsController {
   findAll(
     @Request() request: AuthenticatedRequest,
     @Query('status') status?: string,
-  ): Promise<ShoppingList[]> {
+  ): Promise<ServiceResponse<ShoppingListWithItemsResponse[]>> {
     return this.shoppingListsService.findAll(request.user.tenantId, status);
   }
 
@@ -50,7 +52,7 @@ export class ShoppingListsController {
   findOne(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<ShoppingList & { items: ShoppingListItem[] }> {
+  ): Promise<ServiceResponse<ShoppingListWithItemsResponse>> {
     return this.shoppingListsService.findOne(request.user.tenantId, id);
   }
 
@@ -59,7 +61,7 @@ export class ShoppingListsController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateShoppingListDto,
-  ): Promise<ShoppingList> {
+  ): Promise<ServiceResponse<ShoppingListWithItemsResponse>> {
     return this.shoppingListsService.update(request.user.tenantId, id, dto);
   }
 
@@ -67,7 +69,7 @@ export class ShoppingListsController {
   softDelete(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<ShoppingList> {
+  ): Promise<ServiceResponse<ShoppingListResponse>> {
     return this.shoppingListsService.softDelete(request.user.tenantId, id);
   }
 
@@ -75,7 +77,7 @@ export class ShoppingListsController {
   remove(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<ShoppingList> {
+  ): Promise<ServiceResponse<ShoppingListWithItemsResponse>> {
     return this.shoppingListsService.remove(request.user.tenantId, id);
   }
 
@@ -84,7 +86,7 @@ export class ShoppingListsController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: CreateShoppingListItemDto,
-  ): Promise<ShoppingListItem> {
+  ): Promise<ServiceResponse<ShoppingListItemResponse>> {
     return this.shoppingListsService.addItem(request.user.tenantId, id, dto);
   }
 
@@ -94,7 +96,7 @@ export class ShoppingListsController {
     @Param('id', ParseUUIDPipe) id: string,
     @Param('itemId', ParseUUIDPipe) itemId: string,
     @Body() dto: UpdateShoppingListItemDto,
-  ): Promise<ShoppingListItem> {
+  ): Promise<ServiceResponse<ShoppingListItemResponse>> {
     return this.shoppingListsService.updateItem(
       request.user.tenantId,
       id,
@@ -108,7 +110,7 @@ export class ShoppingListsController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Param('itemId', ParseUUIDPipe) itemId: string,
-  ): Promise<ShoppingListItem> {
+  ): Promise<ServiceResponse<ShoppingListItemResponse>> {
     return this.shoppingListsService.removeItem(
       request.user.tenantId,
       id,
@@ -121,7 +123,7 @@ export class ShoppingListsController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: PurchaseShoppingListDto,
-  ): Promise<ShoppingList & { items: ShoppingListItem[] }> {
+  ): Promise<ServiceResponse<ShoppingListWithItemsResponse>> {
     return this.shoppingListsService.purchase(
       request.user.userId,
       request.user.tenantId,

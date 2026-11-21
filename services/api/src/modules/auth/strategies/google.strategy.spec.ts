@@ -82,7 +82,6 @@ describe('GoogleStrategy', () => {
         provider: 'google',
         providerAccountId: 'google-sub-1',
       },
-      select: { id: true, provider: true },
     });
     expect(result).toEqual({ id: 'method-1', provider: 'google' });
   });

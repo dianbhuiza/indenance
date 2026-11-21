@@ -1,5 +1,6 @@
-import { useTransactionsQuery, getCategoryIcon, UNASSIGNED_CATEGORY, formatAmount, formatDayMonth } from '@indenance/core';
+import { useTransactionsQuery, UNASSIGNED_CATEGORY, formatAmount, formatDayMonth } from '@indenance/core';
 import { ArrowRight } from 'lucide-react';
+import { CategoryIcon } from '../ui/category-icon';
 
 export function RecentTransactions() {
   const { transactions } = useTransactionsQuery();
@@ -29,15 +30,16 @@ export function RecentTransactions() {
 
       <div className="space-y-1">
         {recent.map((tx, i) => {
-          const icon = getCategoryIcon(tx.category?.name);
           return (
             <div
               key={tx.id}
               className={`flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-surface-raised stagger-${i + 1} animate-fade-in`}
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-raised text-lg">
-                {icon}
-              </div>
+              <CategoryIcon
+                icon={tx.category?.icon}
+                color={tx.category?.color}
+                className="h-10 w-10 shrink-0"
+              />
               <div className="flex-1 min-w-0">
                 <p className="truncate text-sm font-medium text-text">
                   {tx.category?.name ?? UNASSIGNED_CATEGORY}

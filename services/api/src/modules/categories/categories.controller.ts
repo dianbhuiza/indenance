@@ -1,5 +1,5 @@
 import { Controller, Get, Request } from '@nestjs/common';
-import { Category } from '../../generated/prisma/client';
+import type { CategoryResponse, ServiceResponse } from '@indenance/contracts';
 import type { AuthenticatedRequest } from '../auth/guards/auth.guard';
 import { CategoriesService } from './categories.service';
 
@@ -8,7 +8,9 @@ export class CategoriesController {
   constructor(private readonly categoriesService: CategoriesService) {}
 
   @Get()
-  findAll(@Request() request: AuthenticatedRequest): Promise<Category[]> {
+  findAll(
+    @Request() request: AuthenticatedRequest,
+  ): Promise<ServiceResponse<CategoryResponse[]>> {
     return this.categoriesService.findAll(request.user.tenantId);
   }
 }

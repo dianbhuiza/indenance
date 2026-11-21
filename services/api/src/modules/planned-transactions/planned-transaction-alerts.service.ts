@@ -5,6 +5,9 @@ import {
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type {
+  Account,
+  Category,
+  PlannedTransaction,
   PlannedTransactionAlert,
   PlannedTransactionAlertStatus,
   Prisma,
@@ -18,6 +21,13 @@ import {
   type TransactionRequestedPayload,
 } from '../transactions/events/transaction-requested.event';
 
+type PlannedTransactionAlertWithRelations = PlannedTransactionAlert & {
+  account: Account;
+  category: Category | null;
+  plannedTransaction: PlannedTransaction;
+  transaction: Transaction | null;
+};
+
 @Injectable()
 export class PlannedTransactionAlertsService {
   constructor(
@@ -30,7 +40,7 @@ export class PlannedTransactionAlertsService {
     userId: string,
     tenantId: string | null,
     status?: string,
-  ): Promise<PlannedTransactionAlert[]> {
+  ): Promise<PlannedTransactionAlertWithRelations[]> {
     assertTenant(tenantId);
     const validStatuses = ['PENDING', 'APPROVED', 'REJECTED'];
     if (status && !validStatuses.includes(status)) {

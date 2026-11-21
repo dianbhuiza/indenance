@@ -6,8 +6,14 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import type {
+  AsDto,
+  LoginPayload,
+  RegisterPayload,
+  VerifyEmailPayload,
+} from '@indenance/contracts';
 
-export class LoginDto {
+export class LoginDto implements AsDto<LoginPayload> {
   @ApiProperty({ example: 'juan@example.com' })
   @IsEmail()
   email!: string;
@@ -18,7 +24,7 @@ export class LoginDto {
   password!: string;
 }
 
-export class RegisterDto {
+export class RegisterDto implements AsDto<RegisterPayload> {
   @ApiProperty({ example: 'juan@example.com' })
   @IsEmail()
   email!: string;
@@ -42,7 +48,7 @@ export class RegisterDto {
   phone?: string;
 }
 
-export class VerifyEmailDto {
+export class VerifyEmailDto implements AsDto<VerifyEmailPayload> {
   @ApiProperty({
     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
   })

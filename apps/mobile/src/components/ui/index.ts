@@ -1,6 +1,7 @@
 export { Badge, Card, EmptyState, Spinner } from './card';
 export { Button } from './button';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './button';
+export { CategoryIcon } from './category-icon';
 export { DateField } from './date-field';
 export { Dialog, DialogHeader } from './dialog';
 export type { IconType } from './dialog';

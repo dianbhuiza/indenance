@@ -6,9 +6,10 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import type { AsDto, UpdateAccountPayload } from '@indenance/contracts';
 
-export class UpdateAccountDto {
-  @ApiPropertyOptional({ example: 'Tarjeta de crédito' })
+export class UpdateAccountDto implements AsDto<UpdateAccountPayload> {
+  @ApiPropertyOptional({ example: 'Tarjeta de cr\u00e9dito' })
   @IsOptional()
   @IsString()
   @MinLength(1)

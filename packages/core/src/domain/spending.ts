@@ -1,6 +1,6 @@
 import type { CategorySpending, MonthlySpending, Transaction } from '../types';
 import { getMonthKey, getMonthLabel } from './dates';
-import { getCategoryColor, UNASSIGNED_CATEGORY } from './category-meta';
+import { CATEGORY_FALLBACK_COLOR, UNASSIGNED_CATEGORY } from './category-meta';
 
 const MONTH_WINDOW = [2, 1, 0];
 
@@ -37,17 +37,20 @@ export function computeCategorySpending(
   const total = expenses.reduce((sum, t) => sum + t.amount, 0);
   if (total === 0) return [];
 
-  const grouped = new Map<string, number>();
+  const grouped = new Map<string, { amount: number; color: string }>();
   for (const t of expenses) {
-    const category = t.category?.name ?? UNASSIGNED_CATEGORY;
-    grouped.set(category, (grouped.get(category) ?? 0) + t.amount);
+    const name = t.category?.name ?? UNASSIGNED_CATEGORY;
+    const color = t.category?.color ?? CATEGORY_FALLBACK_COLOR;
+    const entry = grouped.get(name);
+    if (entry) entry.amount += t.amount;
+    else grouped.set(name, { amount: t.amount, color });
   }
 
   return Array.from(grouped.entries())
-    .map(([category, amount]) => ({
+    .map(([category, { amount, color }]) => ({
       category,
       amount,
-      color: getCategoryColor(category),
+      color,
       percentage: Math.round((amount / total) * 1000) / 10,
     }))
     .sort((a, b) => b.amount - a.amount);

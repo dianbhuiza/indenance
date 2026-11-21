@@ -8,7 +8,16 @@ import {
 } from '@nestjs/common';
 import { JwtService, JwtSignOptions } from '@nestjs/jwt';
 import { AppConfig } from '../../config/app.config';
-import { Tenant, User } from '../../generated/prisma/client';
+import type {
+  AuthMethodResponse,
+  AuthUserResponse,
+  MessageResponse,
+  ProfileResponse,
+  RegisterResponse,
+  ServiceResponse,
+  SessionWithRefreshResponse,
+} from '@indenance/contracts';
+import { AuthMethod, Tenant, User } from '../../generated/prisma/client';
 import { MailService } from '../mail/mail.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { TenantsService } from '../tenants/tenants.service';
@@ -123,13 +132,16 @@ export class AuthService {
     return this.usersService.update(user.id, { role: 'ADMIN' });
   }
 
-  async me(userId: string) {
+  async me(userId: string): Promise<ServiceResponse<ProfileResponse>> {
     const user = await this.usersService.findOne(userId);
     const tenant = await this.tenantsService.findByUserId(userId);
     return this.toProfile(user, tenant);
   }
 
-  async updateMe(userId: string, dto: UpdateMeDto) {
+  async updateMe(
+    userId: string,
+    dto: UpdateMeDto,
+  ): Promise<ServiceResponse<ProfileResponse>> {
     const user = await this.usersService.update(userId, {
       ...(dto.name !== undefined && { name: dto.name }),
       ...(dto.phone !== undefined && { phone: dto.phone }),
@@ -138,7 +150,10 @@ export class AuthService {
     return this.toProfile(user, tenant);
   }
 
-  private toProfile(user: User, tenant: Tenant | null) {
+  private toProfile(
+    user: User,
+    tenant: Tenant | null,
+  ): ServiceResponse<ProfileResponse> {
     return {
       id: user.id,
       email: user.email,
@@ -150,7 +165,31 @@ export class AuthService {
     };
   }
 
-  async register(dto: RegisterDto) {
+  private toAuthUser(user: User): ServiceResponse<AuthUserResponse> {
+    return {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      phone: user.phone,
+      emailVerifiedAt: user.emailVerifiedAt,
+      role: user.role,
+      tenantId: user.tenantId,
+    };
+  }
+
+  private toAuthMethod(
+    authMethod: AuthMethod,
+  ): ServiceResponse<AuthMethodResponse> {
+    return {
+      id: authMethod.id,
+      userId: authMethod.userId,
+      provider: authMethod.provider,
+      providerAccountId: authMethod.providerAccountId,
+      createdAt: authMethod.createdAt,
+    };
+  }
+
+  async register(dto: RegisterDto): Promise<ServiceResponse<RegisterResponse>> {
     const existing = await this.usersService.findByEmail(dto.email);
     if (existing) throw new ConflictException('Email already registered');
 
@@ -203,10 +242,16 @@ export class AuthService {
       ),
     );
 
-    return { user, tenant, authMethod };
+    return {
+      user: this.toAuthUser(user),
+      tenant,
+      authMethod: this.toAuthMethod(authMethod),
+    };
   }
 
-  async verifyEmail(token: string) {
+  async verifyEmail(
+    token: string,
+  ): Promise<ServiceResponse<SessionWithRefreshResponse>> {
     let payload: { sub?: string; purpose?: string };
     try {
       payload = await this.jwtService.verifyAsync<{
@@ -231,10 +276,12 @@ export class AuthService {
       provider: CREDENTIALS_PROVIDER,
     });
 
-    return { user: promoted, ...session };
+    return { user: this.toAuthUser(promoted), ...session };
   }
 
-  async login(dto: LoginDto) {
+  async login(
+    dto: LoginDto,
+  ): Promise<ServiceResponse<SessionWithRefreshResponse>> {
     const strategy = this.getStrategy(CREDENTIALS_PROVIDER);
     if (strategy.flow !== 'credentials')
       throw new UnauthorizedException('Unsupported auth flow');
@@ -263,10 +310,12 @@ export class AuthService {
       provider: result.provider,
     });
 
-    return { user: promoted, ...session };
+    return { user: this.toAuthUser(promoted), ...session };
   }
 
-  async oauthLogin(dto: OAuthProfile) {
+  async oauthLogin(
+    dto: OAuthProfile,
+  ): Promise<ServiceResponse<SessionWithRefreshResponse & { isNew: boolean }>> {
     const strategy = this.getStrategy(dto.provider);
 
     const existing = await strategy.findMethod(dto.providerAccountId);
@@ -281,7 +330,7 @@ export class AuthService {
         id: user.id,
         provider: dto.provider,
       });
-      return { user, isNew: false, ...session };
+      return { user: this.toAuthUser(user), isNew: false, ...session };
     }
 
     const existingByEmail = dto.email
@@ -305,7 +354,7 @@ export class AuthService {
         id: user.id,
         provider: dto.provider,
       });
-      return { user, isNew: false, ...session };
+      return { user: this.toAuthUser(user), isNew: false, ...session };
     }
 
     const user = await this.prisma.$transaction(async (tx) => {
@@ -342,7 +391,7 @@ export class AuthService {
       provider: dto.provider,
     });
 
-    return { user, isNew: true, ...session };
+    return { user: this.toAuthUser(user), isNew: true, ...session };
   }
 
   async requestPasswordReset(email: string): Promise<void> {
@@ -382,7 +431,10 @@ export class AuthService {
       );
   }
 
-  async resetPassword(token: string, newPassword: string) {
+  async resetPassword(
+    token: string,
+    newPassword: string,
+  ): Promise<MessageResponse> {
     let payload: { sub?: string; purpose?: string; jti?: string };
     try {
       payload = await this.jwtService.verifyAsync<{
@@ -448,12 +500,9 @@ export class AuthService {
     return { message: 'Password updated successfully' };
   }
 
-  async refresh(refreshToken: string): Promise<{
-    user: User;
-    accessToken: string;
-    refreshToken: string;
-    tenant: Tenant | null;
-  }> {
+  async refresh(
+    refreshToken: string,
+  ): Promise<ServiceResponse<SessionWithRefreshResponse>> {
     const { userId, provider, token } =
       await this.refreshTokensService.rotate(refreshToken);
     const [user, tenant] = await Promise.all([
@@ -465,10 +514,15 @@ export class AuthService {
       provider,
       tenant?.id ?? null,
     );
-    return { user, accessToken, refreshToken: token, tenant };
+    return {
+      user: this.toAuthUser(user),
+      accessToken,
+      refreshToken: token,
+      tenant,
+    };
   }
 
-  async logout(refreshToken: string): Promise<{ message: string }> {
+  async logout(refreshToken: string): Promise<MessageResponse> {
     await this.refreshTokensService.revoke(refreshToken);
     return { message: 'Logged out successfully' };
   }

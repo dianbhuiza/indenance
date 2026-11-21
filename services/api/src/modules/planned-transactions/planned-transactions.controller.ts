@@ -10,7 +10,11 @@ import {
   Query,
   Request,
 } from '@nestjs/common';
-import { PlannedTransaction } from '../../generated/prisma/client';
+import type {
+  PlannedTransactionResponse,
+  PlannedTransactionWithRelationsResponse,
+  ServiceResponse,
+} from '@indenance/contracts';
 import type { AuthenticatedRequest } from '../auth/guards/auth.guard';
 import { CreatePlannedTransactionDto } from './dto/create-planned-transaction.dto';
 import { UpdatePlannedTransactionDto } from './dto/update-planned-transaction.dto';
@@ -26,7 +30,7 @@ export class PlannedTransactionsController {
   create(
     @Request() request: AuthenticatedRequest,
     @Body() dto: CreatePlannedTransactionDto,
-  ): Promise<PlannedTransaction> {
+  ): Promise<ServiceResponse<PlannedTransactionResponse>> {
     return this.plannedTransactionsService.create(
       request.user.userId,
       request.user.tenantId,
@@ -38,7 +42,7 @@ export class PlannedTransactionsController {
   findAll(
     @Request() request: AuthenticatedRequest,
     @Query('status') status?: string,
-  ): Promise<PlannedTransaction[]> {
+  ): Promise<ServiceResponse<PlannedTransactionWithRelationsResponse[]>> {
     return this.plannedTransactionsService.findAll(
       request.user.userId,
       request.user.tenantId,
@@ -50,7 +54,7 @@ export class PlannedTransactionsController {
   findOne(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<PlannedTransaction> {
+  ): Promise<ServiceResponse<PlannedTransactionResponse>> {
     return this.plannedTransactionsService.findOne(
       request.user.userId,
       request.user.tenantId,
@@ -63,7 +67,7 @@ export class PlannedTransactionsController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdatePlannedTransactionDto,
-  ): Promise<PlannedTransaction> {
+  ): Promise<ServiceResponse<PlannedTransactionResponse>> {
     return this.plannedTransactionsService.update(
       request.user.userId,
       request.user.tenantId,
@@ -76,7 +80,7 @@ export class PlannedTransactionsController {
   softDelete(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<PlannedTransaction> {
+  ): Promise<ServiceResponse<PlannedTransactionResponse>> {
     return this.plannedTransactionsService.softDelete(
       request.user.userId,
       request.user.tenantId,
@@ -88,7 +92,7 @@ export class PlannedTransactionsController {
   remove(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<PlannedTransaction> {
+  ): Promise<ServiceResponse<PlannedTransactionResponse>> {
     return this.plannedTransactionsService.remove(
       request.user.userId,
       request.user.tenantId,

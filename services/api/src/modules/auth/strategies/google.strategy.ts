@@ -60,7 +60,6 @@ export class GoogleStrategy
         provider: this.provider,
         providerAccountId: input.providerAccountId,
       },
-      select: { id: true, provider: true },
     });
   }
 

@@ -11,8 +11,9 @@ import {
   MinLength,
 } from 'class-validator';
 import { Interval } from '../../../generated/prisma/client';
+import type { AsDto, CreateBudgetPayload } from '@indenance/contracts';
 
-export class CreateBudgetDto {
+export class CreateBudgetDto implements AsDto<CreateBudgetPayload> {
   @ApiProperty({ example: 'Comidas' })
   @IsString()
   @MinLength(1)

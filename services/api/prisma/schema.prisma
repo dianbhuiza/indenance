@@ -71,6 +71,7 @@ model Tenant {
   plannedTransactions PlannedTransaction[]
   plannedTransactionAlerts PlannedTransactionAlert[]
   shoppingLists       ShoppingList[]
+  wishlistItems       WishlistItem[]
   accounts            Account[]
   loans               Loan[]
 }
@@ -112,9 +113,25 @@ enum TransactionType {
   EXPENSE
 }
 
+enum CategoryIcon {
+  ShoppingCart
+  Car
+  Clapperboard
+  Pill
+  Smartphone
+  GraduationCap
+  House
+  Pin
+  Wallet
+  Laptop
+  Tag
+}
+
 model Category {
   id                  String               @id @default(uuid())
   name                String
+  icon                CategoryIcon         @default(Tag)
+  color               String               @default("#a8a29e")
   tenantId            String
   tenant              Tenant               @relation(fields: [tenantId], references: [id])
   transactions        Transaction[]
@@ -122,6 +139,7 @@ model Category {
   plannedTransactions PlannedTransaction[]
   plannedTransactionAlerts PlannedTransactionAlert[]
   shoppingListItems   ShoppingListItem[]
+  wishlistItems       WishlistItem[]
   loans               Loan[]
 }
 
@@ -211,6 +229,7 @@ model PlannedTransactionAlert {
 model ShoppingList {
   id          String             @id @default(uuid())
   name        String
+  favorite    Boolean            @default(false)
   items       ShoppingListItem[]
   tenantId    String
   tenant      Tenant             @relation(fields: [tenantId], references: [id])
@@ -232,6 +251,23 @@ model ShoppingListItem {
   price          Int?
 
   @@index([shoppingListId])
+}
+
+model WishlistItem {
+  id          String    @id @default(uuid())
+  name        String
+  url         String?
+  price       Int?
+  isPurchased Boolean   @default(false)
+  purchasedAt DateTime?
+  createdAt   DateTime  @default(now())
+  deletedAt   DateTime?
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  tenantId    String
+  tenant      Tenant    @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId])
 }
 
 enum LoanStatus {

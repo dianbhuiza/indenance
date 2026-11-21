@@ -31,14 +31,11 @@ export { loanSchema, type LoanFormData } from './schemas/loan.schema';
 
 export { getMonthKey, getMonthLabel, toDateString } from './domain/dates';
 export {
-  CATEGORY_COLORS,
   CATEGORY_FALLBACK_COLOR,
   CATEGORY_FALLBACK_ICON,
-  CATEGORY_ICONS,
   UNASSIGNED_CATEGORY,
-  getCategoryColor,
-  getCategoryIcon,
 } from './domain/category-meta';
+export { getContrastTextColor } from './lib/color';
 export {
   computeCategorySpending,
   computeMonthTotals,

@@ -13,6 +13,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Interval } from '../../../generated/prisma/client';
+import type { AsDto, CreateLoanPayload } from '@indenance/contracts';
 
 export class RecurringLoanPaymentDto {
   @ApiPropertyOptional({
@@ -52,7 +53,7 @@ export class RecurringLoanPaymentDto {
   categoryId?: string;
 }
 
-export class CreateLoanDto {
+export class CreateLoanDto implements AsDto<CreateLoanPayload> {
   @ApiPropertyOptional({ example: 'Préstamo personal' })
   @IsOptional()
   @IsString()

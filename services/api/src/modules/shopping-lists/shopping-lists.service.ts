@@ -34,7 +34,7 @@ export class ShoppingListsService {
     userId: string,
     tenantId: string | null,
     dto: CreateShoppingListDto,
-  ): Promise<ShoppingList> {
+  ): Promise<ShoppingList & { items: ShoppingListItem[] }> {
     assertTenant(tenantId);
     void userId;
     return this.prisma.shoppingList.create({
@@ -46,7 +46,7 @@ export class ShoppingListsService {
   async findAll(
     tenantId: string | null,
     status?: string,
-  ): Promise<ShoppingList[]> {
+  ): Promise<(ShoppingList & { items: ShoppingListItem[] })[]> {
     assertTenant(tenantId);
     if (status && !['OPEN', 'PURCHASED'].includes(status)) {
       throw new BadRequestException('status must be one of OPEN, PURCHASED');
@@ -85,7 +85,7 @@ export class ShoppingListsService {
     tenantId: string | null,
     id: string,
     dto: UpdateShoppingListDto,
-  ): Promise<ShoppingList> {
+  ): Promise<ShoppingList & { items: ShoppingListItem[] }> {
     assertTenant(tenantId);
     const updated = await this.prisma.shoppingList.updateMany({
       where: { id, tenantId, deletedAt: null },
@@ -107,7 +107,10 @@ export class ShoppingListsService {
     return this.prisma.shoppingList.findUniqueOrThrow({ where: { id } });
   }
 
-  async remove(tenantId: string | null, id: string): Promise<ShoppingList> {
+  async remove(
+    tenantId: string | null,
+    id: string,
+  ): Promise<ShoppingList & { items: ShoppingListItem[] }> {
     assertTenant(tenantId);
     const list = await this.findOne(tenantId, id);
     const [, deleted] = await this.prisma.$transaction([

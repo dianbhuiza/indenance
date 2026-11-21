@@ -2,7 +2,6 @@ import {
   UNASSIGNED_CATEGORY,
   formatAmount,
   formatDayMonth,
-  getCategoryIcon,
   useTransactionsQuery,
 } from '@indenance/core';
 import { ChevronRight } from 'lucide-react-native';
@@ -10,6 +9,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Section } from '@/components/dashboard/section';
+import { CategoryIcon } from '@/components/ui/category-icon';
 import { fonts, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
@@ -56,14 +56,11 @@ export function RecentTransactions() {
     >
       <View style={styles.list}>
         {visible.map((tx) => {
-          const icon = getCategoryIcon(tx.category?.name);
           const isIncome = tx.type === 'INCOME';
 
           return (
             <View key={tx.id} style={styles.row}>
-              <View style={[styles.iconTile, { backgroundColor: theme.surfaceRaised }]}>
-                <Text style={styles.icon}>{icon}</Text>
-              </View>
+              <CategoryIcon icon={tx.category?.icon} color={tx.category?.color} />
 
               <View style={styles.info}>
                 <Text
@@ -119,17 +116,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.md,
-  },
-  iconTile: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.lg,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  icon: {
-    fontSize: 18,
-    lineHeight: 22,
   },
   info: {
     flex: 1,

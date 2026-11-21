@@ -1,11 +1,21 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import type { Prisma, Transaction } from '../../generated/prisma/client';
+import type {
+  Account,
+  Category,
+  Prisma,
+  Transaction,
+} from '../../generated/prisma/client';
 import { assertTenant } from '../shared/assert-tenant';
 import { assertCategoryBelongsToTenant } from '../shared/assert-category';
 import { BudgetsService } from '../budgets/budgets.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { TransactionContextService } from '../shared/transaction-context/transaction-context.service';
 import { CreateTransactionDto } from './dto/create-transaction.dto';
+
+type TransactionWithRelations = Transaction & {
+  account: Account;
+  category: Category | null;
+};
 
 @Injectable()
 export class TransactionsService {
@@ -77,7 +87,7 @@ export class TransactionsService {
   async findAll(
     userId: string,
     tenantId: string | null,
-  ): Promise<Transaction[]> {
+  ): Promise<TransactionWithRelations[]> {
     assertTenant(tenantId);
     return this.prisma.transaction.findMany({
       where: { tenantId, account: { userId } },

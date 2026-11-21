@@ -1,4 +1,4 @@
-import type { Prisma } from '../../../generated/prisma/client';
+import type { AuthMethod, Prisma } from '../../../generated/prisma/client';
 
 export const AUTH_STRATEGIES = 'AUTH_STRATEGIES';
 
@@ -33,7 +33,7 @@ export interface AuthStrategy {
   create(
     input: CreateAuthMethodInput,
     db?: Prisma.TransactionClient,
-  ): Promise<{ id: string; provider: string }>;
+  ): Promise<AuthMethod>;
 
   findMethod(
     providerAccountId: string,

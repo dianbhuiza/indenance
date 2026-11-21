@@ -9,7 +9,7 @@ import {
   Post,
   Request,
 } from '@nestjs/common';
-import { Account } from '../../generated/prisma/client';
+import type { AccountResponse, ServiceResponse } from '@indenance/contracts';
 import type { AuthenticatedRequest } from '../auth/guards/auth.guard';
 import { AccountsService } from './accounts.service';
 import { CreateAccountDto } from './dto/create-account.dto';
@@ -23,7 +23,7 @@ export class AccountsController {
   create(
     @Request() request: AuthenticatedRequest,
     @Body() dto: CreateAccountDto,
-  ): Promise<Account> {
+  ): Promise<ServiceResponse<AccountResponse>> {
     return this.accountsService.create(
       request.user.userId,
       request.user.tenantId,
@@ -32,7 +32,9 @@ export class AccountsController {
   }
 
   @Get()
-  findAll(@Request() request: AuthenticatedRequest): Promise<Account[]> {
+  findAll(
+    @Request() request: AuthenticatedRequest,
+  ): Promise<ServiceResponse<AccountResponse[]>> {
     return this.accountsService.findAll(
       request.user.userId,
       request.user.tenantId,
@@ -43,7 +45,7 @@ export class AccountsController {
   findOne(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<Account> {
+  ): Promise<ServiceResponse<AccountResponse>> {
     return this.accountsService.findOne(
       request.user.userId,
       request.user.tenantId,
@@ -56,7 +58,7 @@ export class AccountsController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateAccountDto,
-  ): Promise<Account> {
+  ): Promise<ServiceResponse<AccountResponse>> {
     return this.accountsService.update(
       request.user.userId,
       request.user.tenantId,
@@ -69,7 +71,7 @@ export class AccountsController {
   remove(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<Account> {
+  ): Promise<ServiceResponse<AccountResponse>> {
     return this.accountsService.remove(
       request.user.userId,
       request.user.tenantId,

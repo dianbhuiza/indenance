@@ -7,8 +7,12 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
+import type {
+  AsDto,
+  CreateShoppingListItemPayload,
+} from '@indenance/contracts';
 
-export class CreateShoppingListItemDto {
+export class CreateShoppingListItemDto implements AsDto<CreateShoppingListItemPayload> {
   @ApiProperty({ example: 'Leche' })
   @IsString()
   @MinLength(1)

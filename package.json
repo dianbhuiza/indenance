@@ -4,11 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "turbo run dev",
-    "start:dev": "turbo run start:dev",
+    "dev": "turbo run dev --filter=!@indenance/core",
+    "start:dev": "turbo run start:dev --filter=!@indenance/core",
     "build": "turbo run build",
     "lint": "turbo run lint",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck"
   },
   "keywords": [],
   "author": "",

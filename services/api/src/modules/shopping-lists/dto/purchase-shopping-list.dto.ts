@@ -1,7 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsOptional, IsString } from 'class-validator';
+import type { AsDto, PurchaseShoppingListPayload } from '@indenance/contracts';
 
-export class PurchaseShoppingListDto {
+export class PurchaseShoppingListDto implements AsDto<PurchaseShoppingListPayload> {
   @ApiProperty({ example: '0d2b3b28-0a3a-4f6b-9b9e-4b6d0f1a2b3c' })
   @IsString()
   accountId!: string;

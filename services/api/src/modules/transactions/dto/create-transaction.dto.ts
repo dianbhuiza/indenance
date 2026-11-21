@@ -1,8 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsOptional, IsString, Min } from 'class-validator';
 import { TransactionType } from '../../../generated/prisma/client';
+import type { AsDto, CreateTransactionPayload } from '@indenance/contracts';
 
-export class CreateTransactionDto {
+export class CreateTransactionDto implements AsDto<CreateTransactionPayload> {
   @ApiProperty({ example: '0d2b3b28-0a3a-4f6b-9b9e-4b6d0f1a2b3c' })
   @IsString()
   accountId!: string;

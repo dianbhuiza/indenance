@@ -31,7 +31,6 @@ export class CredentialsStrategy implements CredentialStrategy {
         providerAccountId: input.providerAccountId,
         password,
       },
-      select: { id: true, provider: true },
     });
   }
 

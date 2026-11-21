@@ -10,7 +10,12 @@ import {
   Query,
   Request,
 } from '@nestjs/common';
-import type { Loan, LoanInstallment } from '../../generated/prisma/client';
+import type {
+  LoanInstallmentResponse,
+  LoanResponse,
+  LoanWithRelationsResponse,
+  ServiceResponse,
+} from '@indenance/contracts';
 import type { AuthenticatedRequest } from '../auth/guards/auth.guard';
 import { CreateLoanDto } from './dto/create-loan.dto';
 import { UpdateLoanDto } from './dto/update-loan.dto';
@@ -24,7 +29,7 @@ export class LoansController {
   create(
     @Request() request: AuthenticatedRequest,
     @Body() dto: CreateLoanDto,
-  ): Promise<Loan> {
+  ): Promise<ServiceResponse<LoanWithRelationsResponse>> {
     return this.loansService.create(
       request.user.userId,
       request.user.tenantId,
@@ -36,7 +41,7 @@ export class LoansController {
   findAll(
     @Request() request: AuthenticatedRequest,
     @Query('status') status?: string,
-  ): Promise<Loan[]> {
+  ): Promise<ServiceResponse<LoanWithRelationsResponse[]>> {
     return this.loansService.findAll(
       request.user.userId,
       request.user.tenantId,
@@ -48,7 +53,7 @@ export class LoansController {
   findOne(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<Loan> {
+  ): Promise<ServiceResponse<LoanWithRelationsResponse>> {
     return this.loansService.findOne(
       request.user.userId,
       request.user.tenantId,
@@ -61,7 +66,7 @@ export class LoansController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateLoanDto,
-  ): Promise<Loan> {
+  ): Promise<ServiceResponse<LoanWithRelationsResponse>> {
     return this.loansService.update(
       request.user.userId,
       request.user.tenantId,
@@ -74,7 +79,7 @@ export class LoansController {
   remove(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<Loan> {
+  ): Promise<ServiceResponse<LoanResponse>> {
     return this.loansService.remove(
       request.user.userId,
       request.user.tenantId,
@@ -87,7 +92,7 @@ export class LoansController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Param('installmentId', ParseUUIDPipe) installmentId: string,
-  ): Promise<LoanInstallment> {
+  ): Promise<ServiceResponse<LoanInstallmentResponse>> {
     return this.loansService.payInstallment(
       request.user.userId,
       request.user.tenantId,

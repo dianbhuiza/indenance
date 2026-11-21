@@ -9,7 +9,7 @@ import {
   Patch,
   Request,
 } from '@nestjs/common';
-import { Tenant } from '../../generated/prisma/client';
+import type { ServiceResponse, TenantResponse } from '@indenance/contracts';
 import type { AuthenticatedRequest } from '../auth/guards/auth.guard';
 import { UpdateTenantDto } from './dto/update-tenant.dto';
 import { TenantsService } from './tenants.service';
@@ -21,7 +21,7 @@ export class TenantsController {
   @Get('me')
   async findMyTenant(
     @Request() request: AuthenticatedRequest,
-  ): Promise<Tenant> {
+  ): Promise<ServiceResponse<TenantResponse>> {
     const tenant = await this.tenantsService.findByUserId(request.user.userId);
     if (!tenant) throw new NotFoundException('User has no tenant');
     return tenant;
@@ -32,7 +32,7 @@ export class TenantsController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() updateTenantDto: UpdateTenantDto,
-  ): Promise<Tenant> {
+  ): Promise<ServiceResponse<TenantResponse>> {
     if (request.user.tenantId !== id)
       throw new ForbiddenException('You can only update your own tenant');
     return this.tenantsService.update(id, updateTenantDto);
