@@ -1,5 +1,6 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
+import { CreditCard, LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
+import { NotificationsBell } from '@/components/notifications-bell';
 import { useAuthStore } from '@/stores/auth.store';
 import { useUIStore } from '@/stores/ui.store';
 import { Button } from '@/components/ui';
@@ -7,6 +8,7 @@ import clsx from 'clsx';
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/dashboard/credits', label: 'Créditos', icon: CreditCard },
 ];
 
 export function DashboardLayout() {
@@ -87,7 +89,8 @@ export function DashboardLayout() {
             <Menu className="h-5 w-5" />
           </button>
           <div className="flex-1" />
-          <div className="text-sm text-text-secondary">
+          <NotificationsBell />
+          <div className="ml-3 text-sm text-text-secondary">
             {user?.name ?? user?.email}
           </div>
         </header>

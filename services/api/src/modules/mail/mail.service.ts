@@ -107,4 +107,52 @@ export class MailService {
       `,
     });
   }
+
+  async sendCreditReminderEmail(
+    to: string,
+    name: string | undefined,
+    args: {
+      creditName: string;
+      installmentNumber: number;
+      amount: number;
+      currency: string;
+      dueAt: Date;
+      isDue: boolean;
+    },
+  ): Promise<void> {
+    if (!this.client) {
+      this.logger.warn(
+        'RESEND_API_KEY not configured, skipping credit reminder email',
+      );
+      return;
+    }
+
+    const firstName = escapeHtml(name?.split(' ')[0] ?? '');
+    const greeting = firstName ? `Hola ${firstName},` : 'Hola,';
+    const creditName = escapeHtml(args.creditName);
+    const amount = `${(args.amount / 100).toFixed(2)} ${escapeHtml(args.currency)}`;
+    const dueAt = args.dueAt.toISOString().slice(0, 10);
+    const subject = args.isDue
+      ? `Cuota vencida del crédito ${creditName}`
+      : `Recordatorio de pago del crédito ${creditName}`;
+    const headline = args.isDue ? 'Tienes una cuota vencida' : 'Próximo pago';
+    const intro = args.isDue
+      ? `La cuota #${args.installmentNumber} del crédito ${creditName} venció el ${dueAt}.`
+      : `La cuota #${args.installmentNumber} del crédito ${creditName} vence el ${dueAt}.`;
+
+    await this.client.emails.send({
+      from: this.config.emailFrom,
+      to,
+      subject,
+      html: `
+        <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;">
+          <h2>${headline}</h2>
+          <p>${greeting}</p>
+          <p>${intro}</p>
+          <p><strong>Monto:</strong> ${amount}</p>
+          <p style="color:#6b7280;font-size:12px;">Abre Indenance para revisar el crédito y registrar el pago.</p>
+        </div>
+      `,
+    });
+  }
 }

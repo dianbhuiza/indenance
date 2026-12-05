@@ -6,6 +6,12 @@
   "scripts": {
     "dev": "turbo run dev --filter=!@indenance/core",
     "start:dev": "turbo run start:dev --filter=!@indenance/core",
+    "dev:db": "pnpm db:up && pnpm db:migrate",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @indenance/api db:migrate",
+    "db:migrate:deploy": "pnpm --filter @indenance/api db:migrate:deploy",
+    "db:status": "pnpm --filter @indenance/api db:status",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "turbo run test",

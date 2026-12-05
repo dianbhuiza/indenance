@@ -28,10 +28,16 @@ export type AggregateAccount = {
 
 export type AccountAvgAggregateOutputType = {
   balance: number | null
+  creditLimit: number | null
+  statementCutoffDay: number | null
+  paymentDueDay: number | null
 }
 
 export type AccountSumAggregateOutputType = {
   balance: number | null
+  creditLimit: number | null
+  statementCutoffDay: number | null
+  paymentDueDay: number | null
 }
 
 export type AccountMinAggregateOutputType = {
@@ -41,6 +47,10 @@ export type AccountMinAggregateOutputType = {
   name: string | null
   currency: string | null
   balance: number | null
+  kind: $Enums.AccountKind | null
+  creditLimit: number | null
+  statementCutoffDay: number | null
+  paymentDueDay: number | null
 }
 
 export type AccountMaxAggregateOutputType = {
@@ -50,6 +60,10 @@ export type AccountMaxAggregateOutputType = {
   name: string | null
   currency: string | null
   balance: number | null
+  kind: $Enums.AccountKind | null
+  creditLimit: number | null
+  statementCutoffDay: number | null
+  paymentDueDay: number | null
 }
 
 export type AccountCountAggregateOutputType = {
@@ -59,16 +73,26 @@ export type AccountCountAggregateOutputType = {
   name: number
   currency: number
   balance: number
+  kind: number
+  creditLimit: number
+  statementCutoffDay: number
+  paymentDueDay: number
   _all: number
 }
 
 
 export type AccountAvgAggregateInputType = {
   balance?: true
+  creditLimit?: true
+  statementCutoffDay?: true
+  paymentDueDay?: true
 }
 
 export type AccountSumAggregateInputType = {
   balance?: true
+  creditLimit?: true
+  statementCutoffDay?: true
+  paymentDueDay?: true
 }
 
 export type AccountMinAggregateInputType = {
@@ -78,6 +102,10 @@ export type AccountMinAggregateInputType = {
   name?: true
   currency?: true
   balance?: true
+  kind?: true
+  creditLimit?: true
+  statementCutoffDay?: true
+  paymentDueDay?: true
 }
 
 export type AccountMaxAggregateInputType = {
@@ -87,6 +115,10 @@ export type AccountMaxAggregateInputType = {
   name?: true
   currency?: true
   balance?: true
+  kind?: true
+  creditLimit?: true
+  statementCutoffDay?: true
+  paymentDueDay?: true
 }
 
 export type AccountCountAggregateInputType = {
@@ -96,6 +128,10 @@ export type AccountCountAggregateInputType = {
   name?: true
   currency?: true
   balance?: true
+  kind?: true
+  creditLimit?: true
+  statementCutoffDay?: true
+  paymentDueDay?: true
   _all?: true
 }
 
@@ -192,6 +228,10 @@ export type AccountGroupByOutputType = {
   name: string
   currency: string
   balance: number
+  kind: $Enums.AccountKind
+  creditLimit: number | null
+  statementCutoffDay: number | null
+  paymentDueDay: number | null
   _count: AccountCountAggregateOutputType | null
   _avg: AccountAvgAggregateOutputType | null
   _sum: AccountSumAggregateOutputType | null
@@ -224,12 +264,17 @@ export type AccountWhereInput = {
   name?: Prisma.StringFilter<"Account"> | string
   currency?: Prisma.StringFilter<"Account"> | string
   balance?: Prisma.IntFilter<"Account"> | number
+  kind?: Prisma.EnumAccountKindFilter<"Account"> | $Enums.AccountKind
+  creditLimit?: Prisma.IntNullableFilter<"Account"> | number | null
+  statementCutoffDay?: Prisma.IntNullableFilter<"Account"> | number | null
+  paymentDueDay?: Prisma.IntNullableFilter<"Account"> | number | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   transactions?: Prisma.TransactionListRelationFilter
   plannedTransactions?: Prisma.PlannedTransactionListRelationFilter
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertListRelationFilter
-  loans?: Prisma.LoanListRelationFilter
+  credits?: Prisma.CreditListRelationFilter
+  creditPayments?: Prisma.CreditListRelationFilter
 }
 
 export type AccountOrderByWithRelationInput = {
@@ -239,12 +284,17 @@ export type AccountOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  creditLimit?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementCutoffDay?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentDueDay?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   tenant?: Prisma.TenantOrderByWithRelationInput
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
   plannedTransactions?: Prisma.PlannedTransactionOrderByRelationAggregateInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertOrderByRelationAggregateInput
-  loans?: Prisma.LoanOrderByRelationAggregateInput
+  credits?: Prisma.CreditOrderByRelationAggregateInput
+  creditPayments?: Prisma.CreditOrderByRelationAggregateInput
 }
 
 export type AccountWhereUniqueInput = Prisma.AtLeast<{
@@ -257,12 +307,17 @@ export type AccountWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Account"> | string
   currency?: Prisma.StringFilter<"Account"> | string
   balance?: Prisma.IntFilter<"Account"> | number
+  kind?: Prisma.EnumAccountKindFilter<"Account"> | $Enums.AccountKind
+  creditLimit?: Prisma.IntNullableFilter<"Account"> | number | null
+  statementCutoffDay?: Prisma.IntNullableFilter<"Account"> | number | null
+  paymentDueDay?: Prisma.IntNullableFilter<"Account"> | number | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   transactions?: Prisma.TransactionListRelationFilter
   plannedTransactions?: Prisma.PlannedTransactionListRelationFilter
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertListRelationFilter
-  loans?: Prisma.LoanListRelationFilter
+  credits?: Prisma.CreditListRelationFilter
+  creditPayments?: Prisma.CreditListRelationFilter
 }, "id">
 
 export type AccountOrderByWithAggregationInput = {
@@ -272,6 +327,10 @@ export type AccountOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  creditLimit?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementCutoffDay?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentDueDay?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AccountCountOrderByAggregateInput
   _avg?: Prisma.AccountAvgOrderByAggregateInput
   _max?: Prisma.AccountMaxOrderByAggregateInput
@@ -289,6 +348,10 @@ export type AccountScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Account"> | string
   currency?: Prisma.StringWithAggregatesFilter<"Account"> | string
   balance?: Prisma.IntWithAggregatesFilter<"Account"> | number
+  kind?: Prisma.EnumAccountKindWithAggregatesFilter<"Account"> | $Enums.AccountKind
+  creditLimit?: Prisma.IntNullableWithAggregatesFilter<"Account"> | number | null
+  statementCutoffDay?: Prisma.IntNullableWithAggregatesFilter<"Account"> | number | null
+  paymentDueDay?: Prisma.IntNullableWithAggregatesFilter<"Account"> | number | null
 }
 
 export type AccountCreateInput = {
@@ -296,12 +359,17 @@ export type AccountCreateInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   user: Prisma.UserCreateNestedOneWithoutAccountsInput
   tenant: Prisma.TenantCreateNestedOneWithoutAccountsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountUncheckedCreateInput = {
@@ -311,10 +379,15 @@ export type AccountUncheckedCreateInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditUncheckedCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountUpdateInput = {
@@ -322,12 +395,17 @@ export type AccountUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneRequiredWithoutAccountsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountUncheckedUpdateInput = {
@@ -337,10 +415,15 @@ export type AccountUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUncheckedUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountCreateManyInput = {
@@ -350,6 +433,10 @@ export type AccountCreateManyInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
 }
 
 export type AccountUpdateManyMutationInput = {
@@ -357,6 +444,10 @@ export type AccountUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type AccountUncheckedUpdateManyInput = {
@@ -366,6 +457,10 @@ export type AccountUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type AccountListRelationFilter = {
@@ -385,10 +480,17 @@ export type AccountCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  creditLimit?: Prisma.SortOrder
+  statementCutoffDay?: Prisma.SortOrder
+  paymentDueDay?: Prisma.SortOrder
 }
 
 export type AccountAvgOrderByAggregateInput = {
   balance?: Prisma.SortOrder
+  creditLimit?: Prisma.SortOrder
+  statementCutoffDay?: Prisma.SortOrder
+  paymentDueDay?: Prisma.SortOrder
 }
 
 export type AccountMaxOrderByAggregateInput = {
@@ -398,6 +500,10 @@ export type AccountMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  creditLimit?: Prisma.SortOrder
+  statementCutoffDay?: Prisma.SortOrder
+  paymentDueDay?: Prisma.SortOrder
 }
 
 export type AccountMinOrderByAggregateInput = {
@@ -407,15 +513,27 @@ export type AccountMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  creditLimit?: Prisma.SortOrder
+  statementCutoffDay?: Prisma.SortOrder
+  paymentDueDay?: Prisma.SortOrder
 }
 
 export type AccountSumOrderByAggregateInput = {
   balance?: Prisma.SortOrder
+  creditLimit?: Prisma.SortOrder
+  statementCutoffDay?: Prisma.SortOrder
+  paymentDueDay?: Prisma.SortOrder
 }
 
 export type AccountScalarRelationFilter = {
   is?: Prisma.AccountWhereInput
   isNot?: Prisma.AccountWhereInput
+}
+
+export type AccountNullableScalarRelationFilter = {
+  is?: Prisma.AccountWhereInput | null
+  isNot?: Prisma.AccountWhereInput | null
 }
 
 export type AccountCreateNestedManyWithoutUserInput = {
@@ -510,6 +628,10 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type EnumAccountKindFieldUpdateOperationsInput = {
+  set?: $Enums.AccountKind
+}
+
 export type AccountCreateNestedOneWithoutTransactionsInput = {
   create?: Prisma.XOR<Prisma.AccountCreateWithoutTransactionsInput, Prisma.AccountUncheckedCreateWithoutTransactionsInput>
   connectOrCreate?: Prisma.AccountCreateOrConnectWithoutTransactionsInput
@@ -552,18 +674,34 @@ export type AccountUpdateOneRequiredWithoutPlannedTransactionAlertsNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.AccountUpdateToOneWithWhereWithoutPlannedTransactionAlertsInput, Prisma.AccountUpdateWithoutPlannedTransactionAlertsInput>, Prisma.AccountUncheckedUpdateWithoutPlannedTransactionAlertsInput>
 }
 
-export type AccountCreateNestedOneWithoutLoansInput = {
-  create?: Prisma.XOR<Prisma.AccountCreateWithoutLoansInput, Prisma.AccountUncheckedCreateWithoutLoansInput>
-  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutLoansInput
+export type AccountCreateNestedOneWithoutCreditsInput = {
+  create?: Prisma.XOR<Prisma.AccountCreateWithoutCreditsInput, Prisma.AccountUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutCreditsInput
   connect?: Prisma.AccountWhereUniqueInput
 }
 
-export type AccountUpdateOneRequiredWithoutLoansNestedInput = {
-  create?: Prisma.XOR<Prisma.AccountCreateWithoutLoansInput, Prisma.AccountUncheckedCreateWithoutLoansInput>
-  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutLoansInput
-  upsert?: Prisma.AccountUpsertWithoutLoansInput
+export type AccountCreateNestedOneWithoutCreditPaymentsInput = {
+  create?: Prisma.XOR<Prisma.AccountCreateWithoutCreditPaymentsInput, Prisma.AccountUncheckedCreateWithoutCreditPaymentsInput>
+  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutCreditPaymentsInput
   connect?: Prisma.AccountWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AccountUpdateToOneWithWhereWithoutLoansInput, Prisma.AccountUpdateWithoutLoansInput>, Prisma.AccountUncheckedUpdateWithoutLoansInput>
+}
+
+export type AccountUpdateOneRequiredWithoutCreditsNestedInput = {
+  create?: Prisma.XOR<Prisma.AccountCreateWithoutCreditsInput, Prisma.AccountUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutCreditsInput
+  upsert?: Prisma.AccountUpsertWithoutCreditsInput
+  connect?: Prisma.AccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AccountUpdateToOneWithWhereWithoutCreditsInput, Prisma.AccountUpdateWithoutCreditsInput>, Prisma.AccountUncheckedUpdateWithoutCreditsInput>
+}
+
+export type AccountUpdateOneWithoutCreditPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.AccountCreateWithoutCreditPaymentsInput, Prisma.AccountUncheckedCreateWithoutCreditPaymentsInput>
+  connectOrCreate?: Prisma.AccountCreateOrConnectWithoutCreditPaymentsInput
+  upsert?: Prisma.AccountUpsertWithoutCreditPaymentsInput
+  disconnect?: Prisma.AccountWhereInput | boolean
+  delete?: Prisma.AccountWhereInput | boolean
+  connect?: Prisma.AccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AccountUpdateToOneWithWhereWithoutCreditPaymentsInput, Prisma.AccountUpdateWithoutCreditPaymentsInput>, Prisma.AccountUncheckedUpdateWithoutCreditPaymentsInput>
 }
 
 export type AccountCreateWithoutUserInput = {
@@ -571,11 +709,16 @@ export type AccountCreateWithoutUserInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   tenant: Prisma.TenantCreateNestedOneWithoutAccountsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountUncheckedCreateWithoutUserInput = {
@@ -584,10 +727,15 @@ export type AccountUncheckedCreateWithoutUserInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditUncheckedCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountCreateOrConnectWithoutUserInput = {
@@ -626,6 +774,10 @@ export type AccountScalarWhereInput = {
   name?: Prisma.StringFilter<"Account"> | string
   currency?: Prisma.StringFilter<"Account"> | string
   balance?: Prisma.IntFilter<"Account"> | number
+  kind?: Prisma.EnumAccountKindFilter<"Account"> | $Enums.AccountKind
+  creditLimit?: Prisma.IntNullableFilter<"Account"> | number | null
+  statementCutoffDay?: Prisma.IntNullableFilter<"Account"> | number | null
+  paymentDueDay?: Prisma.IntNullableFilter<"Account"> | number | null
 }
 
 export type AccountCreateWithoutTenantInput = {
@@ -633,11 +785,16 @@ export type AccountCreateWithoutTenantInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   user: Prisma.UserCreateNestedOneWithoutAccountsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountUncheckedCreateWithoutTenantInput = {
@@ -646,10 +803,15 @@ export type AccountUncheckedCreateWithoutTenantInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditUncheckedCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountCreateOrConnectWithoutTenantInput = {
@@ -683,11 +845,16 @@ export type AccountCreateWithoutTransactionsInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   user: Prisma.UserCreateNestedOneWithoutAccountsInput
   tenant: Prisma.TenantCreateNestedOneWithoutAccountsInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountUncheckedCreateWithoutTransactionsInput = {
@@ -697,9 +864,14 @@ export type AccountUncheckedCreateWithoutTransactionsInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditUncheckedCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountCreateOrConnectWithoutTransactionsInput = {
@@ -723,11 +895,16 @@ export type AccountUpdateWithoutTransactionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneRequiredWithoutAccountsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountsNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountUncheckedUpdateWithoutTransactionsInput = {
@@ -737,9 +914,14 @@ export type AccountUncheckedUpdateWithoutTransactionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUncheckedUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountCreateWithoutPlannedTransactionsInput = {
@@ -747,11 +929,16 @@ export type AccountCreateWithoutPlannedTransactionsInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   user: Prisma.UserCreateNestedOneWithoutAccountsInput
   tenant: Prisma.TenantCreateNestedOneWithoutAccountsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountUncheckedCreateWithoutPlannedTransactionsInput = {
@@ -761,9 +948,14 @@ export type AccountUncheckedCreateWithoutPlannedTransactionsInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditUncheckedCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountCreateOrConnectWithoutPlannedTransactionsInput = {
@@ -787,11 +979,16 @@ export type AccountUpdateWithoutPlannedTransactionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneRequiredWithoutAccountsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountUncheckedUpdateWithoutPlannedTransactionsInput = {
@@ -801,9 +998,14 @@ export type AccountUncheckedUpdateWithoutPlannedTransactionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUncheckedUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountCreateWithoutPlannedTransactionAlertsInput = {
@@ -811,11 +1013,16 @@ export type AccountCreateWithoutPlannedTransactionAlertsInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   user: Prisma.UserCreateNestedOneWithoutAccountsInput
   tenant: Prisma.TenantCreateNestedOneWithoutAccountsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountUncheckedCreateWithoutPlannedTransactionAlertsInput = {
@@ -825,9 +1032,14 @@ export type AccountUncheckedCreateWithoutPlannedTransactionAlertsInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutAccountInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditUncheckedCreateNestedManyWithoutPaymentAccountInput
 }
 
 export type AccountCreateOrConnectWithoutPlannedTransactionAlertsInput = {
@@ -851,11 +1063,16 @@ export type AccountUpdateWithoutPlannedTransactionAlertsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneRequiredWithoutAccountsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountUncheckedUpdateWithoutPlannedTransactionAlertsInput = {
@@ -865,73 +1082,182 @@ export type AccountUncheckedUpdateWithoutPlannedTransactionAlertsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUncheckedUpdateManyWithoutPaymentAccountNestedInput
 }
 
-export type AccountCreateWithoutLoansInput = {
+export type AccountCreateWithoutCreditsInput = {
   id?: string
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   user: Prisma.UserCreateNestedOneWithoutAccountsInput
   tenant: Prisma.TenantCreateNestedOneWithoutAccountsInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditCreateNestedManyWithoutPaymentAccountInput
 }
 
-export type AccountUncheckedCreateWithoutLoansInput = {
+export type AccountUncheckedCreateWithoutCreditsInput = {
   id?: string
   userId: string
   tenantId: string
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutAccountInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutAccountInput
+  creditPayments?: Prisma.CreditUncheckedCreateNestedManyWithoutPaymentAccountInput
 }
 
-export type AccountCreateOrConnectWithoutLoansInput = {
+export type AccountCreateOrConnectWithoutCreditsInput = {
   where: Prisma.AccountWhereUniqueInput
-  create: Prisma.XOR<Prisma.AccountCreateWithoutLoansInput, Prisma.AccountUncheckedCreateWithoutLoansInput>
+  create: Prisma.XOR<Prisma.AccountCreateWithoutCreditsInput, Prisma.AccountUncheckedCreateWithoutCreditsInput>
 }
 
-export type AccountUpsertWithoutLoansInput = {
-  update: Prisma.XOR<Prisma.AccountUpdateWithoutLoansInput, Prisma.AccountUncheckedUpdateWithoutLoansInput>
-  create: Prisma.XOR<Prisma.AccountCreateWithoutLoansInput, Prisma.AccountUncheckedCreateWithoutLoansInput>
+export type AccountCreateWithoutCreditPaymentsInput = {
+  id?: string
+  name: string
+  currency: string
+  balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
+  user: Prisma.UserCreateNestedOneWithoutAccountsInput
+  tenant: Prisma.TenantCreateNestedOneWithoutAccountsInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutAccountInput
+  plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutAccountInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditCreateNestedManyWithoutAccountInput
+}
+
+export type AccountUncheckedCreateWithoutCreditPaymentsInput = {
+  id?: string
+  userId: string
+  tenantId: string
+  name: string
+  currency: string
+  balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutAccountInput
+  plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutAccountInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutAccountInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutAccountInput
+}
+
+export type AccountCreateOrConnectWithoutCreditPaymentsInput = {
+  where: Prisma.AccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.AccountCreateWithoutCreditPaymentsInput, Prisma.AccountUncheckedCreateWithoutCreditPaymentsInput>
+}
+
+export type AccountUpsertWithoutCreditsInput = {
+  update: Prisma.XOR<Prisma.AccountUpdateWithoutCreditsInput, Prisma.AccountUncheckedUpdateWithoutCreditsInput>
+  create: Prisma.XOR<Prisma.AccountCreateWithoutCreditsInput, Prisma.AccountUncheckedCreateWithoutCreditsInput>
   where?: Prisma.AccountWhereInput
 }
 
-export type AccountUpdateToOneWithWhereWithoutLoansInput = {
+export type AccountUpdateToOneWithWhereWithoutCreditsInput = {
   where?: Prisma.AccountWhereInput
-  data: Prisma.XOR<Prisma.AccountUpdateWithoutLoansInput, Prisma.AccountUncheckedUpdateWithoutLoansInput>
+  data: Prisma.XOR<Prisma.AccountUpdateWithoutCreditsInput, Prisma.AccountUncheckedUpdateWithoutCreditsInput>
 }
 
-export type AccountUpdateWithoutLoansInput = {
+export type AccountUpdateWithoutCreditsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneRequiredWithoutAccountsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUpdateManyWithoutPaymentAccountNestedInput
 }
 
-export type AccountUncheckedUpdateWithoutLoansInput = {
+export type AccountUncheckedUpdateWithoutCreditsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUncheckedUpdateManyWithoutPaymentAccountNestedInput
+}
+
+export type AccountUpsertWithoutCreditPaymentsInput = {
+  update: Prisma.XOR<Prisma.AccountUpdateWithoutCreditPaymentsInput, Prisma.AccountUncheckedUpdateWithoutCreditPaymentsInput>
+  create: Prisma.XOR<Prisma.AccountCreateWithoutCreditPaymentsInput, Prisma.AccountUncheckedCreateWithoutCreditPaymentsInput>
+  where?: Prisma.AccountWhereInput
+}
+
+export type AccountUpdateToOneWithWhereWithoutCreditPaymentsInput = {
+  where?: Prisma.AccountWhereInput
+  data: Prisma.XOR<Prisma.AccountUpdateWithoutCreditPaymentsInput, Prisma.AccountUncheckedUpdateWithoutCreditPaymentsInput>
+}
+
+export type AccountUpdateWithoutCreditPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  user?: Prisma.UserUpdateOneRequiredWithoutAccountsNestedInput
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountsNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
+  plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutAccountNestedInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutAccountNestedInput
+}
+
+export type AccountUncheckedUpdateWithoutCreditPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAccountNestedInput
+  plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutAccountNestedInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutAccountNestedInput
 }
 
 export type AccountCreateManyUserInput = {
@@ -940,6 +1266,10 @@ export type AccountCreateManyUserInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
 }
 
 export type AccountUpdateWithoutUserInput = {
@@ -947,11 +1277,16 @@ export type AccountUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountUncheckedUpdateWithoutUserInput = {
@@ -960,10 +1295,15 @@ export type AccountUncheckedUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUncheckedUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountUncheckedUpdateManyWithoutUserInput = {
@@ -972,6 +1312,10 @@ export type AccountUncheckedUpdateManyWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type AccountCreateManyTenantInput = {
@@ -980,6 +1324,10 @@ export type AccountCreateManyTenantInput = {
   name: string
   currency: string
   balance?: number
+  kind?: $Enums.AccountKind
+  creditLimit?: number | null
+  statementCutoffDay?: number | null
+  paymentDueDay?: number | null
 }
 
 export type AccountUpdateWithoutTenantInput = {
@@ -987,11 +1335,16 @@ export type AccountUpdateWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneRequiredWithoutAccountsNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountUncheckedUpdateWithoutTenantInput = {
@@ -1000,10 +1353,15 @@ export type AccountUncheckedUpdateWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutAccountNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutAccountNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutAccountNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutAccountNestedInput
+  creditPayments?: Prisma.CreditUncheckedUpdateManyWithoutPaymentAccountNestedInput
 }
 
 export type AccountUncheckedUpdateManyWithoutTenantInput = {
@@ -1012,6 +1370,10 @@ export type AccountUncheckedUpdateManyWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.EnumAccountKindFieldUpdateOperationsInput | $Enums.AccountKind
+  creditLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statementCutoffDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentDueDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -1023,14 +1385,16 @@ export type AccountCountOutputType = {
   transactions: number
   plannedTransactions: number
   plannedTransactionAlerts: number
-  loans: number
+  credits: number
+  creditPayments: number
 }
 
 export type AccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | AccountCountOutputTypeCountTransactionsArgs
   plannedTransactions?: boolean | AccountCountOutputTypeCountPlannedTransactionsArgs
   plannedTransactionAlerts?: boolean | AccountCountOutputTypeCountPlannedTransactionAlertsArgs
-  loans?: boolean | AccountCountOutputTypeCountLoansArgs
+  credits?: boolean | AccountCountOutputTypeCountCreditsArgs
+  creditPayments?: boolean | AccountCountOutputTypeCountCreditPaymentsArgs
 }
 
 /**
@@ -1067,8 +1431,15 @@ export type AccountCountOutputTypeCountPlannedTransactionAlertsArgs<ExtArgs exte
 /**
  * AccountCountOutputType without action
  */
-export type AccountCountOutputTypeCountLoansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.LoanWhereInput
+export type AccountCountOutputTypeCountCreditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditWhereInput
+}
+
+/**
+ * AccountCountOutputType without action
+ */
+export type AccountCountOutputTypeCountCreditPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditWhereInput
 }
 
 
@@ -1079,12 +1450,17 @@ export type AccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   currency?: boolean
   balance?: boolean
+  kind?: boolean
+  creditLimit?: boolean
+  statementCutoffDay?: boolean
+  paymentDueDay?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   transactions?: boolean | Prisma.Account$transactionsArgs<ExtArgs>
   plannedTransactions?: boolean | Prisma.Account$plannedTransactionsArgs<ExtArgs>
   plannedTransactionAlerts?: boolean | Prisma.Account$plannedTransactionAlertsArgs<ExtArgs>
-  loans?: boolean | Prisma.Account$loansArgs<ExtArgs>
+  credits?: boolean | Prisma.Account$creditsArgs<ExtArgs>
+  creditPayments?: boolean | Prisma.Account$creditPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.AccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["account"]>
 
@@ -1095,6 +1471,10 @@ export type AccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   currency?: boolean
   balance?: boolean
+  kind?: boolean
+  creditLimit?: boolean
+  statementCutoffDay?: boolean
+  paymentDueDay?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["account"]>
@@ -1106,6 +1486,10 @@ export type AccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   currency?: boolean
   balance?: boolean
+  kind?: boolean
+  creditLimit?: boolean
+  statementCutoffDay?: boolean
+  paymentDueDay?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["account"]>
@@ -1117,16 +1501,21 @@ export type AccountSelectScalar = {
   name?: boolean
   currency?: boolean
   balance?: boolean
+  kind?: boolean
+  creditLimit?: boolean
+  statementCutoffDay?: boolean
+  paymentDueDay?: boolean
 }
 
-export type AccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tenantId" | "name" | "currency" | "balance", ExtArgs["result"]["account"]>
+export type AccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tenantId" | "name" | "currency" | "balance" | "kind" | "creditLimit" | "statementCutoffDay" | "paymentDueDay", ExtArgs["result"]["account"]>
 export type AccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   transactions?: boolean | Prisma.Account$transactionsArgs<ExtArgs>
   plannedTransactions?: boolean | Prisma.Account$plannedTransactionsArgs<ExtArgs>
   plannedTransactionAlerts?: boolean | Prisma.Account$plannedTransactionAlertsArgs<ExtArgs>
-  loans?: boolean | Prisma.Account$loansArgs<ExtArgs>
+  credits?: boolean | Prisma.Account$creditsArgs<ExtArgs>
+  creditPayments?: boolean | Prisma.Account$creditPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.AccountCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1146,7 +1535,8 @@ export type $AccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
     plannedTransactions: Prisma.$PlannedTransactionPayload<ExtArgs>[]
     plannedTransactionAlerts: Prisma.$PlannedTransactionAlertPayload<ExtArgs>[]
-    loans: Prisma.$LoanPayload<ExtArgs>[]
+    credits: Prisma.$CreditPayload<ExtArgs>[]
+    creditPayments: Prisma.$CreditPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1155,6 +1545,10 @@ export type $AccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     name: string
     currency: string
     balance: number
+    kind: $Enums.AccountKind
+    creditLimit: number | null
+    statementCutoffDay: number | null
+    paymentDueDay: number | null
   }, ExtArgs["result"]["account"]>
   composites: {}
 }
@@ -1554,7 +1948,8 @@ export interface Prisma__AccountClient<T, Null = never, ExtArgs extends runtime.
   transactions<T extends Prisma.Account$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Account$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   plannedTransactions<T extends Prisma.Account$plannedTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Account$plannedTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlannedTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   plannedTransactionAlerts<T extends Prisma.Account$plannedTransactionAlertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Account$plannedTransactionAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlannedTransactionAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  loans<T extends Prisma.Account$loansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Account$loansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  credits<T extends Prisma.Account$creditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Account$creditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditPayments<T extends Prisma.Account$creditPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Account$creditPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1590,6 +1985,10 @@ export interface AccountFieldRefs {
   readonly name: Prisma.FieldRef<"Account", 'String'>
   readonly currency: Prisma.FieldRef<"Account", 'String'>
   readonly balance: Prisma.FieldRef<"Account", 'Int'>
+  readonly kind: Prisma.FieldRef<"Account", 'AccountKind'>
+  readonly creditLimit: Prisma.FieldRef<"Account", 'Int'>
+  readonly statementCutoffDay: Prisma.FieldRef<"Account", 'Int'>
+  readonly paymentDueDay: Prisma.FieldRef<"Account", 'Int'>
 }
     
 
@@ -2063,27 +2462,51 @@ export type Account$plannedTransactionAlertsArgs<ExtArgs extends runtime.Types.E
 }
 
 /**
- * Account.loans
+ * Account.credits
  */
-export type Account$loansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Account$creditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Loan
+   * Select specific fields to fetch from the Credit
    */
-  select?: Prisma.LoanSelect<ExtArgs> | null
+  select?: Prisma.CreditSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Loan
+   * Omit specific fields from the Credit
    */
-  omit?: Prisma.LoanOmit<ExtArgs> | null
+  omit?: Prisma.CreditOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.LoanInclude<ExtArgs> | null
-  where?: Prisma.LoanWhereInput
-  orderBy?: Prisma.LoanOrderByWithRelationInput | Prisma.LoanOrderByWithRelationInput[]
-  cursor?: Prisma.LoanWhereUniqueInput
+  include?: Prisma.CreditInclude<ExtArgs> | null
+  where?: Prisma.CreditWhereInput
+  orderBy?: Prisma.CreditOrderByWithRelationInput | Prisma.CreditOrderByWithRelationInput[]
+  cursor?: Prisma.CreditWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.LoanScalarFieldEnum | Prisma.LoanScalarFieldEnum[]
+  distinct?: Prisma.CreditScalarFieldEnum | Prisma.CreditScalarFieldEnum[]
+}
+
+/**
+ * Account.creditPayments
+ */
+export type Account$creditPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Credit
+   */
+  select?: Prisma.CreditSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Credit
+   */
+  omit?: Prisma.CreditOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditInclude<ExtArgs> | null
+  where?: Prisma.CreditWhereInput
+  orderBy?: Prisma.CreditOrderByWithRelationInput | Prisma.CreditOrderByWithRelationInput[]
+  cursor?: Prisma.CreditWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditScalarFieldEnum | Prisma.CreditScalarFieldEnum[]
 }
 
 /**

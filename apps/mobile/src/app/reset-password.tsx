@@ -119,7 +119,7 @@ export default function ResetPasswordPage() {
           {...register('confirm')}
         />
         <Button
-          onPress={handleSubmit(onSubmit)}
+          onPress={() => void handleSubmit(onSubmit)()}
           disabled={isSubmitting || !token.trim()}
         >
           {isSubmitting ? 'Guardando...' : 'Restablecer contraseña'}

@@ -77,7 +77,7 @@ export default function RegisterPage() {
           error={errors.password?.message}
           {...register('password')}
         />
-        <Button onPress={handleSubmit(onSubmit)} disabled={isSubmitting}>
+        <Button onPress={() => void handleSubmit(onSubmit)()} disabled={isSubmitting}>
           {isSubmitting ? 'Creando...' : 'Crear cuenta'}
         </Button>
       </View>

@@ -19,7 +19,7 @@ ALTER TABLE "Category" ADD COLUMN "color" TEXT NOT NULL DEFAULT '#a8a29e';
 
 -- Backfill existing rows by name (categories are seeded from a fixed list).
 UPDATE "Category" SET
-  "icon" = CASE "name"
+  "icon" = (CASE "name"
     WHEN 'Alimentación' THEN 'ShoppingCart'
     WHEN 'Transporte' THEN 'Car'
     WHEN 'Entretenimiento' THEN 'Clapperboard'
@@ -31,7 +31,7 @@ UPDATE "Category" SET
     WHEN 'Salario' THEN 'Wallet'
     WHEN 'Freelance' THEN 'Laptop'
     ELSE 'Tag'
-  END,
+  END)::"CategoryIcon",
   "color" = CASE "name"
     WHEN 'Alimentación' THEN '#14b8a6'
     WHEN 'Transporte' THEN '#f97316'

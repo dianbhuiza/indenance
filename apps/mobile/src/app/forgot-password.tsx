@@ -95,7 +95,7 @@ export default function ForgotPasswordPage() {
           error={errors.email?.message}
           {...register('email')}
         />
-        <Button onPress={handleSubmit(onSubmit)} disabled={isSubmitting}>
+        <Button onPress={() => void handleSubmit(onSubmit)()} disabled={isSubmitting}>
           {isSubmitting ? 'Enviando...' : 'Enviar enlace de recuperación'}
         </Button>
       </View>

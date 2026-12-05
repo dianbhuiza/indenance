@@ -11,26 +11,26 @@ import {
   Request,
 } from '@nestjs/common';
 import type {
-  LoanInstallmentResponse,
-  LoanResponse,
-  LoanWithRelationsResponse,
+  CreditInstallmentResponse,
+  CreditResponse,
+  CreditWithRelationsResponse,
   ServiceResponse,
 } from '@indenance/contracts';
 import type { AuthenticatedRequest } from '../auth/guards/auth.guard';
-import { CreateLoanDto } from './dto/create-loan.dto';
-import { UpdateLoanDto } from './dto/update-loan.dto';
-import { LoansService } from './loans.service';
+import { CreateCreditDto } from './dto/create-credit.dto';
+import { UpdateCreditDto } from './dto/update-credit.dto';
+import { CreditsService } from './credits.service';
 
-@Controller('loans')
-export class LoansController {
-  constructor(private readonly loansService: LoansService) {}
+@Controller('credits')
+export class CreditsController {
+  constructor(private readonly creditsService: CreditsService) {}
 
   @Post()
   create(
     @Request() request: AuthenticatedRequest,
-    @Body() dto: CreateLoanDto,
-  ): Promise<ServiceResponse<LoanWithRelationsResponse>> {
-    return this.loansService.create(
+    @Body() dto: CreateCreditDto,
+  ): Promise<ServiceResponse<CreditWithRelationsResponse>> {
+    return this.creditsService.create(
       request.user.userId,
       request.user.tenantId,
       dto,
@@ -41,8 +41,8 @@ export class LoansController {
   findAll(
     @Request() request: AuthenticatedRequest,
     @Query('status') status?: string,
-  ): Promise<ServiceResponse<LoanWithRelationsResponse[]>> {
-    return this.loansService.findAll(
+  ): Promise<ServiceResponse<CreditWithRelationsResponse[]>> {
+    return this.creditsService.findAll(
       request.user.userId,
       request.user.tenantId,
       status,
@@ -53,8 +53,8 @@ export class LoansController {
   findOne(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<ServiceResponse<LoanWithRelationsResponse>> {
-    return this.loansService.findOne(
+  ): Promise<ServiceResponse<CreditWithRelationsResponse>> {
+    return this.creditsService.findOne(
       request.user.userId,
       request.user.tenantId,
       id,
@@ -65,9 +65,9 @@ export class LoansController {
   update(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-    @Body() dto: UpdateLoanDto,
-  ): Promise<ServiceResponse<LoanWithRelationsResponse>> {
-    return this.loansService.update(
+    @Body() dto: UpdateCreditDto,
+  ): Promise<ServiceResponse<CreditWithRelationsResponse>> {
+    return this.creditsService.update(
       request.user.userId,
       request.user.tenantId,
       id,
@@ -79,8 +79,8 @@ export class LoansController {
   remove(
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<ServiceResponse<LoanResponse>> {
-    return this.loansService.remove(
+  ): Promise<ServiceResponse<CreditResponse>> {
+    return this.creditsService.remove(
       request.user.userId,
       request.user.tenantId,
       id,
@@ -92,8 +92,8 @@ export class LoansController {
     @Request() request: AuthenticatedRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Param('installmentId', ParseUUIDPipe) installmentId: string,
-  ): Promise<ServiceResponse<LoanInstallmentResponse>> {
-    return this.loansService.payInstallment(
+  ): Promise<ServiceResponse<CreditInstallmentResponse>> {
+    return this.creditsService.payInstallment(
       request.user.userId,
       request.user.tenantId,
       id,

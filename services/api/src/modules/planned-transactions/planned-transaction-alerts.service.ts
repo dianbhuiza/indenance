@@ -119,7 +119,7 @@ export class PlannedTransactionAlertsService {
 
   /**
    * Turns an APPROVED alert into a real transaction, links it to the alert
-   * (and to the loan installment it pays, when it belongs to a loan) and
+   * (and to the credit installment it pays, when it belongs to a credit) and
    * consumes one occurrence of the recurring series, closing it when the
    * configured limit is reached. Callers must run it inside a transaction.
    */
@@ -151,9 +151,9 @@ export class PlannedTransactionAlertsService {
       throw new Error('No handler processed the transaction request');
     }
 
-    if (alert.loanInstallmentId) {
-      await tx.loanInstallment.update({
-        where: { id: alert.loanInstallmentId },
+    if (alert.creditInstallmentId) {
+      await tx.creditInstallment.update({
+        where: { id: alert.creditInstallmentId },
         data: {
           status: 'PAID',
           paidAt: new Date(),

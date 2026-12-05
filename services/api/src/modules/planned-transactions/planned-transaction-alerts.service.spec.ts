@@ -38,7 +38,7 @@ describe('PlannedTransactionAlertsService', () => {
       update: jest.fn(),
       updateMany: jest.fn(),
     },
-    loanInstallment: {
+    creditInstallment: {
       update: jest.fn(),
     },
   };
@@ -285,13 +285,13 @@ describe('PlannedTransactionAlertsService', () => {
       expect(eventEmitterMock.emitAsync).not.toHaveBeenCalled();
     });
 
-    it('marks the loan installment linked to the alert as paid', async () => {
+    it('marks the credit installment linked to the alert as paid', async () => {
       prismaTxMock.plannedTransactionAlert.updateMany.mockResolvedValue({
         count: 1,
       });
       prismaTxMock.plannedTransactionAlert.findUniqueOrThrow.mockResolvedValue({
         ...alertMock,
-        loanInstallmentId: 'li-1',
+        creditInstallmentId: 'li-1',
         account: { userId: 'user-1' },
       });
       prismaTxMock.plannedTransaction.findUnique.mockResolvedValue(
@@ -309,7 +309,7 @@ describe('PlannedTransactionAlertsService', () => {
 
       await service.approve('user-1', 'tenant-1', 'al-1');
 
-      expect(prismaTxMock.loanInstallment.update).toHaveBeenCalledWith({
+      expect(prismaTxMock.creditInstallment.update).toHaveBeenCalledWith({
         where: { id: 'li-1' },
         data: {
           status: 'PAID',

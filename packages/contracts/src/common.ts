@@ -40,5 +40,11 @@ export type Interval = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY';
 export type Role = 'USER' | 'ADMIN';
 export type PlannedTransactionStatus = 'ACTIVE' | 'COMPLETED';
 export type PlannedTransactionAlertStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
-export type LoanStatus = 'ACTIVE' | 'COMPLETED' | 'CANCELLED';
-export type LoanInstallmentStatus = 'PENDING' | 'PAID';
+export type AccountKind = 'DEBIT' | 'CREDIT';
+export type CreditType = 'PERSONAL' | 'CARD';
+export type InterestType = 'SIMPLE' | 'COMPOUND' | 'FIXED_TOTAL';
+export type CreditStatus = 'ACTIVE' | 'COMPLETED' | 'CANCELLED';
+export type CreditInstallmentStatus = 'PENDING' | 'PAID';
+export type NotificationType =
+  | 'CREDIT_INSTALLMENT_REMINDER'
+  | 'CREDIT_INSTALLMENT_DUE';

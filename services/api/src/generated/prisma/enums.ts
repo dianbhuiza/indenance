@@ -17,6 +17,14 @@ export const Role = {
 export type Role = (typeof Role)[keyof typeof Role]
 
 
+export const AccountKind = {
+  DEBIT: 'DEBIT',
+  CREDIT: 'CREDIT'
+} as const
+
+export type AccountKind = (typeof AccountKind)[keyof typeof AccountKind]
+
+
 export const TransactionType = {
   INCOME: 'INCOME',
   EXPENSE: 'EXPENSE'
@@ -69,18 +77,43 @@ export const PlannedTransactionAlertStatus = {
 export type PlannedTransactionAlertStatus = (typeof PlannedTransactionAlertStatus)[keyof typeof PlannedTransactionAlertStatus]
 
 
-export const LoanStatus = {
+export const CreditType = {
+  PERSONAL: 'PERSONAL',
+  CARD: 'CARD'
+} as const
+
+export type CreditType = (typeof CreditType)[keyof typeof CreditType]
+
+
+export const InterestType = {
+  SIMPLE: 'SIMPLE',
+  COMPOUND: 'COMPOUND',
+  FIXED_TOTAL: 'FIXED_TOTAL'
+} as const
+
+export type InterestType = (typeof InterestType)[keyof typeof InterestType]
+
+
+export const CreditStatus = {
   ACTIVE: 'ACTIVE',
   COMPLETED: 'COMPLETED',
   CANCELLED: 'CANCELLED'
 } as const
 
-export type LoanStatus = (typeof LoanStatus)[keyof typeof LoanStatus]
+export type CreditStatus = (typeof CreditStatus)[keyof typeof CreditStatus]
 
 
-export const LoanInstallmentStatus = {
+export const CreditInstallmentStatus = {
   PENDING: 'PENDING',
   PAID: 'PAID'
 } as const
 
-export type LoanInstallmentStatus = (typeof LoanInstallmentStatus)[keyof typeof LoanInstallmentStatus]
+export type CreditInstallmentStatus = (typeof CreditInstallmentStatus)[keyof typeof CreditInstallmentStatus]
+
+
+export const NotificationType = {
+  CREDIT_INSTALLMENT_REMINDER: 'CREDIT_INSTALLMENT_REMINDER',
+  CREDIT_INSTALLMENT_DUE: 'CREDIT_INSTALLMENT_DUE'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

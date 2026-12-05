@@ -409,8 +409,10 @@ export const ModelName = {
   PlannedTransactionAlert: 'PlannedTransactionAlert',
   ShoppingList: 'ShoppingList',
   ShoppingListItem: 'ShoppingListItem',
-  Loan: 'Loan',
-  LoanInstallment: 'LoanInstallment'
+  WishlistItem: 'WishlistItem',
+  Credit: 'Credit',
+  CreditInstallment: 'CreditInstallment',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshToken" | "authMethod" | "tenant" | "account" | "transaction" | "category" | "budget" | "plannedTransaction" | "plannedTransactionAlert" | "shoppingList" | "shoppingListItem" | "loan" | "loanInstallment"
+    modelProps: "user" | "refreshToken" | "authMethod" | "tenant" | "account" | "transaction" | "category" | "budget" | "plannedTransaction" | "plannedTransactionAlert" | "shoppingList" | "shoppingListItem" | "wishlistItem" | "credit" | "creditInstallment" | "notification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1318,151 +1320,299 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Loan: {
-      payload: Prisma.$LoanPayload<ExtArgs>
-      fields: Prisma.LoanFieldRefs
+    WishlistItem: {
+      payload: Prisma.$WishlistItemPayload<ExtArgs>
+      fields: Prisma.WishlistItemFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.LoanFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload> | null
+          args: Prisma.WishlistItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.LoanFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload>
+          args: Prisma.WishlistItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload>
         }
         findFirst: {
-          args: Prisma.LoanFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload> | null
+          args: Prisma.WishlistItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.LoanFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload>
+          args: Prisma.WishlistItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload>
         }
         findMany: {
-          args: Prisma.LoanFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload>[]
+          args: Prisma.WishlistItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload>[]
         }
         create: {
-          args: Prisma.LoanCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload>
+          args: Prisma.WishlistItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload>
         }
         createMany: {
-          args: Prisma.LoanCreateManyArgs<ExtArgs>
+          args: Prisma.WishlistItemCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.LoanCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload>[]
+          args: Prisma.WishlistItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload>[]
         }
         delete: {
-          args: Prisma.LoanDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload>
+          args: Prisma.WishlistItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload>
         }
         update: {
-          args: Prisma.LoanUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload>
+          args: Prisma.WishlistItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload>
         }
         deleteMany: {
-          args: Prisma.LoanDeleteManyArgs<ExtArgs>
+          args: Prisma.WishlistItemDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.LoanUpdateManyArgs<ExtArgs>
+          args: Prisma.WishlistItemUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.LoanUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload>[]
+          args: Prisma.WishlistItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload>[]
         }
         upsert: {
-          args: Prisma.LoanUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanPayload>
+          args: Prisma.WishlistItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WishlistItemPayload>
         }
         aggregate: {
-          args: Prisma.LoanAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateLoan>
+          args: Prisma.WishlistItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWishlistItem>
         }
         groupBy: {
-          args: Prisma.LoanGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.LoanGroupByOutputType>[]
+          args: Prisma.WishlistItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WishlistItemGroupByOutputType>[]
         }
         count: {
-          args: Prisma.LoanCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.LoanCountAggregateOutputType> | number
+          args: Prisma.WishlistItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WishlistItemCountAggregateOutputType> | number
         }
       }
     }
-    LoanInstallment: {
-      payload: Prisma.$LoanInstallmentPayload<ExtArgs>
-      fields: Prisma.LoanInstallmentFieldRefs
+    Credit: {
+      payload: Prisma.$CreditPayload<ExtArgs>
+      fields: Prisma.CreditFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.LoanInstallmentFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload> | null
+          args: Prisma.CreditFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.LoanInstallmentFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload>
+          args: Prisma.CreditFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload>
         }
         findFirst: {
-          args: Prisma.LoanInstallmentFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload> | null
+          args: Prisma.CreditFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.LoanInstallmentFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload>
+          args: Prisma.CreditFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload>
         }
         findMany: {
-          args: Prisma.LoanInstallmentFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload>[]
+          args: Prisma.CreditFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload>[]
         }
         create: {
-          args: Prisma.LoanInstallmentCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload>
+          args: Prisma.CreditCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload>
         }
         createMany: {
-          args: Prisma.LoanInstallmentCreateManyArgs<ExtArgs>
+          args: Prisma.CreditCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.LoanInstallmentCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload>[]
+          args: Prisma.CreditCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload>[]
         }
         delete: {
-          args: Prisma.LoanInstallmentDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload>
+          args: Prisma.CreditDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload>
         }
         update: {
-          args: Prisma.LoanInstallmentUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload>
+          args: Prisma.CreditUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload>
         }
         deleteMany: {
-          args: Prisma.LoanInstallmentDeleteManyArgs<ExtArgs>
+          args: Prisma.CreditDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.LoanInstallmentUpdateManyArgs<ExtArgs>
+          args: Prisma.CreditUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.LoanInstallmentUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload>[]
+          args: Prisma.CreditUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload>[]
         }
         upsert: {
-          args: Prisma.LoanInstallmentUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanInstallmentPayload>
+          args: Prisma.CreditUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPayload>
         }
         aggregate: {
-          args: Prisma.LoanInstallmentAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateLoanInstallment>
+          args: Prisma.CreditAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCredit>
         }
         groupBy: {
-          args: Prisma.LoanInstallmentGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.LoanInstallmentGroupByOutputType>[]
+          args: Prisma.CreditGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditGroupByOutputType>[]
         }
         count: {
-          args: Prisma.LoanInstallmentCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.LoanInstallmentCountAggregateOutputType> | number
+          args: Prisma.CreditCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditCountAggregateOutputType> | number
+        }
+      }
+    }
+    CreditInstallment: {
+      payload: Prisma.$CreditInstallmentPayload<ExtArgs>
+      fields: Prisma.CreditInstallmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CreditInstallmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CreditInstallmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload>
+        }
+        findFirst: {
+          args: Prisma.CreditInstallmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CreditInstallmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload>
+        }
+        findMany: {
+          args: Prisma.CreditInstallmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload>[]
+        }
+        create: {
+          args: Prisma.CreditInstallmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload>
+        }
+        createMany: {
+          args: Prisma.CreditInstallmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CreditInstallmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload>[]
+        }
+        delete: {
+          args: Prisma.CreditInstallmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload>
+        }
+        update: {
+          args: Prisma.CreditInstallmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.CreditInstallmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CreditInstallmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CreditInstallmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.CreditInstallmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditInstallmentPayload>
+        }
+        aggregate: {
+          args: Prisma.CreditInstallmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCreditInstallment>
+        }
+        groupBy: {
+          args: Prisma.CreditInstallmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditInstallmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CreditInstallmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditInstallmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    Notification: {
+      payload: Prisma.$NotificationPayload<ExtArgs>
+      fields: Prisma.NotificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        findFirst: {
+          args: Prisma.NotificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        findMany: {
+          args: Prisma.NotificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        create: {
+          args: Prisma.NotificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        createMany: {
+          args: Prisma.NotificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        delete: {
+          args: Prisma.NotificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        update: {
+          args: Prisma.NotificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.NotificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        aggregate: {
+          args: Prisma.NotificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotification>
+        }
+        groupBy: {
+          args: Prisma.NotificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NotificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationCountAggregateOutputType> | number
         }
       }
     }
@@ -1563,7 +1713,11 @@ export const AccountScalarFieldEnum = {
   tenantId: 'tenantId',
   name: 'name',
   currency: 'currency',
-  balance: 'balance'
+  balance: 'balance',
+  kind: 'kind',
+  creditLimit: 'creditLimit',
+  statementCutoffDay: 'statementCutoffDay',
+  paymentDueDay: 'paymentDueDay'
 } as const
 
 export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
@@ -1624,7 +1778,7 @@ export const PlannedTransactionScalarFieldEnum = {
   requiresApproval: 'requiresApproval',
   occurrences: 'occurrences',
   completedOccurrences: 'completedOccurrences',
-  loanId: 'loanId'
+  creditId: 'creditId'
 } as const
 
 export type PlannedTransactionScalarFieldEnum = (typeof PlannedTransactionScalarFieldEnum)[keyof typeof PlannedTransactionScalarFieldEnum]
@@ -1641,7 +1795,7 @@ export const PlannedTransactionAlertScalarFieldEnum = {
   dueAt: 'dueAt',
   status: 'status',
   transactionId: 'transactionId',
-  loanInstallmentId: 'loanInstallmentId',
+  creditInstallmentId: 'creditInstallmentId',
   createdAt: 'createdAt',
   resolvedAt: 'resolvedAt'
 } as const
@@ -1652,6 +1806,7 @@ export type PlannedTransactionAlertScalarFieldEnum = (typeof PlannedTransactionA
 export const ShoppingListScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  favorite: 'favorite',
   tenantId: 'tenantId',
   deletedAt: 'deletedAt',
   purchasedAt: 'purchasedAt'
@@ -1673,31 +1828,56 @@ export const ShoppingListItemScalarFieldEnum = {
 export type ShoppingListItemScalarFieldEnum = (typeof ShoppingListItemScalarFieldEnum)[keyof typeof ShoppingListItemScalarFieldEnum]
 
 
-export const LoanScalarFieldEnum = {
+export const WishlistItemScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  url: 'url',
+  price: 'price',
+  isPurchased: 'isPurchased',
+  purchasedAt: 'purchasedAt',
+  createdAt: 'createdAt',
+  deletedAt: 'deletedAt',
+  categoryId: 'categoryId',
+  tenantId: 'tenantId'
+} as const
+
+export type WishlistItemScalarFieldEnum = (typeof WishlistItemScalarFieldEnum)[keyof typeof WishlistItemScalarFieldEnum]
+
+
+export const CreditScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
   accountId: 'accountId',
+  paymentAccountId: 'paymentAccountId',
   tenantId: 'tenantId',
   principal: 'principal',
-  interestPercent: 'interestPercent',
+  interestType: 'interestType',
+  interestRate: 'interestRate',
+  compoundingInterval: 'compoundingInterval',
+  interestPeriods: 'interestPeriods',
   totalRepayment: 'totalRepayment',
   interestAmount: 'interestAmount',
   installments: 'installments',
   installmentAmount: 'installmentAmount',
   interval: 'interval',
   startDate: 'startDate',
+  firstDueDate: 'firstDueDate',
+  statementCutoffDay: 'statementCutoffDay',
+  paymentDueDay: 'paymentDueDay',
+  reminderDaysBefore: 'reminderDaysBefore',
   status: 'status',
   deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   categoryId: 'categoryId'
 } as const
 
-export type LoanScalarFieldEnum = (typeof LoanScalarFieldEnum)[keyof typeof LoanScalarFieldEnum]
+export type CreditScalarFieldEnum = (typeof CreditScalarFieldEnum)[keyof typeof CreditScalarFieldEnum]
 
 
-export const LoanInstallmentScalarFieldEnum = {
+export const CreditInstallmentScalarFieldEnum = {
   id: 'id',
-  loanId: 'loanId',
+  creditId: 'creditId',
   number: 'number',
   dueAt: 'dueAt',
   amount: 'amount',
@@ -1706,7 +1886,24 @@ export const LoanInstallmentScalarFieldEnum = {
   transactionId: 'transactionId'
 } as const
 
-export type LoanInstallmentScalarFieldEnum = (typeof LoanInstallmentScalarFieldEnum)[keyof typeof LoanInstallmentScalarFieldEnum]
+export type CreditInstallmentScalarFieldEnum = (typeof CreditInstallmentScalarFieldEnum)[keyof typeof CreditInstallmentScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tenantId: 'tenantId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  creditId: 'creditId',
+  creditInstallmentId: 'creditInstallmentId',
+  dueAt: 'dueAt',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1796,6 +1993,20 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'AccountKind'
+ */
+export type EnumAccountKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccountKind'>
+    
+
+
+/**
+ * Reference to a field of type 'AccountKind[]'
+ */
+export type ListEnumAccountKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccountKind[]'>
+    
+
+
+/**
  * Reference to a field of type 'TransactionType'
  */
 export type EnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType'>
@@ -1873,6 +2084,34 @@ export type ListEnumPlannedTransactionAlertStatusFieldRefInput<$PrismaModel> = F
 
 
 /**
+ * Reference to a field of type 'CreditType'
+ */
+export type EnumCreditTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditType'>
+    
+
+
+/**
+ * Reference to a field of type 'CreditType[]'
+ */
+export type ListEnumCreditTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InterestType'
+ */
+export type EnumInterestTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InterestType'>
+    
+
+
+/**
+ * Reference to a field of type 'InterestType[]'
+ */
+export type ListEnumInterestTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InterestType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1887,30 +2126,44 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
- * Reference to a field of type 'LoanStatus'
+ * Reference to a field of type 'CreditStatus'
  */
-export type EnumLoanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoanStatus'>
+export type EnumCreditStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditStatus'>
     
 
 
 /**
- * Reference to a field of type 'LoanStatus[]'
+ * Reference to a field of type 'CreditStatus[]'
  */
-export type ListEnumLoanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoanStatus[]'>
+export type ListEnumCreditStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditStatus[]'>
     
 
 
 /**
- * Reference to a field of type 'LoanInstallmentStatus'
+ * Reference to a field of type 'CreditInstallmentStatus'
  */
-export type EnumLoanInstallmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoanInstallmentStatus'>
+export type EnumCreditInstallmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditInstallmentStatus'>
     
 
 
 /**
- * Reference to a field of type 'LoanInstallmentStatus[]'
+ * Reference to a field of type 'CreditInstallmentStatus[]'
  */
-export type ListEnumLoanInstallmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoanInstallmentStatus[]'>
+export type ListEnumCreditInstallmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditInstallmentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'NotificationType'
+ */
+export type EnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType'>
+    
+
+
+/**
+ * Reference to a field of type 'NotificationType[]'
+ */
+export type ListEnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType[]'>
     
 
 /**
@@ -2076,8 +2329,10 @@ export type GlobalOmitConfig = {
   plannedTransactionAlert?: Prisma.PlannedTransactionAlertOmit
   shoppingList?: Prisma.ShoppingListOmit
   shoppingListItem?: Prisma.ShoppingListItemOmit
-  loan?: Prisma.LoanOmit
-  loanInstallment?: Prisma.LoanInstallmentOmit
+  wishlistItem?: Prisma.WishlistItemOmit
+  credit?: Prisma.CreditOmit
+  creditInstallment?: Prisma.CreditInstallmentOmit
+  notification?: Prisma.NotificationOmit
 }
 
 /* Types for Logging */

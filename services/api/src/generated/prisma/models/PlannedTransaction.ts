@@ -53,7 +53,7 @@ export type PlannedTransactionMinAggregateOutputType = {
   requiresApproval: boolean | null
   occurrences: number | null
   completedOccurrences: number | null
-  loanId: string | null
+  creditId: string | null
 }
 
 export type PlannedTransactionMaxAggregateOutputType = {
@@ -71,7 +71,7 @@ export type PlannedTransactionMaxAggregateOutputType = {
   requiresApproval: boolean | null
   occurrences: number | null
   completedOccurrences: number | null
-  loanId: string | null
+  creditId: string | null
 }
 
 export type PlannedTransactionCountAggregateOutputType = {
@@ -89,7 +89,7 @@ export type PlannedTransactionCountAggregateOutputType = {
   requiresApproval: number
   occurrences: number
   completedOccurrences: number
-  loanId: number
+  creditId: number
   _all: number
 }
 
@@ -121,7 +121,7 @@ export type PlannedTransactionMinAggregateInputType = {
   requiresApproval?: true
   occurrences?: true
   completedOccurrences?: true
-  loanId?: true
+  creditId?: true
 }
 
 export type PlannedTransactionMaxAggregateInputType = {
@@ -139,7 +139,7 @@ export type PlannedTransactionMaxAggregateInputType = {
   requiresApproval?: true
   occurrences?: true
   completedOccurrences?: true
-  loanId?: true
+  creditId?: true
 }
 
 export type PlannedTransactionCountAggregateInputType = {
@@ -157,7 +157,7 @@ export type PlannedTransactionCountAggregateInputType = {
   requiresApproval?: true
   occurrences?: true
   completedOccurrences?: true
-  loanId?: true
+  creditId?: true
   _all?: true
 }
 
@@ -262,7 +262,7 @@ export type PlannedTransactionGroupByOutputType = {
   requiresApproval: boolean
   occurrences: number | null
   completedOccurrences: number
-  loanId: string | null
+  creditId: string | null
   _count: PlannedTransactionCountAggregateOutputType | null
   _avg: PlannedTransactionAvgAggregateOutputType | null
   _sum: PlannedTransactionSumAggregateOutputType | null
@@ -303,11 +303,11 @@ export type PlannedTransactionWhereInput = {
   requiresApproval?: Prisma.BoolFilter<"PlannedTransaction"> | boolean
   occurrences?: Prisma.IntNullableFilter<"PlannedTransaction"> | number | null
   completedOccurrences?: Prisma.IntFilter<"PlannedTransaction"> | number
-  loanId?: Prisma.StringNullableFilter<"PlannedTransaction"> | string | null
+  creditId?: Prisma.StringNullableFilter<"PlannedTransaction"> | string | null
   account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   Tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
-  loan?: Prisma.XOR<Prisma.LoanNullableScalarRelationFilter, Prisma.LoanWhereInput> | null
+  credit?: Prisma.XOR<Prisma.CreditNullableScalarRelationFilter, Prisma.CreditWhereInput> | null
   alerts?: Prisma.PlannedTransactionAlertListRelationFilter
 }
 
@@ -326,17 +326,17 @@ export type PlannedTransactionOrderByWithRelationInput = {
   requiresApproval?: Prisma.SortOrder
   occurrences?: Prisma.SortOrderInput | Prisma.SortOrder
   completedOccurrences?: Prisma.SortOrder
-  loanId?: Prisma.SortOrderInput | Prisma.SortOrder
+  creditId?: Prisma.SortOrderInput | Prisma.SortOrder
   account?: Prisma.AccountOrderByWithRelationInput
   category?: Prisma.CategoryOrderByWithRelationInput
   Tenant?: Prisma.TenantOrderByWithRelationInput
-  loan?: Prisma.LoanOrderByWithRelationInput
+  credit?: Prisma.CreditOrderByWithRelationInput
   alerts?: Prisma.PlannedTransactionAlertOrderByRelationAggregateInput
 }
 
 export type PlannedTransactionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  loanId?: string
+  creditId?: string
   AND?: Prisma.PlannedTransactionWhereInput | Prisma.PlannedTransactionWhereInput[]
   OR?: Prisma.PlannedTransactionWhereInput[]
   NOT?: Prisma.PlannedTransactionWhereInput | Prisma.PlannedTransactionWhereInput[]
@@ -356,9 +356,9 @@ export type PlannedTransactionWhereUniqueInput = Prisma.AtLeast<{
   account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   Tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
-  loan?: Prisma.XOR<Prisma.LoanNullableScalarRelationFilter, Prisma.LoanWhereInput> | null
+  credit?: Prisma.XOR<Prisma.CreditNullableScalarRelationFilter, Prisma.CreditWhereInput> | null
   alerts?: Prisma.PlannedTransactionAlertListRelationFilter
-}, "id" | "loanId">
+}, "id" | "creditId">
 
 export type PlannedTransactionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -375,7 +375,7 @@ export type PlannedTransactionOrderByWithAggregationInput = {
   requiresApproval?: Prisma.SortOrder
   occurrences?: Prisma.SortOrderInput | Prisma.SortOrder
   completedOccurrences?: Prisma.SortOrder
-  loanId?: Prisma.SortOrderInput | Prisma.SortOrder
+  creditId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PlannedTransactionCountOrderByAggregateInput
   _avg?: Prisma.PlannedTransactionAvgOrderByAggregateInput
   _max?: Prisma.PlannedTransactionMaxOrderByAggregateInput
@@ -401,7 +401,7 @@ export type PlannedTransactionScalarWhereWithAggregatesInput = {
   requiresApproval?: Prisma.BoolWithAggregatesFilter<"PlannedTransaction"> | boolean
   occurrences?: Prisma.IntNullableWithAggregatesFilter<"PlannedTransaction"> | number | null
   completedOccurrences?: Prisma.IntWithAggregatesFilter<"PlannedTransaction"> | number
-  loanId?: Prisma.StringNullableWithAggregatesFilter<"PlannedTransaction"> | string | null
+  creditId?: Prisma.StringNullableWithAggregatesFilter<"PlannedTransaction"> | string | null
 }
 
 export type PlannedTransactionCreateInput = {
@@ -419,7 +419,7 @@ export type PlannedTransactionCreateInput = {
   account: Prisma.AccountCreateNestedOneWithoutPlannedTransactionsInput
   category?: Prisma.CategoryCreateNestedOneWithoutPlannedTransactionsInput
   Tenant: Prisma.TenantCreateNestedOneWithoutPlannedTransactionsInput
-  loan?: Prisma.LoanCreateNestedOneWithoutPlannedTransactionInput
+  credit?: Prisma.CreditCreateNestedOneWithoutPlannedTransactionInput
   alerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutPlannedTransactionInput
 }
 
@@ -438,7 +438,7 @@ export type PlannedTransactionUncheckedCreateInput = {
   requiresApproval?: boolean
   occurrences?: number | null
   completedOccurrences?: number
-  loanId?: string | null
+  creditId?: string | null
   alerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutPlannedTransactionInput
 }
 
@@ -457,7 +457,7 @@ export type PlannedTransactionUpdateInput = {
   account?: Prisma.AccountUpdateOneRequiredWithoutPlannedTransactionsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutPlannedTransactionsNestedInput
   Tenant?: Prisma.TenantUpdateOneRequiredWithoutPlannedTransactionsNestedInput
-  loan?: Prisma.LoanUpdateOneWithoutPlannedTransactionNestedInput
+  credit?: Prisma.CreditUpdateOneWithoutPlannedTransactionNestedInput
   alerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutPlannedTransactionNestedInput
 }
 
@@ -476,7 +476,7 @@ export type PlannedTransactionUncheckedUpdateInput = {
   requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   occurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
-  loanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutPlannedTransactionNestedInput
 }
 
@@ -495,7 +495,7 @@ export type PlannedTransactionCreateManyInput = {
   requiresApproval?: boolean
   occurrences?: number | null
   completedOccurrences?: number
-  loanId?: string | null
+  creditId?: string | null
 }
 
 export type PlannedTransactionUpdateManyMutationInput = {
@@ -527,7 +527,7 @@ export type PlannedTransactionUncheckedUpdateManyInput = {
   requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   occurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
-  loanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PlannedTransactionListRelationFilter = {
@@ -555,7 +555,7 @@ export type PlannedTransactionCountOrderByAggregateInput = {
   requiresApproval?: Prisma.SortOrder
   occurrences?: Prisma.SortOrder
   completedOccurrences?: Prisma.SortOrder
-  loanId?: Prisma.SortOrder
+  creditId?: Prisma.SortOrder
 }
 
 export type PlannedTransactionAvgOrderByAggregateInput = {
@@ -579,7 +579,7 @@ export type PlannedTransactionMaxOrderByAggregateInput = {
   requiresApproval?: Prisma.SortOrder
   occurrences?: Prisma.SortOrder
   completedOccurrences?: Prisma.SortOrder
-  loanId?: Prisma.SortOrder
+  creditId?: Prisma.SortOrder
 }
 
 export type PlannedTransactionMinOrderByAggregateInput = {
@@ -597,7 +597,7 @@ export type PlannedTransactionMinOrderByAggregateInput = {
   requiresApproval?: Prisma.SortOrder
   occurrences?: Prisma.SortOrder
   completedOccurrences?: Prisma.SortOrder
-  loanId?: Prisma.SortOrder
+  creditId?: Prisma.SortOrder
 }
 
 export type PlannedTransactionSumOrderByAggregateInput = {
@@ -760,36 +760,36 @@ export type PlannedTransactionUpdateOneRequiredWithoutAlertsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PlannedTransactionUpdateToOneWithWhereWithoutAlertsInput, Prisma.PlannedTransactionUpdateWithoutAlertsInput>, Prisma.PlannedTransactionUncheckedUpdateWithoutAlertsInput>
 }
 
-export type PlannedTransactionCreateNestedOneWithoutLoanInput = {
-  create?: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutLoanInput, Prisma.PlannedTransactionUncheckedCreateWithoutLoanInput>
-  connectOrCreate?: Prisma.PlannedTransactionCreateOrConnectWithoutLoanInput
+export type PlannedTransactionCreateNestedOneWithoutCreditInput = {
+  create?: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutCreditInput, Prisma.PlannedTransactionUncheckedCreateWithoutCreditInput>
+  connectOrCreate?: Prisma.PlannedTransactionCreateOrConnectWithoutCreditInput
   connect?: Prisma.PlannedTransactionWhereUniqueInput
 }
 
-export type PlannedTransactionUncheckedCreateNestedOneWithoutLoanInput = {
-  create?: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutLoanInput, Prisma.PlannedTransactionUncheckedCreateWithoutLoanInput>
-  connectOrCreate?: Prisma.PlannedTransactionCreateOrConnectWithoutLoanInput
+export type PlannedTransactionUncheckedCreateNestedOneWithoutCreditInput = {
+  create?: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutCreditInput, Prisma.PlannedTransactionUncheckedCreateWithoutCreditInput>
+  connectOrCreate?: Prisma.PlannedTransactionCreateOrConnectWithoutCreditInput
   connect?: Prisma.PlannedTransactionWhereUniqueInput
 }
 
-export type PlannedTransactionUpdateOneWithoutLoanNestedInput = {
-  create?: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutLoanInput, Prisma.PlannedTransactionUncheckedCreateWithoutLoanInput>
-  connectOrCreate?: Prisma.PlannedTransactionCreateOrConnectWithoutLoanInput
-  upsert?: Prisma.PlannedTransactionUpsertWithoutLoanInput
+export type PlannedTransactionUpdateOneWithoutCreditNestedInput = {
+  create?: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutCreditInput, Prisma.PlannedTransactionUncheckedCreateWithoutCreditInput>
+  connectOrCreate?: Prisma.PlannedTransactionCreateOrConnectWithoutCreditInput
+  upsert?: Prisma.PlannedTransactionUpsertWithoutCreditInput
   disconnect?: Prisma.PlannedTransactionWhereInput | boolean
   delete?: Prisma.PlannedTransactionWhereInput | boolean
   connect?: Prisma.PlannedTransactionWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PlannedTransactionUpdateToOneWithWhereWithoutLoanInput, Prisma.PlannedTransactionUpdateWithoutLoanInput>, Prisma.PlannedTransactionUncheckedUpdateWithoutLoanInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlannedTransactionUpdateToOneWithWhereWithoutCreditInput, Prisma.PlannedTransactionUpdateWithoutCreditInput>, Prisma.PlannedTransactionUncheckedUpdateWithoutCreditInput>
 }
 
-export type PlannedTransactionUncheckedUpdateOneWithoutLoanNestedInput = {
-  create?: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutLoanInput, Prisma.PlannedTransactionUncheckedCreateWithoutLoanInput>
-  connectOrCreate?: Prisma.PlannedTransactionCreateOrConnectWithoutLoanInput
-  upsert?: Prisma.PlannedTransactionUpsertWithoutLoanInput
+export type PlannedTransactionUncheckedUpdateOneWithoutCreditNestedInput = {
+  create?: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutCreditInput, Prisma.PlannedTransactionUncheckedCreateWithoutCreditInput>
+  connectOrCreate?: Prisma.PlannedTransactionCreateOrConnectWithoutCreditInput
+  upsert?: Prisma.PlannedTransactionUpsertWithoutCreditInput
   disconnect?: Prisma.PlannedTransactionWhereInput | boolean
   delete?: Prisma.PlannedTransactionWhereInput | boolean
   connect?: Prisma.PlannedTransactionWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PlannedTransactionUpdateToOneWithWhereWithoutLoanInput, Prisma.PlannedTransactionUpdateWithoutLoanInput>, Prisma.PlannedTransactionUncheckedUpdateWithoutLoanInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlannedTransactionUpdateToOneWithWhereWithoutCreditInput, Prisma.PlannedTransactionUpdateWithoutCreditInput>, Prisma.PlannedTransactionUncheckedUpdateWithoutCreditInput>
 }
 
 export type PlannedTransactionCreateWithoutTenantInput = {
@@ -806,7 +806,7 @@ export type PlannedTransactionCreateWithoutTenantInput = {
   completedOccurrences?: number
   account: Prisma.AccountCreateNestedOneWithoutPlannedTransactionsInput
   category?: Prisma.CategoryCreateNestedOneWithoutPlannedTransactionsInput
-  loan?: Prisma.LoanCreateNestedOneWithoutPlannedTransactionInput
+  credit?: Prisma.CreditCreateNestedOneWithoutPlannedTransactionInput
   alerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutPlannedTransactionInput
 }
 
@@ -824,7 +824,7 @@ export type PlannedTransactionUncheckedCreateWithoutTenantInput = {
   requiresApproval?: boolean
   occurrences?: number | null
   completedOccurrences?: number
-  loanId?: string | null
+  creditId?: string | null
   alerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutPlannedTransactionInput
 }
 
@@ -872,7 +872,7 @@ export type PlannedTransactionScalarWhereInput = {
   requiresApproval?: Prisma.BoolFilter<"PlannedTransaction"> | boolean
   occurrences?: Prisma.IntNullableFilter<"PlannedTransaction"> | number | null
   completedOccurrences?: Prisma.IntFilter<"PlannedTransaction"> | number
-  loanId?: Prisma.StringNullableFilter<"PlannedTransaction"> | string | null
+  creditId?: Prisma.StringNullableFilter<"PlannedTransaction"> | string | null
 }
 
 export type PlannedTransactionCreateWithoutAccountInput = {
@@ -889,7 +889,7 @@ export type PlannedTransactionCreateWithoutAccountInput = {
   completedOccurrences?: number
   category?: Prisma.CategoryCreateNestedOneWithoutPlannedTransactionsInput
   Tenant: Prisma.TenantCreateNestedOneWithoutPlannedTransactionsInput
-  loan?: Prisma.LoanCreateNestedOneWithoutPlannedTransactionInput
+  credit?: Prisma.CreditCreateNestedOneWithoutPlannedTransactionInput
   alerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutPlannedTransactionInput
 }
 
@@ -907,7 +907,7 @@ export type PlannedTransactionUncheckedCreateWithoutAccountInput = {
   requiresApproval?: boolean
   occurrences?: number | null
   completedOccurrences?: number
-  loanId?: string | null
+  creditId?: string | null
   alerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutPlannedTransactionInput
 }
 
@@ -951,7 +951,7 @@ export type PlannedTransactionCreateWithoutCategoryInput = {
   completedOccurrences?: number
   account: Prisma.AccountCreateNestedOneWithoutPlannedTransactionsInput
   Tenant: Prisma.TenantCreateNestedOneWithoutPlannedTransactionsInput
-  loan?: Prisma.LoanCreateNestedOneWithoutPlannedTransactionInput
+  credit?: Prisma.CreditCreateNestedOneWithoutPlannedTransactionInput
   alerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutPlannedTransactionInput
 }
 
@@ -969,7 +969,7 @@ export type PlannedTransactionUncheckedCreateWithoutCategoryInput = {
   requiresApproval?: boolean
   occurrences?: number | null
   completedOccurrences?: number
-  loanId?: string | null
+  creditId?: string | null
   alerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutPlannedTransactionInput
 }
 
@@ -1014,7 +1014,7 @@ export type PlannedTransactionCreateWithoutAlertsInput = {
   account: Prisma.AccountCreateNestedOneWithoutPlannedTransactionsInput
   category?: Prisma.CategoryCreateNestedOneWithoutPlannedTransactionsInput
   Tenant: Prisma.TenantCreateNestedOneWithoutPlannedTransactionsInput
-  loan?: Prisma.LoanCreateNestedOneWithoutPlannedTransactionInput
+  credit?: Prisma.CreditCreateNestedOneWithoutPlannedTransactionInput
 }
 
 export type PlannedTransactionUncheckedCreateWithoutAlertsInput = {
@@ -1032,7 +1032,7 @@ export type PlannedTransactionUncheckedCreateWithoutAlertsInput = {
   requiresApproval?: boolean
   occurrences?: number | null
   completedOccurrences?: number
-  loanId?: string | null
+  creditId?: string | null
 }
 
 export type PlannedTransactionCreateOrConnectWithoutAlertsInput = {
@@ -1066,7 +1066,7 @@ export type PlannedTransactionUpdateWithoutAlertsInput = {
   account?: Prisma.AccountUpdateOneRequiredWithoutPlannedTransactionsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutPlannedTransactionsNestedInput
   Tenant?: Prisma.TenantUpdateOneRequiredWithoutPlannedTransactionsNestedInput
-  loan?: Prisma.LoanUpdateOneWithoutPlannedTransactionNestedInput
+  credit?: Prisma.CreditUpdateOneWithoutPlannedTransactionNestedInput
 }
 
 export type PlannedTransactionUncheckedUpdateWithoutAlertsInput = {
@@ -1084,10 +1084,10 @@ export type PlannedTransactionUncheckedUpdateWithoutAlertsInput = {
   requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   occurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
-  loanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type PlannedTransactionCreateWithoutLoanInput = {
+export type PlannedTransactionCreateWithoutCreditInput = {
   id?: string
   amount: number
   isRecurring?: boolean
@@ -1105,7 +1105,7 @@ export type PlannedTransactionCreateWithoutLoanInput = {
   alerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutPlannedTransactionInput
 }
 
-export type PlannedTransactionUncheckedCreateWithoutLoanInput = {
+export type PlannedTransactionUncheckedCreateWithoutCreditInput = {
   id?: string
   accountId: string
   amount: number
@@ -1123,23 +1123,23 @@ export type PlannedTransactionUncheckedCreateWithoutLoanInput = {
   alerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutPlannedTransactionInput
 }
 
-export type PlannedTransactionCreateOrConnectWithoutLoanInput = {
+export type PlannedTransactionCreateOrConnectWithoutCreditInput = {
   where: Prisma.PlannedTransactionWhereUniqueInput
-  create: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutLoanInput, Prisma.PlannedTransactionUncheckedCreateWithoutLoanInput>
+  create: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutCreditInput, Prisma.PlannedTransactionUncheckedCreateWithoutCreditInput>
 }
 
-export type PlannedTransactionUpsertWithoutLoanInput = {
-  update: Prisma.XOR<Prisma.PlannedTransactionUpdateWithoutLoanInput, Prisma.PlannedTransactionUncheckedUpdateWithoutLoanInput>
-  create: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutLoanInput, Prisma.PlannedTransactionUncheckedCreateWithoutLoanInput>
+export type PlannedTransactionUpsertWithoutCreditInput = {
+  update: Prisma.XOR<Prisma.PlannedTransactionUpdateWithoutCreditInput, Prisma.PlannedTransactionUncheckedUpdateWithoutCreditInput>
+  create: Prisma.XOR<Prisma.PlannedTransactionCreateWithoutCreditInput, Prisma.PlannedTransactionUncheckedCreateWithoutCreditInput>
   where?: Prisma.PlannedTransactionWhereInput
 }
 
-export type PlannedTransactionUpdateToOneWithWhereWithoutLoanInput = {
+export type PlannedTransactionUpdateToOneWithWhereWithoutCreditInput = {
   where?: Prisma.PlannedTransactionWhereInput
-  data: Prisma.XOR<Prisma.PlannedTransactionUpdateWithoutLoanInput, Prisma.PlannedTransactionUncheckedUpdateWithoutLoanInput>
+  data: Prisma.XOR<Prisma.PlannedTransactionUpdateWithoutCreditInput, Prisma.PlannedTransactionUncheckedUpdateWithoutCreditInput>
 }
 
-export type PlannedTransactionUpdateWithoutLoanInput = {
+export type PlannedTransactionUpdateWithoutCreditInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   isRecurring?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1157,7 +1157,7 @@ export type PlannedTransactionUpdateWithoutLoanInput = {
   alerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutPlannedTransactionNestedInput
 }
 
-export type PlannedTransactionUncheckedUpdateWithoutLoanInput = {
+export type PlannedTransactionUncheckedUpdateWithoutCreditInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1189,7 +1189,7 @@ export type PlannedTransactionCreateManyTenantInput = {
   requiresApproval?: boolean
   occurrences?: number | null
   completedOccurrences?: number
-  loanId?: string | null
+  creditId?: string | null
 }
 
 export type PlannedTransactionUpdateWithoutTenantInput = {
@@ -1206,7 +1206,7 @@ export type PlannedTransactionUpdateWithoutTenantInput = {
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
   account?: Prisma.AccountUpdateOneRequiredWithoutPlannedTransactionsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutPlannedTransactionsNestedInput
-  loan?: Prisma.LoanUpdateOneWithoutPlannedTransactionNestedInput
+  credit?: Prisma.CreditUpdateOneWithoutPlannedTransactionNestedInput
   alerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutPlannedTransactionNestedInput
 }
 
@@ -1224,7 +1224,7 @@ export type PlannedTransactionUncheckedUpdateWithoutTenantInput = {
   requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   occurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
-  loanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutPlannedTransactionNestedInput
 }
 
@@ -1242,7 +1242,7 @@ export type PlannedTransactionUncheckedUpdateManyWithoutTenantInput = {
   requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   occurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
-  loanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PlannedTransactionCreateManyAccountInput = {
@@ -1259,7 +1259,7 @@ export type PlannedTransactionCreateManyAccountInput = {
   requiresApproval?: boolean
   occurrences?: number | null
   completedOccurrences?: number
-  loanId?: string | null
+  creditId?: string | null
 }
 
 export type PlannedTransactionUpdateWithoutAccountInput = {
@@ -1276,7 +1276,7 @@ export type PlannedTransactionUpdateWithoutAccountInput = {
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.CategoryUpdateOneWithoutPlannedTransactionsNestedInput
   Tenant?: Prisma.TenantUpdateOneRequiredWithoutPlannedTransactionsNestedInput
-  loan?: Prisma.LoanUpdateOneWithoutPlannedTransactionNestedInput
+  credit?: Prisma.CreditUpdateOneWithoutPlannedTransactionNestedInput
   alerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutPlannedTransactionNestedInput
 }
 
@@ -1294,7 +1294,7 @@ export type PlannedTransactionUncheckedUpdateWithoutAccountInput = {
   requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   occurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
-  loanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutPlannedTransactionNestedInput
 }
 
@@ -1312,7 +1312,7 @@ export type PlannedTransactionUncheckedUpdateManyWithoutAccountInput = {
   requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   occurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
-  loanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PlannedTransactionCreateManyCategoryInput = {
@@ -1329,7 +1329,7 @@ export type PlannedTransactionCreateManyCategoryInput = {
   requiresApproval?: boolean
   occurrences?: number | null
   completedOccurrences?: number
-  loanId?: string | null
+  creditId?: string | null
 }
 
 export type PlannedTransactionUpdateWithoutCategoryInput = {
@@ -1346,7 +1346,7 @@ export type PlannedTransactionUpdateWithoutCategoryInput = {
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
   account?: Prisma.AccountUpdateOneRequiredWithoutPlannedTransactionsNestedInput
   Tenant?: Prisma.TenantUpdateOneRequiredWithoutPlannedTransactionsNestedInput
-  loan?: Prisma.LoanUpdateOneWithoutPlannedTransactionNestedInput
+  credit?: Prisma.CreditUpdateOneWithoutPlannedTransactionNestedInput
   alerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutPlannedTransactionNestedInput
 }
 
@@ -1364,7 +1364,7 @@ export type PlannedTransactionUncheckedUpdateWithoutCategoryInput = {
   requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   occurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
-  loanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutPlannedTransactionNestedInput
 }
 
@@ -1382,7 +1382,7 @@ export type PlannedTransactionUncheckedUpdateManyWithoutCategoryInput = {
   requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   occurrences?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   completedOccurrences?: Prisma.IntFieldUpdateOperationsInput | number
-  loanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1431,11 +1431,11 @@ export type PlannedTransactionSelect<ExtArgs extends runtime.Types.Extensions.In
   requiresApproval?: boolean
   occurrences?: boolean
   completedOccurrences?: boolean
-  loanId?: boolean
+  creditId?: boolean
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransaction$categoryArgs<ExtArgs>
   Tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  loan?: boolean | Prisma.PlannedTransaction$loanArgs<ExtArgs>
+  credit?: boolean | Prisma.PlannedTransaction$creditArgs<ExtArgs>
   alerts?: boolean | Prisma.PlannedTransaction$alertsArgs<ExtArgs>
   _count?: boolean | Prisma.PlannedTransactionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plannedTransaction"]>
@@ -1455,11 +1455,11 @@ export type PlannedTransactionSelectCreateManyAndReturn<ExtArgs extends runtime.
   requiresApproval?: boolean
   occurrences?: boolean
   completedOccurrences?: boolean
-  loanId?: boolean
+  creditId?: boolean
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransaction$categoryArgs<ExtArgs>
   Tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  loan?: boolean | Prisma.PlannedTransaction$loanArgs<ExtArgs>
+  credit?: boolean | Prisma.PlannedTransaction$creditArgs<ExtArgs>
 }, ExtArgs["result"]["plannedTransaction"]>
 
 export type PlannedTransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1477,11 +1477,11 @@ export type PlannedTransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.
   requiresApproval?: boolean
   occurrences?: boolean
   completedOccurrences?: boolean
-  loanId?: boolean
+  creditId?: boolean
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransaction$categoryArgs<ExtArgs>
   Tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  loan?: boolean | Prisma.PlannedTransaction$loanArgs<ExtArgs>
+  credit?: boolean | Prisma.PlannedTransaction$creditArgs<ExtArgs>
 }, ExtArgs["result"]["plannedTransaction"]>
 
 export type PlannedTransactionSelectScalar = {
@@ -1499,15 +1499,15 @@ export type PlannedTransactionSelectScalar = {
   requiresApproval?: boolean
   occurrences?: boolean
   completedOccurrences?: boolean
-  loanId?: boolean
+  creditId?: boolean
 }
 
-export type PlannedTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accountId" | "amount" | "isRecurring" | "interval" | "type" | "scheduledAt" | "categoryId" | "tenantId" | "deletedAt" | "status" | "requiresApproval" | "occurrences" | "completedOccurrences" | "loanId", ExtArgs["result"]["plannedTransaction"]>
+export type PlannedTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accountId" | "amount" | "isRecurring" | "interval" | "type" | "scheduledAt" | "categoryId" | "tenantId" | "deletedAt" | "status" | "requiresApproval" | "occurrences" | "completedOccurrences" | "creditId", ExtArgs["result"]["plannedTransaction"]>
 export type PlannedTransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransaction$categoryArgs<ExtArgs>
   Tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  loan?: boolean | Prisma.PlannedTransaction$loanArgs<ExtArgs>
+  credit?: boolean | Prisma.PlannedTransaction$creditArgs<ExtArgs>
   alerts?: boolean | Prisma.PlannedTransaction$alertsArgs<ExtArgs>
   _count?: boolean | Prisma.PlannedTransactionCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1515,13 +1515,13 @@ export type PlannedTransactionIncludeCreateManyAndReturn<ExtArgs extends runtime
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransaction$categoryArgs<ExtArgs>
   Tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  loan?: boolean | Prisma.PlannedTransaction$loanArgs<ExtArgs>
+  credit?: boolean | Prisma.PlannedTransaction$creditArgs<ExtArgs>
 }
 export type PlannedTransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransaction$categoryArgs<ExtArgs>
   Tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  loan?: boolean | Prisma.PlannedTransaction$loanArgs<ExtArgs>
+  credit?: boolean | Prisma.PlannedTransaction$creditArgs<ExtArgs>
 }
 
 export type $PlannedTransactionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1530,7 +1530,7 @@ export type $PlannedTransactionPayload<ExtArgs extends runtime.Types.Extensions.
     account: Prisma.$AccountPayload<ExtArgs>
     category: Prisma.$CategoryPayload<ExtArgs> | null
     Tenant: Prisma.$TenantPayload<ExtArgs>
-    loan: Prisma.$LoanPayload<ExtArgs> | null
+    credit: Prisma.$CreditPayload<ExtArgs> | null
     alerts: Prisma.$PlannedTransactionAlertPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1548,7 +1548,7 @@ export type $PlannedTransactionPayload<ExtArgs extends runtime.Types.Extensions.
     requiresApproval: boolean
     occurrences: number | null
     completedOccurrences: number
-    loanId: string | null
+    creditId: string | null
   }, ExtArgs["result"]["plannedTransaction"]>
   composites: {}
 }
@@ -1946,7 +1946,7 @@ export interface Prisma__PlannedTransactionClient<T, Null = never, ExtArgs exten
   account<T extends Prisma.AccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccountDefaultArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   category<T extends Prisma.PlannedTransaction$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlannedTransaction$categoryArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   Tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  loan<T extends Prisma.PlannedTransaction$loanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlannedTransaction$loanArgs<ExtArgs>>): Prisma.Prisma__LoanClient<runtime.Types.Result.GetResult<Prisma.$LoanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  credit<T extends Prisma.PlannedTransaction$creditArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlannedTransaction$creditArgs<ExtArgs>>): Prisma.Prisma__CreditClient<runtime.Types.Result.GetResult<Prisma.$CreditPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   alerts<T extends Prisma.PlannedTransaction$alertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlannedTransaction$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlannedTransactionAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1991,7 +1991,7 @@ export interface PlannedTransactionFieldRefs {
   readonly requiresApproval: Prisma.FieldRef<"PlannedTransaction", 'Boolean'>
   readonly occurrences: Prisma.FieldRef<"PlannedTransaction", 'Int'>
   readonly completedOccurrences: Prisma.FieldRef<"PlannedTransaction", 'Int'>
-  readonly loanId: Prisma.FieldRef<"PlannedTransaction", 'String'>
+  readonly creditId: Prisma.FieldRef<"PlannedTransaction", 'String'>
 }
     
 
@@ -2412,22 +2412,22 @@ export type PlannedTransaction$categoryArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
- * PlannedTransaction.loan
+ * PlannedTransaction.credit
  */
-export type PlannedTransaction$loanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type PlannedTransaction$creditArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Loan
+   * Select specific fields to fetch from the Credit
    */
-  select?: Prisma.LoanSelect<ExtArgs> | null
+  select?: Prisma.CreditSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Loan
+   * Omit specific fields from the Credit
    */
-  omit?: Prisma.LoanOmit<ExtArgs> | null
+  omit?: Prisma.CreditOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.LoanInclude<ExtArgs> | null
-  where?: Prisma.LoanWhereInput
+  include?: Prisma.CreditInclude<ExtArgs> | null
+  where?: Prisma.CreditWhereInput
 }
 
 /**

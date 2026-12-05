@@ -8,6 +8,7 @@ import { VerifyEmailPage } from '@/routes/auth/verify';
 import { ForgotPasswordPage } from '@/routes/auth/forgot-password';
 import { ResetPasswordPage } from '@/routes/auth/reset-password';
 import { DashboardPage } from '@/routes/dashboard';
+import { CreditsPage } from '@/routes/credits';
 import { HomePage } from '@/routes';
 import { RootError } from '@/routes/error';
 
@@ -61,6 +62,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <DashboardPage /> },
+      { path: 'credits', element: <CreditsPage /> },
     ],
   },
   {

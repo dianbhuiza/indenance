@@ -19,7 +19,7 @@ describe('PlannedTransactionsScheduler', () => {
       findUnique: jest.fn(),
       updateMany: jest.fn(),
     },
-    loanInstallment: {
+    creditInstallment: {
       findFirst: jest.fn(),
     },
   };
@@ -60,7 +60,7 @@ describe('PlannedTransactionsScheduler', () => {
     requiresApproval: true,
     occurrences: null,
     completedOccurrences: 0,
-    loanId: null,
+    creditId: null,
     ...overrides,
   });
 
@@ -143,7 +143,7 @@ describe('PlannedTransactionsScheduler', () => {
           dueAt: due.scheduledAt,
           status: 'PENDING',
           resolvedAt: null,
-          loanInstallmentId: null,
+          creditInstallmentId: null,
         },
       });
       expect(alertsServiceMock.executeAlert).not.toHaveBeenCalled();
@@ -193,25 +193,27 @@ describe('PlannedTransactionsScheduler', () => {
       });
     });
 
-    it('links the alert to the oldest unpaid installment of the loan', async () => {
-      const due = duePlan({ loanId: 'loan-1' });
+    it('links the alert to the oldest unpaid installment of the credit', async () => {
+      const due = duePlan({ creditId: 'credit-1' });
       prismaMock.plannedTransaction.findMany.mockResolvedValue([due]);
       txMock.plannedTransaction.updateMany.mockResolvedValue({ count: 1 });
-      txMock.loanInstallment.findFirst.mockResolvedValue({ id: 'li-2' });
+      txMock.creditInstallment.findFirst.mockResolvedValue({ id: 'li-2' });
       txMock.plannedTransactionAlert.create.mockResolvedValue({ id: 'al-1' });
 
       await scheduler.processDue();
 
-      expect(txMock.loanInstallment.findFirst).toHaveBeenCalledWith({
+      expect(txMock.creditInstallment.findFirst).toHaveBeenCalledWith({
         where: {
-          loanId: 'loan-1',
+          creditId: 'credit-1',
           status: 'PENDING',
           dueAt: { lte: due.scheduledAt },
         },
         orderBy: { number: 'asc' },
       });
       expect(txMock.plannedTransactionAlert.create).toHaveBeenCalledWith({
-        data: expect.objectContaining({ loanInstallmentId: 'li-2' }) as object,
+        data: expect.objectContaining({
+          creditInstallmentId: 'li-2',
+        }) as object,
       });
     });
 

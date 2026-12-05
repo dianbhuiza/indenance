@@ -138,7 +138,7 @@ export class PlannedTransactionsScheduler implements OnModuleInit {
         dueAt: scheduledAt,
         status: requiresApproval ? 'PENDING' : 'APPROVED',
         resolvedAt: requiresApproval ? null : new Date(),
-        loanInstallmentId: await this.findLoanInstallmentId(
+        creditInstallmentId: await this.findCreditInstallmentId(
           tx,
           planned,
           scheduledAt,
@@ -161,19 +161,19 @@ export class PlannedTransactionsScheduler implements OnModuleInit {
   }
 
   /**
-   * A loan payment occurrence pays the oldest outstanding installment of the
-   * loan it belongs to. Occurrences without a loan link (or when every
+   * A credit payment occurrence pays the oldest outstanding installment of the
+   * credit it belongs to. Occurrences without a credit link (or when every
    * installment is already paid) raise a plain alert.
    */
-  private async findLoanInstallmentId(
+  private async findCreditInstallmentId(
     tx: Prisma.TransactionClient,
     planned: PlannedTransaction,
     scheduledAt: Date,
   ): Promise<string | null> {
-    if (!planned.loanId) return null;
-    const installment = await tx.loanInstallment.findFirst({
+    if (!planned.creditId) return null;
+    const installment = await tx.creditInstallment.findFirst({
       where: {
-        loanId: planned.loanId,
+        creditId: planned.creditId,
         status: 'PENDING',
         dueAt: { lte: scheduledAt },
       },

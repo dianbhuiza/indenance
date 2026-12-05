@@ -24,7 +24,7 @@ export interface PlannedTransactionResponse {
   requiresApproval: boolean;
   occurrences: number | null;
   completedOccurrences: number;
-  loanId: string | null;
+  creditId: string | null;
 }
 
 export interface PlannedTransactionWithRelationsResponse
@@ -44,7 +44,7 @@ export interface PlannedTransactionAlertResponse {
   dueAt: IsoDate;
   status: PlannedTransactionAlertStatus;
   transactionId: string | null;
-  loanInstallmentId: string | null;
+  creditInstallmentId: string | null;
   createdAt: IsoDate;
   resolvedAt: IsoDate | null;
 }

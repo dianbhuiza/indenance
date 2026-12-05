@@ -190,6 +190,13 @@ export type IntFilter<$PrismaModel = never> = {
   not?: Prisma.NestedIntFilter<$PrismaModel> | number
 }
 
+export type EnumAccountKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.AccountKind | Prisma.EnumAccountKindFieldRefInput<$PrismaModel>
+  in?: $Enums.AccountKind[] | Prisma.ListEnumAccountKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AccountKind[] | Prisma.ListEnumAccountKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAccountKindFilter<$PrismaModel> | $Enums.AccountKind
+}
+
 export type IntWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -204,6 +211,16 @@ export type IntWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedIntFilter<$PrismaModel>
   _max?: Prisma.NestedIntFilter<$PrismaModel>
+}
+
+export type EnumAccountKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AccountKind | Prisma.EnumAccountKindFieldRefInput<$PrismaModel>
+  in?: $Enums.AccountKind[] | Prisma.ListEnumAccountKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AccountKind[] | Prisma.ListEnumAccountKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAccountKindWithAggregatesFilter<$PrismaModel> | $Enums.AccountKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAccountKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAccountKindFilter<$PrismaModel>
 }
 
 export type EnumTransactionTypeFilter<$PrismaModel = never> = {
@@ -304,6 +321,20 @@ export type EnumPlannedTransactionAlertStatusWithAggregatesFilter<$PrismaModel =
   _max?: Prisma.NestedEnumPlannedTransactionAlertStatusFilter<$PrismaModel>
 }
 
+export type EnumCreditTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditType | Prisma.EnumCreditTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditType[] | Prisma.ListEnumCreditTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditType[] | Prisma.ListEnumCreditTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditTypeFilter<$PrismaModel> | $Enums.CreditType
+}
+
+export type EnumInterestTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.InterestType | Prisma.EnumInterestTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.InterestType[] | Prisma.ListEnumInterestTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InterestType[] | Prisma.ListEnumInterestTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInterestTypeFilter<$PrismaModel> | $Enums.InterestType
+}
+
 export type FloatNullableFilter<$PrismaModel = never> = {
   equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
@@ -322,11 +353,31 @@ export type EnumIntervalFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumIntervalFilter<$PrismaModel> | $Enums.Interval
 }
 
-export type EnumLoanStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.LoanStatus | Prisma.EnumLoanStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.LoanStatus[] | Prisma.ListEnumLoanStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LoanStatus[] | Prisma.ListEnumLoanStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel> | $Enums.LoanStatus
+export type EnumCreditStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditStatus | Prisma.EnumCreditStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditStatus[] | Prisma.ListEnumCreditStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditStatus[] | Prisma.ListEnumCreditStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditStatusFilter<$PrismaModel> | $Enums.CreditStatus
+}
+
+export type EnumCreditTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditType | Prisma.EnumCreditTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditType[] | Prisma.ListEnumCreditTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditType[] | Prisma.ListEnumCreditTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditTypeWithAggregatesFilter<$PrismaModel> | $Enums.CreditType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditTypeFilter<$PrismaModel>
+}
+
+export type EnumInterestTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InterestType | Prisma.EnumInterestTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.InterestType[] | Prisma.ListEnumInterestTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InterestType[] | Prisma.ListEnumInterestTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInterestTypeWithAggregatesFilter<$PrismaModel> | $Enums.InterestType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInterestTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInterestTypeFilter<$PrismaModel>
 }
 
 export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -355,31 +406,48 @@ export type EnumIntervalWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumIntervalFilter<$PrismaModel>
 }
 
-export type EnumLoanStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.LoanStatus | Prisma.EnumLoanStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.LoanStatus[] | Prisma.ListEnumLoanStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LoanStatus[] | Prisma.ListEnumLoanStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLoanStatusWithAggregatesFilter<$PrismaModel> | $Enums.LoanStatus
+export type EnumCreditStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditStatus | Prisma.EnumCreditStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditStatus[] | Prisma.ListEnumCreditStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditStatus[] | Prisma.ListEnumCreditStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditStatusWithAggregatesFilter<$PrismaModel> | $Enums.CreditStatus
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditStatusFilter<$PrismaModel>
 }
 
-export type EnumLoanInstallmentStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.LoanInstallmentStatus | Prisma.EnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.LoanInstallmentStatus[] | Prisma.ListEnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LoanInstallmentStatus[] | Prisma.ListEnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLoanInstallmentStatusFilter<$PrismaModel> | $Enums.LoanInstallmentStatus
+export type EnumCreditInstallmentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditInstallmentStatus | Prisma.EnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditInstallmentStatus[] | Prisma.ListEnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditInstallmentStatus[] | Prisma.ListEnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditInstallmentStatusFilter<$PrismaModel> | $Enums.CreditInstallmentStatus
 }
 
-export type EnumLoanInstallmentStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.LoanInstallmentStatus | Prisma.EnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.LoanInstallmentStatus[] | Prisma.ListEnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LoanInstallmentStatus[] | Prisma.ListEnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLoanInstallmentStatusWithAggregatesFilter<$PrismaModel> | $Enums.LoanInstallmentStatus
+export type EnumCreditInstallmentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditInstallmentStatus | Prisma.EnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditInstallmentStatus[] | Prisma.ListEnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditInstallmentStatus[] | Prisma.ListEnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditInstallmentStatusWithAggregatesFilter<$PrismaModel> | $Enums.CreditInstallmentStatus
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumLoanInstallmentStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumLoanInstallmentStatusFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditInstallmentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditInstallmentStatusFilter<$PrismaModel>
+}
+
+export type EnumNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[] | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.NotificationType[] | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+}
+
+export type EnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[] | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.NotificationType[] | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
 }
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -560,6 +628,13 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
 }
 
+export type NestedEnumAccountKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.AccountKind | Prisma.EnumAccountKindFieldRefInput<$PrismaModel>
+  in?: $Enums.AccountKind[] | Prisma.ListEnumAccountKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AccountKind[] | Prisma.ListEnumAccountKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAccountKindFilter<$PrismaModel> | $Enums.AccountKind
+}
+
 export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -585,6 +660,16 @@ export type NestedFloatFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatFilter<$PrismaModel> | number
+}
+
+export type NestedEnumAccountKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AccountKind | Prisma.EnumAccountKindFieldRefInput<$PrismaModel>
+  in?: $Enums.AccountKind[] | Prisma.ListEnumAccountKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AccountKind[] | Prisma.ListEnumAccountKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAccountKindWithAggregatesFilter<$PrismaModel> | $Enums.AccountKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAccountKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAccountKindFilter<$PrismaModel>
 }
 
 export type NestedEnumTransactionTypeFilter<$PrismaModel = never> = {
@@ -685,6 +770,20 @@ export type NestedEnumPlannedTransactionAlertStatusWithAggregatesFilter<$PrismaM
   _max?: Prisma.NestedEnumPlannedTransactionAlertStatusFilter<$PrismaModel>
 }
 
+export type NestedEnumCreditTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditType | Prisma.EnumCreditTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditType[] | Prisma.ListEnumCreditTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditType[] | Prisma.ListEnumCreditTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditTypeFilter<$PrismaModel> | $Enums.CreditType
+}
+
+export type NestedEnumInterestTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.InterestType | Prisma.EnumInterestTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.InterestType[] | Prisma.ListEnumInterestTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InterestType[] | Prisma.ListEnumInterestTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInterestTypeFilter<$PrismaModel> | $Enums.InterestType
+}
+
 export type NestedEnumIntervalFilter<$PrismaModel = never> = {
   equals?: $Enums.Interval | Prisma.EnumIntervalFieldRefInput<$PrismaModel>
   in?: $Enums.Interval[] | Prisma.ListEnumIntervalFieldRefInput<$PrismaModel>
@@ -692,11 +791,31 @@ export type NestedEnumIntervalFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumIntervalFilter<$PrismaModel> | $Enums.Interval
 }
 
-export type NestedEnumLoanStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.LoanStatus | Prisma.EnumLoanStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.LoanStatus[] | Prisma.ListEnumLoanStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LoanStatus[] | Prisma.ListEnumLoanStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel> | $Enums.LoanStatus
+export type NestedEnumCreditStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditStatus | Prisma.EnumCreditStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditStatus[] | Prisma.ListEnumCreditStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditStatus[] | Prisma.ListEnumCreditStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditStatusFilter<$PrismaModel> | $Enums.CreditStatus
+}
+
+export type NestedEnumCreditTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditType | Prisma.EnumCreditTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditType[] | Prisma.ListEnumCreditTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditType[] | Prisma.ListEnumCreditTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditTypeWithAggregatesFilter<$PrismaModel> | $Enums.CreditType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumInterestTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InterestType | Prisma.EnumInterestTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.InterestType[] | Prisma.ListEnumInterestTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InterestType[] | Prisma.ListEnumInterestTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInterestTypeWithAggregatesFilter<$PrismaModel> | $Enums.InterestType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInterestTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInterestTypeFilter<$PrismaModel>
 }
 
 export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -725,31 +844,48 @@ export type NestedEnumIntervalWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumIntervalFilter<$PrismaModel>
 }
 
-export type NestedEnumLoanStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.LoanStatus | Prisma.EnumLoanStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.LoanStatus[] | Prisma.ListEnumLoanStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LoanStatus[] | Prisma.ListEnumLoanStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLoanStatusWithAggregatesFilter<$PrismaModel> | $Enums.LoanStatus
+export type NestedEnumCreditStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditStatus | Prisma.EnumCreditStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditStatus[] | Prisma.ListEnumCreditStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditStatus[] | Prisma.ListEnumCreditStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditStatusWithAggregatesFilter<$PrismaModel> | $Enums.CreditStatus
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditStatusFilter<$PrismaModel>
 }
 
-export type NestedEnumLoanInstallmentStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.LoanInstallmentStatus | Prisma.EnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.LoanInstallmentStatus[] | Prisma.ListEnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LoanInstallmentStatus[] | Prisma.ListEnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLoanInstallmentStatusFilter<$PrismaModel> | $Enums.LoanInstallmentStatus
+export type NestedEnumCreditInstallmentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditInstallmentStatus | Prisma.EnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditInstallmentStatus[] | Prisma.ListEnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditInstallmentStatus[] | Prisma.ListEnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditInstallmentStatusFilter<$PrismaModel> | $Enums.CreditInstallmentStatus
 }
 
-export type NestedEnumLoanInstallmentStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.LoanInstallmentStatus | Prisma.EnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.LoanInstallmentStatus[] | Prisma.ListEnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.LoanInstallmentStatus[] | Prisma.ListEnumLoanInstallmentStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumLoanInstallmentStatusWithAggregatesFilter<$PrismaModel> | $Enums.LoanInstallmentStatus
+export type NestedEnumCreditInstallmentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditInstallmentStatus | Prisma.EnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditInstallmentStatus[] | Prisma.ListEnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditInstallmentStatus[] | Prisma.ListEnumCreditInstallmentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditInstallmentStatusWithAggregatesFilter<$PrismaModel> | $Enums.CreditInstallmentStatus
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumLoanInstallmentStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumLoanInstallmentStatusFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditInstallmentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditInstallmentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[] | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.NotificationType[] | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+}
+
+export type NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[] | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.NotificationType[] | Prisma.ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
 }
 
 

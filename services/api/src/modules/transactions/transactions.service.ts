@@ -63,13 +63,21 @@ export class TransactionsService {
       },
     });
 
+    // DEBIT accounts store available funds; CREDIT accounts store debt, so an
+    // expense increases their balance and a payment (income) reduces it.
+    const isCredit = account.kind === 'CREDIT';
+    const delta =
+      dto.type === 'INCOME'
+        ? isCredit
+          ? -dto.amount
+          : dto.amount
+        : isCredit
+          ? dto.amount
+          : -dto.amount;
+
     await tx.account.update({
       where: { id: account.id },
-      data: {
-        balance: {
-          increment: dto.type === 'INCOME' ? dto.amount : -dto.amount,
-        },
-      },
+      data: { balance: { increment: delta } },
     });
 
     if (dto.type === 'EXPENSE') {

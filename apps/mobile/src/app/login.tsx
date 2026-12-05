@@ -83,7 +83,7 @@ export default function LoginPage() {
           </Text>
         </Pressable>
 
-        <Button onPress={handleSubmit(onSubmit)} disabled={isSubmitting}>
+        <Button onPress={() => void handleSubmit(onSubmit)()} disabled={isSubmitting}>
           {isSubmitting ? 'Entrando...' : 'Entrar'}
         </Button>
       </View>

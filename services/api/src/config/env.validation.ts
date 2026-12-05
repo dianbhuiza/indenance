@@ -5,10 +5,13 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  Matches,
   MinLength,
   ValidateIf,
   validateSync,
 } from 'class-validator';
+
+const DATABASE_URL_PATTERN = /^(postgres(ql)?|prisma):\/\//i;
 
 class EnvironmentVariables {
   @IsOptional()
@@ -16,16 +19,31 @@ class EnvironmentVariables {
   NODE_ENV?: string;
 
   @IsString()
+  @IsNotEmpty()
+  @Matches(DATABASE_URL_PATTERN, {
+    message: 'DATABASE_URL must be a PostgreSQL or Prisma connection URL',
+  })
   DATABASE_URL!: string;
 
-  @IsOptional()
+  @ValidateIf(
+    (o: EnvironmentVariables) =>
+      o.NODE_ENV === 'production' || o.DIRECT_URL !== undefined,
+  )
   @IsString()
+  @IsNotEmpty()
+  @Matches(DATABASE_URL_PATTERN, {
+    message: 'DIRECT_URL must be a PostgreSQL or Prisma connection URL',
+  })
   DIRECT_URL?: string;
 
+  @ValidateIf(
+    (o: EnvironmentVariables) =>
+      o.NODE_ENV === 'production' || o.JWT_SECRET !== undefined,
+  )
   @IsString()
   @IsNotEmpty()
   @MinLength(32)
-  JWT_SECRET!: string;
+  JWT_SECRET?: string;
 
   @ValidateIf((o: EnvironmentVariables) => o.NODE_ENV === 'production')
   @IsString()

@@ -91,3 +91,8 @@ docker-data/
 *.pid
 *.seed
 postgres-data/
+
+# =========================
+# Local planning docs
+# =========================
+LOCAL_FIRST_PLAN.md

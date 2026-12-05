@@ -12,9 +12,10 @@ import { RolesGuard } from './modules/auth/guards/roles.guard';
 import { PrismaExceptionFilter } from './modules/prisma/prisma-exception.filter';
 import { BudgetsModule } from './modules/budgets/budgets.module';
 import { CategoriesModule } from './modules/categories/categories.module';
+import { CreditsModule } from './modules/credits/credits.module';
 import { HealthModule } from './modules/health/health.module';
-import { LoansModule } from './modules/loans/loans.module';
 import { MailModule } from './modules/mail/mail.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
 import { PlannedTransactionsModule } from './modules/planned-transactions/planned-transactions.module';
 import { PrismaModule } from './modules/prisma/prisma.module';
 import { ShoppingListsModule } from './modules/shopping-lists/shopping-lists.module';
@@ -22,6 +23,7 @@ import { TenantsModule } from './modules/tenants/tenants.module';
 import { TransactionContextModule } from './modules/shared/transaction-context/transaction-context.module';
 import { TransactionsModule } from './modules/transactions/transactions.module';
 import { UsersModule } from './modules/users/users.module';
+import { WishlistModule } from './modules/wishlist/wishlist.module';
 
 @Module({
   imports: [
@@ -33,9 +35,10 @@ import { UsersModule } from './modules/users/users.module';
     AccountsModule,
     BudgetsModule,
     CategoriesModule,
+    CreditsModule,
     HealthModule,
-    LoansModule,
     MailModule,
+    NotificationsModule,
     PlannedTransactionsModule,
     PrismaModule,
     ShoppingListsModule,
@@ -43,6 +46,7 @@ import { UsersModule } from './modules/users/users.module';
     TransactionContextModule,
     TransactionsModule,
     UsersModule,
+    WishlistModule,
   ],
   controllers: [AppController],
   providers: [

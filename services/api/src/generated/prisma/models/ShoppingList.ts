@@ -27,6 +27,7 @@ export type AggregateShoppingList = {
 export type ShoppingListMinAggregateOutputType = {
   id: string | null
   name: string | null
+  favorite: boolean | null
   tenantId: string | null
   deletedAt: Date | null
   purchasedAt: Date | null
@@ -35,6 +36,7 @@ export type ShoppingListMinAggregateOutputType = {
 export type ShoppingListMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  favorite: boolean | null
   tenantId: string | null
   deletedAt: Date | null
   purchasedAt: Date | null
@@ -43,6 +45,7 @@ export type ShoppingListMaxAggregateOutputType = {
 export type ShoppingListCountAggregateOutputType = {
   id: number
   name: number
+  favorite: number
   tenantId: number
   deletedAt: number
   purchasedAt: number
@@ -53,6 +56,7 @@ export type ShoppingListCountAggregateOutputType = {
 export type ShoppingListMinAggregateInputType = {
   id?: true
   name?: true
+  favorite?: true
   tenantId?: true
   deletedAt?: true
   purchasedAt?: true
@@ -61,6 +65,7 @@ export type ShoppingListMinAggregateInputType = {
 export type ShoppingListMaxAggregateInputType = {
   id?: true
   name?: true
+  favorite?: true
   tenantId?: true
   deletedAt?: true
   purchasedAt?: true
@@ -69,6 +74,7 @@ export type ShoppingListMaxAggregateInputType = {
 export type ShoppingListCountAggregateInputType = {
   id?: true
   name?: true
+  favorite?: true
   tenantId?: true
   deletedAt?: true
   purchasedAt?: true
@@ -150,6 +156,7 @@ export type ShoppingListGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type ShoppingListGroupByOutputType = {
   id: string
   name: string
+  favorite: boolean
   tenantId: string
   deletedAt: Date | null
   purchasedAt: Date | null
@@ -179,6 +186,7 @@ export type ShoppingListWhereInput = {
   NOT?: Prisma.ShoppingListWhereInput | Prisma.ShoppingListWhereInput[]
   id?: Prisma.StringFilter<"ShoppingList"> | string
   name?: Prisma.StringFilter<"ShoppingList"> | string
+  favorite?: Prisma.BoolFilter<"ShoppingList"> | boolean
   tenantId?: Prisma.StringFilter<"ShoppingList"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShoppingList"> | Date | string | null
   purchasedAt?: Prisma.DateTimeNullableFilter<"ShoppingList"> | Date | string | null
@@ -189,6 +197,7 @@ export type ShoppingListWhereInput = {
 export type ShoppingListOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  favorite?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   purchasedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -202,6 +211,7 @@ export type ShoppingListWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ShoppingListWhereInput[]
   NOT?: Prisma.ShoppingListWhereInput | Prisma.ShoppingListWhereInput[]
   name?: Prisma.StringFilter<"ShoppingList"> | string
+  favorite?: Prisma.BoolFilter<"ShoppingList"> | boolean
   tenantId?: Prisma.StringFilter<"ShoppingList"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShoppingList"> | Date | string | null
   purchasedAt?: Prisma.DateTimeNullableFilter<"ShoppingList"> | Date | string | null
@@ -212,6 +222,7 @@ export type ShoppingListWhereUniqueInput = Prisma.AtLeast<{
 export type ShoppingListOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  favorite?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   purchasedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -226,6 +237,7 @@ export type ShoppingListScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ShoppingListScalarWhereWithAggregatesInput | Prisma.ShoppingListScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ShoppingList"> | string
   name?: Prisma.StringWithAggregatesFilter<"ShoppingList"> | string
+  favorite?: Prisma.BoolWithAggregatesFilter<"ShoppingList"> | boolean
   tenantId?: Prisma.StringWithAggregatesFilter<"ShoppingList"> | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShoppingList"> | Date | string | null
   purchasedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShoppingList"> | Date | string | null
@@ -234,6 +246,7 @@ export type ShoppingListScalarWhereWithAggregatesInput = {
 export type ShoppingListCreateInput = {
   id?: string
   name: string
+  favorite?: boolean
   deletedAt?: Date | string | null
   purchasedAt?: Date | string | null
   items?: Prisma.ShoppingListItemCreateNestedManyWithoutShoppingListInput
@@ -243,6 +256,7 @@ export type ShoppingListCreateInput = {
 export type ShoppingListUncheckedCreateInput = {
   id?: string
   name: string
+  favorite?: boolean
   tenantId: string
   deletedAt?: Date | string | null
   purchasedAt?: Date | string | null
@@ -252,6 +266,7 @@ export type ShoppingListUncheckedCreateInput = {
 export type ShoppingListUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  favorite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   items?: Prisma.ShoppingListItemUpdateManyWithoutShoppingListNestedInput
@@ -261,6 +276,7 @@ export type ShoppingListUpdateInput = {
 export type ShoppingListUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  favorite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -270,6 +286,7 @@ export type ShoppingListUncheckedUpdateInput = {
 export type ShoppingListCreateManyInput = {
   id?: string
   name: string
+  favorite?: boolean
   tenantId: string
   deletedAt?: Date | string | null
   purchasedAt?: Date | string | null
@@ -278,6 +295,7 @@ export type ShoppingListCreateManyInput = {
 export type ShoppingListUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  favorite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -285,6 +303,7 @@ export type ShoppingListUpdateManyMutationInput = {
 export type ShoppingListUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  favorite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -303,6 +322,7 @@ export type ShoppingListOrderByRelationAggregateInput = {
 export type ShoppingListCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  favorite?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   purchasedAt?: Prisma.SortOrder
@@ -311,6 +331,7 @@ export type ShoppingListCountOrderByAggregateInput = {
 export type ShoppingListMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  favorite?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   purchasedAt?: Prisma.SortOrder
@@ -319,6 +340,7 @@ export type ShoppingListMaxOrderByAggregateInput = {
 export type ShoppingListMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  favorite?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   purchasedAt?: Prisma.SortOrder
@@ -388,6 +410,7 @@ export type ShoppingListUpdateOneRequiredWithoutItemsNestedInput = {
 export type ShoppingListCreateWithoutTenantInput = {
   id?: string
   name: string
+  favorite?: boolean
   deletedAt?: Date | string | null
   purchasedAt?: Date | string | null
   items?: Prisma.ShoppingListItemCreateNestedManyWithoutShoppingListInput
@@ -396,6 +419,7 @@ export type ShoppingListCreateWithoutTenantInput = {
 export type ShoppingListUncheckedCreateWithoutTenantInput = {
   id?: string
   name: string
+  favorite?: boolean
   deletedAt?: Date | string | null
   purchasedAt?: Date | string | null
   items?: Prisma.ShoppingListItemUncheckedCreateNestedManyWithoutShoppingListInput
@@ -433,6 +457,7 @@ export type ShoppingListScalarWhereInput = {
   NOT?: Prisma.ShoppingListScalarWhereInput | Prisma.ShoppingListScalarWhereInput[]
   id?: Prisma.StringFilter<"ShoppingList"> | string
   name?: Prisma.StringFilter<"ShoppingList"> | string
+  favorite?: Prisma.BoolFilter<"ShoppingList"> | boolean
   tenantId?: Prisma.StringFilter<"ShoppingList"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShoppingList"> | Date | string | null
   purchasedAt?: Prisma.DateTimeNullableFilter<"ShoppingList"> | Date | string | null
@@ -441,6 +466,7 @@ export type ShoppingListScalarWhereInput = {
 export type ShoppingListCreateWithoutItemsInput = {
   id?: string
   name: string
+  favorite?: boolean
   deletedAt?: Date | string | null
   purchasedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShoppingListsInput
@@ -449,6 +475,7 @@ export type ShoppingListCreateWithoutItemsInput = {
 export type ShoppingListUncheckedCreateWithoutItemsInput = {
   id?: string
   name: string
+  favorite?: boolean
   tenantId: string
   deletedAt?: Date | string | null
   purchasedAt?: Date | string | null
@@ -473,6 +500,7 @@ export type ShoppingListUpdateToOneWithWhereWithoutItemsInput = {
 export type ShoppingListUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  favorite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShoppingListsNestedInput
@@ -481,6 +509,7 @@ export type ShoppingListUpdateWithoutItemsInput = {
 export type ShoppingListUncheckedUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  favorite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -489,6 +518,7 @@ export type ShoppingListUncheckedUpdateWithoutItemsInput = {
 export type ShoppingListCreateManyTenantInput = {
   id?: string
   name: string
+  favorite?: boolean
   deletedAt?: Date | string | null
   purchasedAt?: Date | string | null
 }
@@ -496,6 +526,7 @@ export type ShoppingListCreateManyTenantInput = {
 export type ShoppingListUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  favorite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   items?: Prisma.ShoppingListItemUpdateManyWithoutShoppingListNestedInput
@@ -504,6 +535,7 @@ export type ShoppingListUpdateWithoutTenantInput = {
 export type ShoppingListUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  favorite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   items?: Prisma.ShoppingListItemUncheckedUpdateManyWithoutShoppingListNestedInput
@@ -512,6 +544,7 @@ export type ShoppingListUncheckedUpdateWithoutTenantInput = {
 export type ShoppingListUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  favorite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -550,6 +583,7 @@ export type ShoppingListCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Ty
 export type ShoppingListSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  favorite?: boolean
   tenantId?: boolean
   deletedAt?: boolean
   purchasedAt?: boolean
@@ -561,6 +595,7 @@ export type ShoppingListSelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type ShoppingListSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  favorite?: boolean
   tenantId?: boolean
   deletedAt?: boolean
   purchasedAt?: boolean
@@ -570,6 +605,7 @@ export type ShoppingListSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
 export type ShoppingListSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  favorite?: boolean
   tenantId?: boolean
   deletedAt?: boolean
   purchasedAt?: boolean
@@ -579,12 +615,13 @@ export type ShoppingListSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type ShoppingListSelectScalar = {
   id?: boolean
   name?: boolean
+  favorite?: boolean
   tenantId?: boolean
   deletedAt?: boolean
   purchasedAt?: boolean
 }
 
-export type ShoppingListOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "tenantId" | "deletedAt" | "purchasedAt", ExtArgs["result"]["shoppingList"]>
+export type ShoppingListOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "favorite" | "tenantId" | "deletedAt" | "purchasedAt", ExtArgs["result"]["shoppingList"]>
 export type ShoppingListInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | Prisma.ShoppingList$itemsArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -606,6 +643,7 @@ export type $ShoppingListPayload<ExtArgs extends runtime.Types.Extensions.Intern
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    favorite: boolean
     tenantId: string
     deletedAt: Date | null
     purchasedAt: Date | null
@@ -1036,6 +1074,7 @@ export interface Prisma__ShoppingListClient<T, Null = never, ExtArgs extends run
 export interface ShoppingListFieldRefs {
   readonly id: Prisma.FieldRef<"ShoppingList", 'String'>
   readonly name: Prisma.FieldRef<"ShoppingList", 'String'>
+  readonly favorite: Prisma.FieldRef<"ShoppingList", 'Boolean'>
   readonly tenantId: Prisma.FieldRef<"ShoppingList", 'String'>
   readonly deletedAt: Prisma.FieldRef<"ShoppingList", 'DateTime'>
   readonly purchasedAt: Prisma.FieldRef<"ShoppingList", 'DateTime'>

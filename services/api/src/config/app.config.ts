@@ -60,6 +60,10 @@ export class AppConfig {
     return this.config.get<string>('PLANNED_TX_CRON') ?? '0 * * * *';
   }
 
+  get creditReminderCron(): string {
+    return this.config.get<string>('CREDIT_REMINDER_CRON') ?? '0 8 * * *';
+  }
+
   get adminEmails(): string[] {
     const raw = this.config.get<string>('ADMIN_EMAILS') ?? '';
     return raw

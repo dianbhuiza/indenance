@@ -1,10 +1,20 @@
 import {
   formatAmount,
   useBudgetsQuery,
+  useNotificationsQuery,
   useTransactionsQuery,
+  type ShoppingList,
+  type WishlistItem,
 } from '@indenance/core';
-import { LogOut, TrendingDown, TrendingUp } from 'lucide-react-native';
+import {
+  Bell,
+  CreditCard,
+  LogOut,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react-native';
 import React, { useCallback, useState } from 'react';
+import { router, type Href } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,14 +22,19 @@ import { BalanceCard } from '@/components/dashboard/balance-card';
 import { BudgetProgress } from '@/components/dashboard/budget-progress';
 import { CategoryBreakdown } from '@/components/dashboard/category-breakdown';
 import { RecentTransactions } from '@/components/dashboard/recent-transactions';
+import { ShoppingListsSection } from '@/components/dashboard/shopping-lists-section';
 import { SpendingChart } from '@/components/dashboard/spending-chart';
+import { WishlistSection } from '@/components/dashboard/wishlist-section';
 import { FloatingActionButton } from '@/components/fab/floating-action-button';
 import {
   NewBudgetModal,
-  NewLoanModal,
+  NewCreditModal,
   NewPlannedTransactionModal,
   NewShoppingListModal,
   NewTransactionModal,
+  NewWishlistItemModal,
+  PurchaseListModal,
+  PurchaseWishlistItemModal,
 } from '@/components/modals';
 import { RequireAccounts } from '@/components/require-accounts';
 import type { IconType } from '@/components/ui';
@@ -39,6 +54,8 @@ function greeting(): string {
 function TopBar({ label }: { label: string }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const { data: notifications = [] } = useNotificationsQuery();
+  const unread = notifications.filter((item) => !item.readAt).length;
 
   return (
     <View
@@ -59,6 +76,39 @@ function TopBar({ label }: { label: string }) {
         >
           {label}
         </Text>
+        <Pressable
+          hitSlop={10}
+          onPress={() => router.push('/credits' as Href)}
+          style={styles.iconButton}
+          accessibilityRole="button"
+          accessibilityLabel="Créditos"
+        >
+          <CreditCard size={18} color={theme.textSecondary} />
+        </Pressable>
+        <Pressable
+          hitSlop={10}
+          onPress={() => router.push('/notifications' as Href)}
+          style={styles.iconButton}
+          accessibilityRole="button"
+          accessibilityLabel="Notificaciones"
+        >
+          <Bell size={18} color={theme.textSecondary} />
+          {unread > 0 && (
+            <View
+              style={[
+                styles.notificationDot,
+                {
+                  borderColor: theme.surface,
+                  backgroundColor: theme.danger[600],
+                },
+              ]}
+            >
+              <Text style={[styles.notificationCount, { color: theme.surface }]}>
+                {unread > 9 ? '9+' : unread}
+              </Text>
+            </View>
+          )}
+        </Pressable>
         <Pressable
           hitSlop={10}
           onPress={() => void logout()}
@@ -117,8 +167,31 @@ export default function DashboardPage() {
   const ready = useAuthGuard();
   const user = useAuthStore((state) => state.user);
   const [activeModal, setActiveModal] = useState<string | null>(null);
+  const [listTemplate, setListTemplate] = useState<ShoppingList | null>(null);
+  const [purchaseList, setPurchaseList] = useState<ShoppingList | null>(null);
+  const [purchaseItem, setPurchaseItem] = useState<WishlistItem | null>(null);
   const { income, expenses } = useTransactionsQuery();
   useBudgetsQuery();
+
+  const handleFabAction = useCallback((actionId: string) => {
+    setListTemplate(null);
+    setActiveModal(actionId);
+  }, []);
+
+  const handleCreateFromList = useCallback((list: ShoppingList) => {
+    setListTemplate(list);
+    setActiveModal('shopping');
+  }, []);
+
+  const handleApproveList = useCallback((list: ShoppingList) => {
+    setPurchaseList(list);
+    setActiveModal('purchaseList');
+  }, []);
+
+  const handlePurchaseItem = useCallback((item: WishlistItem) => {
+    setPurchaseItem(item);
+    setActiveModal('purchaseWishlistItem');
+  }, []);
 
   const handleModalChange = useCallback((open: boolean) => {
     if (!open) setActiveModal(null);
@@ -170,21 +243,48 @@ export default function DashboardPage() {
           <SpendingChart />
           <CategoryBreakdown />
           <BudgetProgress onCreateBudget={() => setActiveModal('budget')} />
+          <ShoppingListsSection
+            onCreate={() => {
+              setListTemplate(null);
+              setActiveModal('shopping');
+            }}
+            onCreateFromList={handleCreateFromList}
+            onApprove={handleApproveList}
+          />
+          <WishlistSection onPurchase={handlePurchaseItem} />
           <RecentTransactions />
         </ScrollView>
 
-        <FloatingActionButton onAction={setActiveModal} />
+        <FloatingActionButton onAction={handleFabAction} />
 
         <NewTransactionModal
           open={activeModal === 'transaction'}
           onClose={() => handleModalChange(false)}
         />
-        <NewLoanModal
-          open={activeModal === 'loan'}
+        <NewCreditModal
+          open={activeModal === 'credit'}
           onClose={() => handleModalChange(false)}
         />
         <NewShoppingListModal
+          key={listTemplate?.id ?? 'new'}
           open={activeModal === 'shopping'}
+          onClose={() => handleModalChange(false)}
+          template={listTemplate}
+        />
+        <NewWishlistItemModal
+          open={activeModal === 'wishlist'}
+          onClose={() => handleModalChange(false)}
+        />
+        <PurchaseListModal
+          key={purchaseList?.id ?? 'none'}
+          list={purchaseList}
+          open={activeModal === 'purchaseList'}
+          onClose={() => handleModalChange(false)}
+        />
+        <PurchaseWishlistItemModal
+          key={purchaseItem?.id ?? 'none'}
+          item={purchaseItem}
+          open={activeModal === 'purchaseWishlistItem'}
           onClose={() => handleModalChange(false)}
         />
         <NewBudgetModal
@@ -230,6 +330,25 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     flexShrink: 1,
+  },
+  iconButton: {
+    padding: 4,
+  },
+  notificationDot: {
+    position: 'absolute',
+    top: -2,
+    right: -4,
+    minWidth: 15,
+    height: 15,
+    borderRadius: radius.full,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 2,
+  },
+  notificationCount: {
+    fontSize: 9,
+    fontFamily: fonts.bold,
   },
   logout: {
     padding: 4,

@@ -37,8 +37,27 @@ export class ShoppingListsService {
   ): Promise<ShoppingList & { items: ShoppingListItem[] }> {
     assertTenant(tenantId);
     void userId;
+    for (const item of dto.items ?? []) {
+      await assertCategoryBelongsToTenant(
+        this.prisma,
+        tenantId,
+        item.categoryId,
+      );
+    }
     return this.prisma.shoppingList.create({
-      data: { name: dto.name, tenantId },
+      data: {
+        name: dto.name,
+        favorite: dto.favorite ?? false,
+        tenantId,
+        items: {
+          create: (dto.items ?? []).map((item) => ({
+            name: item.name,
+            quantity: item.quantity ?? 1,
+            price: item.price ?? null,
+            categoryId: item.categoryId ?? null,
+          })),
+        },
+      },
       include: { items: true },
     });
   }
@@ -203,7 +222,10 @@ export class ShoppingListsService {
 
       const claimed = await tx.shoppingList.updateMany({
         where: { id, tenantId, deletedAt: null, purchasedAt: null },
-        data: { purchasedAt: new Date() },
+        data: {
+          purchasedAt: new Date(),
+          ...(dto.favorite === true && { favorite: true }),
+        },
       });
       if (claimed.count === 0)
         throw new BadRequestException('ShoppingList already purchased');

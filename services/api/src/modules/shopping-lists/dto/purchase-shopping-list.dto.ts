@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsOptional, IsString } from 'class-validator';
 import type { AsDto, PurchaseShoppingListPayload } from '@indenance/contracts';
 
 export class PurchaseShoppingListDto implements AsDto<PurchaseShoppingListPayload> {
@@ -11,4 +11,9 @@ export class PurchaseShoppingListDto implements AsDto<PurchaseShoppingListPayloa
   @IsOptional()
   @IsString()
   categoryId?: string;
+
+  @ApiPropertyOptional({ example: true })
+  @IsOptional()
+  @IsBoolean()
+  favorite?: boolean;
 }

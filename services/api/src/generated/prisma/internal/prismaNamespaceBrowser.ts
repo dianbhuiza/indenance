@@ -63,8 +63,10 @@ export const ModelName = {
   PlannedTransactionAlert: 'PlannedTransactionAlert',
   ShoppingList: 'ShoppingList',
   ShoppingListItem: 'ShoppingListItem',
-  Loan: 'Loan',
-  LoanInstallment: 'LoanInstallment'
+  WishlistItem: 'WishlistItem',
+  Credit: 'Credit',
+  CreditInstallment: 'CreditInstallment',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -141,7 +143,11 @@ export const AccountScalarFieldEnum = {
   tenantId: 'tenantId',
   name: 'name',
   currency: 'currency',
-  balance: 'balance'
+  balance: 'balance',
+  kind: 'kind',
+  creditLimit: 'creditLimit',
+  statementCutoffDay: 'statementCutoffDay',
+  paymentDueDay: 'paymentDueDay'
 } as const
 
 export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
@@ -202,7 +208,7 @@ export const PlannedTransactionScalarFieldEnum = {
   requiresApproval: 'requiresApproval',
   occurrences: 'occurrences',
   completedOccurrences: 'completedOccurrences',
-  loanId: 'loanId'
+  creditId: 'creditId'
 } as const
 
 export type PlannedTransactionScalarFieldEnum = (typeof PlannedTransactionScalarFieldEnum)[keyof typeof PlannedTransactionScalarFieldEnum]
@@ -219,7 +225,7 @@ export const PlannedTransactionAlertScalarFieldEnum = {
   dueAt: 'dueAt',
   status: 'status',
   transactionId: 'transactionId',
-  loanInstallmentId: 'loanInstallmentId',
+  creditInstallmentId: 'creditInstallmentId',
   createdAt: 'createdAt',
   resolvedAt: 'resolvedAt'
 } as const
@@ -230,6 +236,7 @@ export type PlannedTransactionAlertScalarFieldEnum = (typeof PlannedTransactionA
 export const ShoppingListScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  favorite: 'favorite',
   tenantId: 'tenantId',
   deletedAt: 'deletedAt',
   purchasedAt: 'purchasedAt'
@@ -251,31 +258,56 @@ export const ShoppingListItemScalarFieldEnum = {
 export type ShoppingListItemScalarFieldEnum = (typeof ShoppingListItemScalarFieldEnum)[keyof typeof ShoppingListItemScalarFieldEnum]
 
 
-export const LoanScalarFieldEnum = {
+export const WishlistItemScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  url: 'url',
+  price: 'price',
+  isPurchased: 'isPurchased',
+  purchasedAt: 'purchasedAt',
+  createdAt: 'createdAt',
+  deletedAt: 'deletedAt',
+  categoryId: 'categoryId',
+  tenantId: 'tenantId'
+} as const
+
+export type WishlistItemScalarFieldEnum = (typeof WishlistItemScalarFieldEnum)[keyof typeof WishlistItemScalarFieldEnum]
+
+
+export const CreditScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
   accountId: 'accountId',
+  paymentAccountId: 'paymentAccountId',
   tenantId: 'tenantId',
   principal: 'principal',
-  interestPercent: 'interestPercent',
+  interestType: 'interestType',
+  interestRate: 'interestRate',
+  compoundingInterval: 'compoundingInterval',
+  interestPeriods: 'interestPeriods',
   totalRepayment: 'totalRepayment',
   interestAmount: 'interestAmount',
   installments: 'installments',
   installmentAmount: 'installmentAmount',
   interval: 'interval',
   startDate: 'startDate',
+  firstDueDate: 'firstDueDate',
+  statementCutoffDay: 'statementCutoffDay',
+  paymentDueDay: 'paymentDueDay',
+  reminderDaysBefore: 'reminderDaysBefore',
   status: 'status',
   deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   categoryId: 'categoryId'
 } as const
 
-export type LoanScalarFieldEnum = (typeof LoanScalarFieldEnum)[keyof typeof LoanScalarFieldEnum]
+export type CreditScalarFieldEnum = (typeof CreditScalarFieldEnum)[keyof typeof CreditScalarFieldEnum]
 
 
-export const LoanInstallmentScalarFieldEnum = {
+export const CreditInstallmentScalarFieldEnum = {
   id: 'id',
-  loanId: 'loanId',
+  creditId: 'creditId',
   number: 'number',
   dueAt: 'dueAt',
   amount: 'amount',
@@ -284,7 +316,24 @@ export const LoanInstallmentScalarFieldEnum = {
   transactionId: 'transactionId'
 } as const
 
-export type LoanInstallmentScalarFieldEnum = (typeof LoanInstallmentScalarFieldEnum)[keyof typeof LoanInstallmentScalarFieldEnum]
+export type CreditInstallmentScalarFieldEnum = (typeof CreditInstallmentScalarFieldEnum)[keyof typeof CreditInstallmentScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tenantId: 'tenantId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  creditId: 'creditId',
+  creditInstallmentId: 'creditInstallmentId',
+  dueAt: 'dueAt',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -45,7 +45,7 @@ export type PlannedTransactionAlertMinAggregateOutputType = {
   dueAt: Date | null
   status: $Enums.PlannedTransactionAlertStatus | null
   transactionId: string | null
-  loanInstallmentId: string | null
+  creditInstallmentId: string | null
   createdAt: Date | null
   resolvedAt: Date | null
 }
@@ -61,7 +61,7 @@ export type PlannedTransactionAlertMaxAggregateOutputType = {
   dueAt: Date | null
   status: $Enums.PlannedTransactionAlertStatus | null
   transactionId: string | null
-  loanInstallmentId: string | null
+  creditInstallmentId: string | null
   createdAt: Date | null
   resolvedAt: Date | null
 }
@@ -77,7 +77,7 @@ export type PlannedTransactionAlertCountAggregateOutputType = {
   dueAt: number
   status: number
   transactionId: number
-  loanInstallmentId: number
+  creditInstallmentId: number
   createdAt: number
   resolvedAt: number
   _all: number
@@ -103,7 +103,7 @@ export type PlannedTransactionAlertMinAggregateInputType = {
   dueAt?: true
   status?: true
   transactionId?: true
-  loanInstallmentId?: true
+  creditInstallmentId?: true
   createdAt?: true
   resolvedAt?: true
 }
@@ -119,7 +119,7 @@ export type PlannedTransactionAlertMaxAggregateInputType = {
   dueAt?: true
   status?: true
   transactionId?: true
-  loanInstallmentId?: true
+  creditInstallmentId?: true
   createdAt?: true
   resolvedAt?: true
 }
@@ -135,7 +135,7 @@ export type PlannedTransactionAlertCountAggregateInputType = {
   dueAt?: true
   status?: true
   transactionId?: true
-  loanInstallmentId?: true
+  creditInstallmentId?: true
   createdAt?: true
   resolvedAt?: true
   _all?: true
@@ -238,7 +238,7 @@ export type PlannedTransactionAlertGroupByOutputType = {
   dueAt: Date
   status: $Enums.PlannedTransactionAlertStatus
   transactionId: string | null
-  loanInstallmentId: string | null
+  creditInstallmentId: string | null
   createdAt: Date
   resolvedAt: Date | null
   _count: PlannedTransactionAlertCountAggregateOutputType | null
@@ -277,7 +277,7 @@ export type PlannedTransactionAlertWhereInput = {
   dueAt?: Prisma.DateTimeFilter<"PlannedTransactionAlert"> | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFilter<"PlannedTransactionAlert"> | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.StringNullableFilter<"PlannedTransactionAlert"> | string | null
-  loanInstallmentId?: Prisma.StringNullableFilter<"PlannedTransactionAlert"> | string | null
+  creditInstallmentId?: Prisma.StringNullableFilter<"PlannedTransactionAlert"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PlannedTransactionAlert"> | Date | string
   resolvedAt?: Prisma.DateTimeNullableFilter<"PlannedTransactionAlert"> | Date | string | null
   plannedTransaction?: Prisma.XOR<Prisma.PlannedTransactionScalarRelationFilter, Prisma.PlannedTransactionWhereInput>
@@ -285,7 +285,7 @@ export type PlannedTransactionAlertWhereInput = {
   account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   transaction?: Prisma.XOR<Prisma.TransactionNullableScalarRelationFilter, Prisma.TransactionWhereInput> | null
-  loanInstallment?: Prisma.XOR<Prisma.LoanInstallmentNullableScalarRelationFilter, Prisma.LoanInstallmentWhereInput> | null
+  creditInstallment?: Prisma.XOR<Prisma.CreditInstallmentNullableScalarRelationFilter, Prisma.CreditInstallmentWhereInput> | null
 }
 
 export type PlannedTransactionAlertOrderByWithRelationInput = {
@@ -299,7 +299,7 @@ export type PlannedTransactionAlertOrderByWithRelationInput = {
   dueAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   transactionId?: Prisma.SortOrderInput | Prisma.SortOrder
-  loanInstallmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  creditInstallmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   plannedTransaction?: Prisma.PlannedTransactionOrderByWithRelationInput
@@ -307,7 +307,7 @@ export type PlannedTransactionAlertOrderByWithRelationInput = {
   account?: Prisma.AccountOrderByWithRelationInput
   category?: Prisma.CategoryOrderByWithRelationInput
   transaction?: Prisma.TransactionOrderByWithRelationInput
-  loanInstallment?: Prisma.LoanInstallmentOrderByWithRelationInput
+  creditInstallment?: Prisma.CreditInstallmentOrderByWithRelationInput
 }
 
 export type PlannedTransactionAlertWhereUniqueInput = Prisma.AtLeast<{
@@ -325,7 +325,7 @@ export type PlannedTransactionAlertWhereUniqueInput = Prisma.AtLeast<{
   categoryId?: Prisma.StringNullableFilter<"PlannedTransactionAlert"> | string | null
   dueAt?: Prisma.DateTimeFilter<"PlannedTransactionAlert"> | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFilter<"PlannedTransactionAlert"> | $Enums.PlannedTransactionAlertStatus
-  loanInstallmentId?: Prisma.StringNullableFilter<"PlannedTransactionAlert"> | string | null
+  creditInstallmentId?: Prisma.StringNullableFilter<"PlannedTransactionAlert"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PlannedTransactionAlert"> | Date | string
   resolvedAt?: Prisma.DateTimeNullableFilter<"PlannedTransactionAlert"> | Date | string | null
   plannedTransaction?: Prisma.XOR<Prisma.PlannedTransactionScalarRelationFilter, Prisma.PlannedTransactionWhereInput>
@@ -333,7 +333,7 @@ export type PlannedTransactionAlertWhereUniqueInput = Prisma.AtLeast<{
   account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   transaction?: Prisma.XOR<Prisma.TransactionNullableScalarRelationFilter, Prisma.TransactionWhereInput> | null
-  loanInstallment?: Prisma.XOR<Prisma.LoanInstallmentNullableScalarRelationFilter, Prisma.LoanInstallmentWhereInput> | null
+  creditInstallment?: Prisma.XOR<Prisma.CreditInstallmentNullableScalarRelationFilter, Prisma.CreditInstallmentWhereInput> | null
 }, "id" | "transactionId" | "plannedTransactionId_dueAt">
 
 export type PlannedTransactionAlertOrderByWithAggregationInput = {
@@ -347,7 +347,7 @@ export type PlannedTransactionAlertOrderByWithAggregationInput = {
   dueAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   transactionId?: Prisma.SortOrderInput | Prisma.SortOrder
-  loanInstallmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  creditInstallmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PlannedTransactionAlertCountOrderByAggregateInput
@@ -371,7 +371,7 @@ export type PlannedTransactionAlertScalarWhereWithAggregatesInput = {
   dueAt?: Prisma.DateTimeWithAggregatesFilter<"PlannedTransactionAlert"> | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusWithAggregatesFilter<"PlannedTransactionAlert"> | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.StringNullableWithAggregatesFilter<"PlannedTransactionAlert"> | string | null
-  loanInstallmentId?: Prisma.StringNullableWithAggregatesFilter<"PlannedTransactionAlert"> | string | null
+  creditInstallmentId?: Prisma.StringNullableWithAggregatesFilter<"PlannedTransactionAlert"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PlannedTransactionAlert"> | Date | string
   resolvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PlannedTransactionAlert"> | Date | string | null
 }
@@ -389,7 +389,7 @@ export type PlannedTransactionAlertCreateInput = {
   account: Prisma.AccountCreateNestedOneWithoutPlannedTransactionAlertsInput
   category?: Prisma.CategoryCreateNestedOneWithoutPlannedTransactionAlertsInput
   transaction?: Prisma.TransactionCreateNestedOneWithoutPlannedTransactionAlertInput
-  loanInstallment?: Prisma.LoanInstallmentCreateNestedOneWithoutAlertsInput
+  creditInstallment?: Prisma.CreditInstallmentCreateNestedOneWithoutAlertsInput
 }
 
 export type PlannedTransactionAlertUncheckedCreateInput = {
@@ -403,7 +403,7 @@ export type PlannedTransactionAlertUncheckedCreateInput = {
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -421,7 +421,7 @@ export type PlannedTransactionAlertUpdateInput = {
   account?: Prisma.AccountUpdateOneRequiredWithoutPlannedTransactionAlertsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutPlannedTransactionAlertsNestedInput
   transaction?: Prisma.TransactionUpdateOneWithoutPlannedTransactionAlertNestedInput
-  loanInstallment?: Prisma.LoanInstallmentUpdateOneWithoutAlertsNestedInput
+  creditInstallment?: Prisma.CreditInstallmentUpdateOneWithoutAlertsNestedInput
 }
 
 export type PlannedTransactionAlertUncheckedUpdateInput = {
@@ -435,7 +435,7 @@ export type PlannedTransactionAlertUncheckedUpdateInput = {
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -451,7 +451,7 @@ export type PlannedTransactionAlertCreateManyInput = {
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -477,7 +477,7 @@ export type PlannedTransactionAlertUncheckedUpdateManyInput = {
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -513,7 +513,7 @@ export type PlannedTransactionAlertCountOrderByAggregateInput = {
   dueAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
-  loanInstallmentId?: Prisma.SortOrder
+  creditInstallmentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
 }
@@ -533,7 +533,7 @@ export type PlannedTransactionAlertMaxOrderByAggregateInput = {
   dueAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
-  loanInstallmentId?: Prisma.SortOrder
+  creditInstallmentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
 }
@@ -549,7 +549,7 @@ export type PlannedTransactionAlertMinOrderByAggregateInput = {
   dueAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
-  loanInstallmentId?: Prisma.SortOrder
+  creditInstallmentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
 }
@@ -762,45 +762,45 @@ export type EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput = {
   set?: $Enums.PlannedTransactionAlertStatus
 }
 
-export type PlannedTransactionAlertCreateNestedManyWithoutLoanInstallmentInput = {
-  create?: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput> | Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput[] | Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput[]
-  connectOrCreate?: Prisma.PlannedTransactionAlertCreateOrConnectWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertCreateOrConnectWithoutLoanInstallmentInput[]
-  createMany?: Prisma.PlannedTransactionAlertCreateManyLoanInstallmentInputEnvelope
+export type PlannedTransactionAlertCreateNestedManyWithoutCreditInstallmentInput = {
+  create?: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput> | Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput[] | Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput[]
+  connectOrCreate?: Prisma.PlannedTransactionAlertCreateOrConnectWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertCreateOrConnectWithoutCreditInstallmentInput[]
+  createMany?: Prisma.PlannedTransactionAlertCreateManyCreditInstallmentInputEnvelope
   connect?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
 }
 
-export type PlannedTransactionAlertUncheckedCreateNestedManyWithoutLoanInstallmentInput = {
-  create?: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput> | Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput[] | Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput[]
-  connectOrCreate?: Prisma.PlannedTransactionAlertCreateOrConnectWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertCreateOrConnectWithoutLoanInstallmentInput[]
-  createMany?: Prisma.PlannedTransactionAlertCreateManyLoanInstallmentInputEnvelope
+export type PlannedTransactionAlertUncheckedCreateNestedManyWithoutCreditInstallmentInput = {
+  create?: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput> | Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput[] | Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput[]
+  connectOrCreate?: Prisma.PlannedTransactionAlertCreateOrConnectWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertCreateOrConnectWithoutCreditInstallmentInput[]
+  createMany?: Prisma.PlannedTransactionAlertCreateManyCreditInstallmentInputEnvelope
   connect?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
 }
 
-export type PlannedTransactionAlertUpdateManyWithoutLoanInstallmentNestedInput = {
-  create?: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput> | Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput[] | Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput[]
-  connectOrCreate?: Prisma.PlannedTransactionAlertCreateOrConnectWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertCreateOrConnectWithoutLoanInstallmentInput[]
-  upsert?: Prisma.PlannedTransactionAlertUpsertWithWhereUniqueWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertUpsertWithWhereUniqueWithoutLoanInstallmentInput[]
-  createMany?: Prisma.PlannedTransactionAlertCreateManyLoanInstallmentInputEnvelope
+export type PlannedTransactionAlertUpdateManyWithoutCreditInstallmentNestedInput = {
+  create?: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput> | Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput[] | Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput[]
+  connectOrCreate?: Prisma.PlannedTransactionAlertCreateOrConnectWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertCreateOrConnectWithoutCreditInstallmentInput[]
+  upsert?: Prisma.PlannedTransactionAlertUpsertWithWhereUniqueWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertUpsertWithWhereUniqueWithoutCreditInstallmentInput[]
+  createMany?: Prisma.PlannedTransactionAlertCreateManyCreditInstallmentInputEnvelope
   set?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
   disconnect?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
   delete?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
   connect?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
-  update?: Prisma.PlannedTransactionAlertUpdateWithWhereUniqueWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertUpdateWithWhereUniqueWithoutLoanInstallmentInput[]
-  updateMany?: Prisma.PlannedTransactionAlertUpdateManyWithWhereWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertUpdateManyWithWhereWithoutLoanInstallmentInput[]
+  update?: Prisma.PlannedTransactionAlertUpdateWithWhereUniqueWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertUpdateWithWhereUniqueWithoutCreditInstallmentInput[]
+  updateMany?: Prisma.PlannedTransactionAlertUpdateManyWithWhereWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertUpdateManyWithWhereWithoutCreditInstallmentInput[]
   deleteMany?: Prisma.PlannedTransactionAlertScalarWhereInput | Prisma.PlannedTransactionAlertScalarWhereInput[]
 }
 
-export type PlannedTransactionAlertUncheckedUpdateManyWithoutLoanInstallmentNestedInput = {
-  create?: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput> | Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput[] | Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput[]
-  connectOrCreate?: Prisma.PlannedTransactionAlertCreateOrConnectWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertCreateOrConnectWithoutLoanInstallmentInput[]
-  upsert?: Prisma.PlannedTransactionAlertUpsertWithWhereUniqueWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertUpsertWithWhereUniqueWithoutLoanInstallmentInput[]
-  createMany?: Prisma.PlannedTransactionAlertCreateManyLoanInstallmentInputEnvelope
+export type PlannedTransactionAlertUncheckedUpdateManyWithoutCreditInstallmentNestedInput = {
+  create?: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput> | Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput[] | Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput[]
+  connectOrCreate?: Prisma.PlannedTransactionAlertCreateOrConnectWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertCreateOrConnectWithoutCreditInstallmentInput[]
+  upsert?: Prisma.PlannedTransactionAlertUpsertWithWhereUniqueWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertUpsertWithWhereUniqueWithoutCreditInstallmentInput[]
+  createMany?: Prisma.PlannedTransactionAlertCreateManyCreditInstallmentInputEnvelope
   set?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
   disconnect?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
   delete?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
   connect?: Prisma.PlannedTransactionAlertWhereUniqueInput | Prisma.PlannedTransactionAlertWhereUniqueInput[]
-  update?: Prisma.PlannedTransactionAlertUpdateWithWhereUniqueWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertUpdateWithWhereUniqueWithoutLoanInstallmentInput[]
-  updateMany?: Prisma.PlannedTransactionAlertUpdateManyWithWhereWithoutLoanInstallmentInput | Prisma.PlannedTransactionAlertUpdateManyWithWhereWithoutLoanInstallmentInput[]
+  update?: Prisma.PlannedTransactionAlertUpdateWithWhereUniqueWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertUpdateWithWhereUniqueWithoutCreditInstallmentInput[]
+  updateMany?: Prisma.PlannedTransactionAlertUpdateManyWithWhereWithoutCreditInstallmentInput | Prisma.PlannedTransactionAlertUpdateManyWithWhereWithoutCreditInstallmentInput[]
   deleteMany?: Prisma.PlannedTransactionAlertScalarWhereInput | Prisma.PlannedTransactionAlertScalarWhereInput[]
 }
 
@@ -816,7 +816,7 @@ export type PlannedTransactionAlertCreateWithoutTenantInput = {
   account: Prisma.AccountCreateNestedOneWithoutPlannedTransactionAlertsInput
   category?: Prisma.CategoryCreateNestedOneWithoutPlannedTransactionAlertsInput
   transaction?: Prisma.TransactionCreateNestedOneWithoutPlannedTransactionAlertInput
-  loanInstallment?: Prisma.LoanInstallmentCreateNestedOneWithoutAlertsInput
+  creditInstallment?: Prisma.CreditInstallmentCreateNestedOneWithoutAlertsInput
 }
 
 export type PlannedTransactionAlertUncheckedCreateWithoutTenantInput = {
@@ -829,7 +829,7 @@ export type PlannedTransactionAlertUncheckedCreateWithoutTenantInput = {
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -874,7 +874,7 @@ export type PlannedTransactionAlertScalarWhereInput = {
   dueAt?: Prisma.DateTimeFilter<"PlannedTransactionAlert"> | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFilter<"PlannedTransactionAlert"> | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.StringNullableFilter<"PlannedTransactionAlert"> | string | null
-  loanInstallmentId?: Prisma.StringNullableFilter<"PlannedTransactionAlert"> | string | null
+  creditInstallmentId?: Prisma.StringNullableFilter<"PlannedTransactionAlert"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PlannedTransactionAlert"> | Date | string
   resolvedAt?: Prisma.DateTimeNullableFilter<"PlannedTransactionAlert"> | Date | string | null
 }
@@ -891,7 +891,7 @@ export type PlannedTransactionAlertCreateWithoutAccountInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutPlannedTransactionAlertsInput
   category?: Prisma.CategoryCreateNestedOneWithoutPlannedTransactionAlertsInput
   transaction?: Prisma.TransactionCreateNestedOneWithoutPlannedTransactionAlertInput
-  loanInstallment?: Prisma.LoanInstallmentCreateNestedOneWithoutAlertsInput
+  creditInstallment?: Prisma.CreditInstallmentCreateNestedOneWithoutAlertsInput
 }
 
 export type PlannedTransactionAlertUncheckedCreateWithoutAccountInput = {
@@ -904,7 +904,7 @@ export type PlannedTransactionAlertUncheckedCreateWithoutAccountInput = {
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -947,7 +947,7 @@ export type PlannedTransactionAlertCreateWithoutTransactionInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutPlannedTransactionAlertsInput
   account: Prisma.AccountCreateNestedOneWithoutPlannedTransactionAlertsInput
   category?: Prisma.CategoryCreateNestedOneWithoutPlannedTransactionAlertsInput
-  loanInstallment?: Prisma.LoanInstallmentCreateNestedOneWithoutAlertsInput
+  creditInstallment?: Prisma.CreditInstallmentCreateNestedOneWithoutAlertsInput
 }
 
 export type PlannedTransactionAlertUncheckedCreateWithoutTransactionInput = {
@@ -960,7 +960,7 @@ export type PlannedTransactionAlertUncheckedCreateWithoutTransactionInput = {
   categoryId?: string | null
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -993,7 +993,7 @@ export type PlannedTransactionAlertUpdateWithoutTransactionInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutPlannedTransactionAlertsNestedInput
   account?: Prisma.AccountUpdateOneRequiredWithoutPlannedTransactionAlertsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutPlannedTransactionAlertsNestedInput
-  loanInstallment?: Prisma.LoanInstallmentUpdateOneWithoutAlertsNestedInput
+  creditInstallment?: Prisma.CreditInstallmentUpdateOneWithoutAlertsNestedInput
 }
 
 export type PlannedTransactionAlertUncheckedUpdateWithoutTransactionInput = {
@@ -1006,7 +1006,7 @@ export type PlannedTransactionAlertUncheckedUpdateWithoutTransactionInput = {
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -1023,7 +1023,7 @@ export type PlannedTransactionAlertCreateWithoutCategoryInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutPlannedTransactionAlertsInput
   account: Prisma.AccountCreateNestedOneWithoutPlannedTransactionAlertsInput
   transaction?: Prisma.TransactionCreateNestedOneWithoutPlannedTransactionAlertInput
-  loanInstallment?: Prisma.LoanInstallmentCreateNestedOneWithoutAlertsInput
+  creditInstallment?: Prisma.CreditInstallmentCreateNestedOneWithoutAlertsInput
 }
 
 export type PlannedTransactionAlertUncheckedCreateWithoutCategoryInput = {
@@ -1036,7 +1036,7 @@ export type PlannedTransactionAlertUncheckedCreateWithoutCategoryInput = {
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -1079,7 +1079,7 @@ export type PlannedTransactionAlertCreateWithoutPlannedTransactionInput = {
   account: Prisma.AccountCreateNestedOneWithoutPlannedTransactionAlertsInput
   category?: Prisma.CategoryCreateNestedOneWithoutPlannedTransactionAlertsInput
   transaction?: Prisma.TransactionCreateNestedOneWithoutPlannedTransactionAlertInput
-  loanInstallment?: Prisma.LoanInstallmentCreateNestedOneWithoutAlertsInput
+  creditInstallment?: Prisma.CreditInstallmentCreateNestedOneWithoutAlertsInput
 }
 
 export type PlannedTransactionAlertUncheckedCreateWithoutPlannedTransactionInput = {
@@ -1092,7 +1092,7 @@ export type PlannedTransactionAlertUncheckedCreateWithoutPlannedTransactionInput
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -1123,7 +1123,7 @@ export type PlannedTransactionAlertUpdateManyWithWhereWithoutPlannedTransactionI
   data: Prisma.XOR<Prisma.PlannedTransactionAlertUpdateManyMutationInput, Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutPlannedTransactionInput>
 }
 
-export type PlannedTransactionAlertCreateWithoutLoanInstallmentInput = {
+export type PlannedTransactionAlertCreateWithoutCreditInstallmentInput = {
   id?: string
   amount: number
   type: $Enums.TransactionType
@@ -1138,7 +1138,7 @@ export type PlannedTransactionAlertCreateWithoutLoanInstallmentInput = {
   transaction?: Prisma.TransactionCreateNestedOneWithoutPlannedTransactionAlertInput
 }
 
-export type PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput = {
+export type PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput = {
   id?: string
   plannedTransactionId: string
   tenantId: string
@@ -1153,30 +1153,30 @@ export type PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput = 
   resolvedAt?: Date | string | null
 }
 
-export type PlannedTransactionAlertCreateOrConnectWithoutLoanInstallmentInput = {
+export type PlannedTransactionAlertCreateOrConnectWithoutCreditInstallmentInput = {
   where: Prisma.PlannedTransactionAlertWhereUniqueInput
-  create: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput>
+  create: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput>
 }
 
-export type PlannedTransactionAlertCreateManyLoanInstallmentInputEnvelope = {
-  data: Prisma.PlannedTransactionAlertCreateManyLoanInstallmentInput | Prisma.PlannedTransactionAlertCreateManyLoanInstallmentInput[]
+export type PlannedTransactionAlertCreateManyCreditInstallmentInputEnvelope = {
+  data: Prisma.PlannedTransactionAlertCreateManyCreditInstallmentInput | Prisma.PlannedTransactionAlertCreateManyCreditInstallmentInput[]
   skipDuplicates?: boolean
 }
 
-export type PlannedTransactionAlertUpsertWithWhereUniqueWithoutLoanInstallmentInput = {
+export type PlannedTransactionAlertUpsertWithWhereUniqueWithoutCreditInstallmentInput = {
   where: Prisma.PlannedTransactionAlertWhereUniqueInput
-  update: Prisma.XOR<Prisma.PlannedTransactionAlertUpdateWithoutLoanInstallmentInput, Prisma.PlannedTransactionAlertUncheckedUpdateWithoutLoanInstallmentInput>
-  create: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutLoanInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutLoanInstallmentInput>
+  update: Prisma.XOR<Prisma.PlannedTransactionAlertUpdateWithoutCreditInstallmentInput, Prisma.PlannedTransactionAlertUncheckedUpdateWithoutCreditInstallmentInput>
+  create: Prisma.XOR<Prisma.PlannedTransactionAlertCreateWithoutCreditInstallmentInput, Prisma.PlannedTransactionAlertUncheckedCreateWithoutCreditInstallmentInput>
 }
 
-export type PlannedTransactionAlertUpdateWithWhereUniqueWithoutLoanInstallmentInput = {
+export type PlannedTransactionAlertUpdateWithWhereUniqueWithoutCreditInstallmentInput = {
   where: Prisma.PlannedTransactionAlertWhereUniqueInput
-  data: Prisma.XOR<Prisma.PlannedTransactionAlertUpdateWithoutLoanInstallmentInput, Prisma.PlannedTransactionAlertUncheckedUpdateWithoutLoanInstallmentInput>
+  data: Prisma.XOR<Prisma.PlannedTransactionAlertUpdateWithoutCreditInstallmentInput, Prisma.PlannedTransactionAlertUncheckedUpdateWithoutCreditInstallmentInput>
 }
 
-export type PlannedTransactionAlertUpdateManyWithWhereWithoutLoanInstallmentInput = {
+export type PlannedTransactionAlertUpdateManyWithWhereWithoutCreditInstallmentInput = {
   where: Prisma.PlannedTransactionAlertScalarWhereInput
-  data: Prisma.XOR<Prisma.PlannedTransactionAlertUpdateManyMutationInput, Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutLoanInstallmentInput>
+  data: Prisma.XOR<Prisma.PlannedTransactionAlertUpdateManyMutationInput, Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutCreditInstallmentInput>
 }
 
 export type PlannedTransactionAlertCreateManyTenantInput = {
@@ -1189,7 +1189,7 @@ export type PlannedTransactionAlertCreateManyTenantInput = {
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -1206,7 +1206,7 @@ export type PlannedTransactionAlertUpdateWithoutTenantInput = {
   account?: Prisma.AccountUpdateOneRequiredWithoutPlannedTransactionAlertsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutPlannedTransactionAlertsNestedInput
   transaction?: Prisma.TransactionUpdateOneWithoutPlannedTransactionAlertNestedInput
-  loanInstallment?: Prisma.LoanInstallmentUpdateOneWithoutAlertsNestedInput
+  creditInstallment?: Prisma.CreditInstallmentUpdateOneWithoutAlertsNestedInput
 }
 
 export type PlannedTransactionAlertUncheckedUpdateWithoutTenantInput = {
@@ -1219,7 +1219,7 @@ export type PlannedTransactionAlertUncheckedUpdateWithoutTenantInput = {
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -1234,7 +1234,7 @@ export type PlannedTransactionAlertUncheckedUpdateManyWithoutTenantInput = {
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -1249,7 +1249,7 @@ export type PlannedTransactionAlertCreateManyAccountInput = {
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -1266,7 +1266,7 @@ export type PlannedTransactionAlertUpdateWithoutAccountInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutPlannedTransactionAlertsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutPlannedTransactionAlertsNestedInput
   transaction?: Prisma.TransactionUpdateOneWithoutPlannedTransactionAlertNestedInput
-  loanInstallment?: Prisma.LoanInstallmentUpdateOneWithoutAlertsNestedInput
+  creditInstallment?: Prisma.CreditInstallmentUpdateOneWithoutAlertsNestedInput
 }
 
 export type PlannedTransactionAlertUncheckedUpdateWithoutAccountInput = {
@@ -1279,7 +1279,7 @@ export type PlannedTransactionAlertUncheckedUpdateWithoutAccountInput = {
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -1294,7 +1294,7 @@ export type PlannedTransactionAlertUncheckedUpdateManyWithoutAccountInput = {
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -1309,7 +1309,7 @@ export type PlannedTransactionAlertCreateManyCategoryInput = {
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -1326,7 +1326,7 @@ export type PlannedTransactionAlertUpdateWithoutCategoryInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutPlannedTransactionAlertsNestedInput
   account?: Prisma.AccountUpdateOneRequiredWithoutPlannedTransactionAlertsNestedInput
   transaction?: Prisma.TransactionUpdateOneWithoutPlannedTransactionAlertNestedInput
-  loanInstallment?: Prisma.LoanInstallmentUpdateOneWithoutAlertsNestedInput
+  creditInstallment?: Prisma.CreditInstallmentUpdateOneWithoutAlertsNestedInput
 }
 
 export type PlannedTransactionAlertUncheckedUpdateWithoutCategoryInput = {
@@ -1339,7 +1339,7 @@ export type PlannedTransactionAlertUncheckedUpdateWithoutCategoryInput = {
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -1354,7 +1354,7 @@ export type PlannedTransactionAlertUncheckedUpdateManyWithoutCategoryInput = {
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -1369,7 +1369,7 @@ export type PlannedTransactionAlertCreateManyPlannedTransactionInput = {
   dueAt: Date | string
   status?: $Enums.PlannedTransactionAlertStatus
   transactionId?: string | null
-  loanInstallmentId?: string | null
+  creditInstallmentId?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
 }
@@ -1386,7 +1386,7 @@ export type PlannedTransactionAlertUpdateWithoutPlannedTransactionInput = {
   account?: Prisma.AccountUpdateOneRequiredWithoutPlannedTransactionAlertsNestedInput
   category?: Prisma.CategoryUpdateOneWithoutPlannedTransactionAlertsNestedInput
   transaction?: Prisma.TransactionUpdateOneWithoutPlannedTransactionAlertNestedInput
-  loanInstallment?: Prisma.LoanInstallmentUpdateOneWithoutAlertsNestedInput
+  creditInstallment?: Prisma.CreditInstallmentUpdateOneWithoutAlertsNestedInput
 }
 
 export type PlannedTransactionAlertUncheckedUpdateWithoutPlannedTransactionInput = {
@@ -1399,7 +1399,7 @@ export type PlannedTransactionAlertUncheckedUpdateWithoutPlannedTransactionInput
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -1414,12 +1414,12 @@ export type PlannedTransactionAlertUncheckedUpdateManyWithoutPlannedTransactionI
   dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumPlannedTransactionAlertStatusFieldUpdateOperationsInput | $Enums.PlannedTransactionAlertStatus
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  loanInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditInstallmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type PlannedTransactionAlertCreateManyLoanInstallmentInput = {
+export type PlannedTransactionAlertCreateManyCreditInstallmentInput = {
   id?: string
   plannedTransactionId: string
   tenantId: string
@@ -1434,7 +1434,7 @@ export type PlannedTransactionAlertCreateManyLoanInstallmentInput = {
   resolvedAt?: Date | string | null
 }
 
-export type PlannedTransactionAlertUpdateWithoutLoanInstallmentInput = {
+export type PlannedTransactionAlertUpdateWithoutCreditInstallmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
@@ -1449,7 +1449,7 @@ export type PlannedTransactionAlertUpdateWithoutLoanInstallmentInput = {
   transaction?: Prisma.TransactionUpdateOneWithoutPlannedTransactionAlertNestedInput
 }
 
-export type PlannedTransactionAlertUncheckedUpdateWithoutLoanInstallmentInput = {
+export type PlannedTransactionAlertUncheckedUpdateWithoutCreditInstallmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   plannedTransactionId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1464,7 +1464,7 @@ export type PlannedTransactionAlertUncheckedUpdateWithoutLoanInstallmentInput = 
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type PlannedTransactionAlertUncheckedUpdateManyWithoutLoanInstallmentInput = {
+export type PlannedTransactionAlertUncheckedUpdateManyWithoutCreditInstallmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   plannedTransactionId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1492,7 +1492,7 @@ export type PlannedTransactionAlertSelect<ExtArgs extends runtime.Types.Extensio
   dueAt?: boolean
   status?: boolean
   transactionId?: boolean
-  loanInstallmentId?: boolean
+  creditInstallmentId?: boolean
   createdAt?: boolean
   resolvedAt?: boolean
   plannedTransaction?: boolean | Prisma.PlannedTransactionDefaultArgs<ExtArgs>
@@ -1500,7 +1500,7 @@ export type PlannedTransactionAlertSelect<ExtArgs extends runtime.Types.Extensio
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransactionAlert$categoryArgs<ExtArgs>
   transaction?: boolean | Prisma.PlannedTransactionAlert$transactionArgs<ExtArgs>
-  loanInstallment?: boolean | Prisma.PlannedTransactionAlert$loanInstallmentArgs<ExtArgs>
+  creditInstallment?: boolean | Prisma.PlannedTransactionAlert$creditInstallmentArgs<ExtArgs>
 }, ExtArgs["result"]["plannedTransactionAlert"]>
 
 export type PlannedTransactionAlertSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1514,7 +1514,7 @@ export type PlannedTransactionAlertSelectCreateManyAndReturn<ExtArgs extends run
   dueAt?: boolean
   status?: boolean
   transactionId?: boolean
-  loanInstallmentId?: boolean
+  creditInstallmentId?: boolean
   createdAt?: boolean
   resolvedAt?: boolean
   plannedTransaction?: boolean | Prisma.PlannedTransactionDefaultArgs<ExtArgs>
@@ -1522,7 +1522,7 @@ export type PlannedTransactionAlertSelectCreateManyAndReturn<ExtArgs extends run
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransactionAlert$categoryArgs<ExtArgs>
   transaction?: boolean | Prisma.PlannedTransactionAlert$transactionArgs<ExtArgs>
-  loanInstallment?: boolean | Prisma.PlannedTransactionAlert$loanInstallmentArgs<ExtArgs>
+  creditInstallment?: boolean | Prisma.PlannedTransactionAlert$creditInstallmentArgs<ExtArgs>
 }, ExtArgs["result"]["plannedTransactionAlert"]>
 
 export type PlannedTransactionAlertSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1536,7 +1536,7 @@ export type PlannedTransactionAlertSelectUpdateManyAndReturn<ExtArgs extends run
   dueAt?: boolean
   status?: boolean
   transactionId?: boolean
-  loanInstallmentId?: boolean
+  creditInstallmentId?: boolean
   createdAt?: boolean
   resolvedAt?: boolean
   plannedTransaction?: boolean | Prisma.PlannedTransactionDefaultArgs<ExtArgs>
@@ -1544,7 +1544,7 @@ export type PlannedTransactionAlertSelectUpdateManyAndReturn<ExtArgs extends run
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransactionAlert$categoryArgs<ExtArgs>
   transaction?: boolean | Prisma.PlannedTransactionAlert$transactionArgs<ExtArgs>
-  loanInstallment?: boolean | Prisma.PlannedTransactionAlert$loanInstallmentArgs<ExtArgs>
+  creditInstallment?: boolean | Prisma.PlannedTransactionAlert$creditInstallmentArgs<ExtArgs>
 }, ExtArgs["result"]["plannedTransactionAlert"]>
 
 export type PlannedTransactionAlertSelectScalar = {
@@ -1558,19 +1558,19 @@ export type PlannedTransactionAlertSelectScalar = {
   dueAt?: boolean
   status?: boolean
   transactionId?: boolean
-  loanInstallmentId?: boolean
+  creditInstallmentId?: boolean
   createdAt?: boolean
   resolvedAt?: boolean
 }
 
-export type PlannedTransactionAlertOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "plannedTransactionId" | "tenantId" | "accountId" | "amount" | "type" | "categoryId" | "dueAt" | "status" | "transactionId" | "loanInstallmentId" | "createdAt" | "resolvedAt", ExtArgs["result"]["plannedTransactionAlert"]>
+export type PlannedTransactionAlertOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "plannedTransactionId" | "tenantId" | "accountId" | "amount" | "type" | "categoryId" | "dueAt" | "status" | "transactionId" | "creditInstallmentId" | "createdAt" | "resolvedAt", ExtArgs["result"]["plannedTransactionAlert"]>
 export type PlannedTransactionAlertInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plannedTransaction?: boolean | Prisma.PlannedTransactionDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransactionAlert$categoryArgs<ExtArgs>
   transaction?: boolean | Prisma.PlannedTransactionAlert$transactionArgs<ExtArgs>
-  loanInstallment?: boolean | Prisma.PlannedTransactionAlert$loanInstallmentArgs<ExtArgs>
+  creditInstallment?: boolean | Prisma.PlannedTransactionAlert$creditInstallmentArgs<ExtArgs>
 }
 export type PlannedTransactionAlertIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plannedTransaction?: boolean | Prisma.PlannedTransactionDefaultArgs<ExtArgs>
@@ -1578,7 +1578,7 @@ export type PlannedTransactionAlertIncludeCreateManyAndReturn<ExtArgs extends ru
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransactionAlert$categoryArgs<ExtArgs>
   transaction?: boolean | Prisma.PlannedTransactionAlert$transactionArgs<ExtArgs>
-  loanInstallment?: boolean | Prisma.PlannedTransactionAlert$loanInstallmentArgs<ExtArgs>
+  creditInstallment?: boolean | Prisma.PlannedTransactionAlert$creditInstallmentArgs<ExtArgs>
 }
 export type PlannedTransactionAlertIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plannedTransaction?: boolean | Prisma.PlannedTransactionDefaultArgs<ExtArgs>
@@ -1586,7 +1586,7 @@ export type PlannedTransactionAlertIncludeUpdateManyAndReturn<ExtArgs extends ru
   account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   category?: boolean | Prisma.PlannedTransactionAlert$categoryArgs<ExtArgs>
   transaction?: boolean | Prisma.PlannedTransactionAlert$transactionArgs<ExtArgs>
-  loanInstallment?: boolean | Prisma.PlannedTransactionAlert$loanInstallmentArgs<ExtArgs>
+  creditInstallment?: boolean | Prisma.PlannedTransactionAlert$creditInstallmentArgs<ExtArgs>
 }
 
 export type $PlannedTransactionAlertPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1597,7 +1597,7 @@ export type $PlannedTransactionAlertPayload<ExtArgs extends runtime.Types.Extens
     account: Prisma.$AccountPayload<ExtArgs>
     category: Prisma.$CategoryPayload<ExtArgs> | null
     transaction: Prisma.$TransactionPayload<ExtArgs> | null
-    loanInstallment: Prisma.$LoanInstallmentPayload<ExtArgs> | null
+    creditInstallment: Prisma.$CreditInstallmentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1610,7 +1610,7 @@ export type $PlannedTransactionAlertPayload<ExtArgs extends runtime.Types.Extens
     dueAt: Date
     status: $Enums.PlannedTransactionAlertStatus
     transactionId: string | null
-    loanInstallmentId: string | null
+    creditInstallmentId: string | null
     createdAt: Date
     resolvedAt: Date | null
   }, ExtArgs["result"]["plannedTransactionAlert"]>
@@ -2012,7 +2012,7 @@ export interface Prisma__PlannedTransactionAlertClient<T, Null = never, ExtArgs 
   account<T extends Prisma.AccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccountDefaultArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   category<T extends Prisma.PlannedTransactionAlert$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlannedTransactionAlert$categoryArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   transaction<T extends Prisma.PlannedTransactionAlert$transactionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlannedTransactionAlert$transactionArgs<ExtArgs>>): Prisma.Prisma__TransactionClient<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  loanInstallment<T extends Prisma.PlannedTransactionAlert$loanInstallmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlannedTransactionAlert$loanInstallmentArgs<ExtArgs>>): Prisma.Prisma__LoanInstallmentClient<runtime.Types.Result.GetResult<Prisma.$LoanInstallmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  creditInstallment<T extends Prisma.PlannedTransactionAlert$creditInstallmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlannedTransactionAlert$creditInstallmentArgs<ExtArgs>>): Prisma.Prisma__CreditInstallmentClient<runtime.Types.Result.GetResult<Prisma.$CreditInstallmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2052,7 +2052,7 @@ export interface PlannedTransactionAlertFieldRefs {
   readonly dueAt: Prisma.FieldRef<"PlannedTransactionAlert", 'DateTime'>
   readonly status: Prisma.FieldRef<"PlannedTransactionAlert", 'PlannedTransactionAlertStatus'>
   readonly transactionId: Prisma.FieldRef<"PlannedTransactionAlert", 'String'>
-  readonly loanInstallmentId: Prisma.FieldRef<"PlannedTransactionAlert", 'String'>
+  readonly creditInstallmentId: Prisma.FieldRef<"PlannedTransactionAlert", 'String'>
   readonly createdAt: Prisma.FieldRef<"PlannedTransactionAlert", 'DateTime'>
   readonly resolvedAt: Prisma.FieldRef<"PlannedTransactionAlert", 'DateTime'>
 }
@@ -2494,22 +2494,22 @@ export type PlannedTransactionAlert$transactionArgs<ExtArgs extends runtime.Type
 }
 
 /**
- * PlannedTransactionAlert.loanInstallment
+ * PlannedTransactionAlert.creditInstallment
  */
-export type PlannedTransactionAlert$loanInstallmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type PlannedTransactionAlert$creditInstallmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the LoanInstallment
+   * Select specific fields to fetch from the CreditInstallment
    */
-  select?: Prisma.LoanInstallmentSelect<ExtArgs> | null
+  select?: Prisma.CreditInstallmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the LoanInstallment
+   * Omit specific fields from the CreditInstallment
    */
-  omit?: Prisma.LoanInstallmentOmit<ExtArgs> | null
+  omit?: Prisma.CreditInstallmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.LoanInstallmentInclude<ExtArgs> | null
-  where?: Prisma.LoanInstallmentWhereInput
+  include?: Prisma.CreditInstallmentInclude<ExtArgs> | null
+  where?: Prisma.CreditInstallmentWhereInput
 }
 
 /**

@@ -5,23 +5,53 @@ import { SpendingChart } from '@/components/dashboard/spending-chart';
 import { CategoryBreakdown } from '@/components/dashboard/category-breakdown';
 import { RecentTransactions } from '@/components/dashboard/recent-transactions';
 import { BudgetProgress } from '@/components/dashboard/budget-progress';
+import { ShoppingListsSection } from '@/components/dashboard/shopping-lists-section';
+import { WishlistSection } from '@/components/dashboard/wishlist-section';
 import { FloatingActionButton } from '@/components/fab/floating-action-button';
-import { useTransactionsQuery, useBudgetsQuery, formatAmount } from '@indenance/core';
+import {
+  useTransactionsQuery,
+  useBudgetsQuery,
+  formatAmount,
+  type ShoppingList,
+  type WishlistItem,
+} from '@indenance/core';
 import {
   NewTransactionModal,
-  NewLoanModal,
+  NewCreditModal,
   NewShoppingListModal,
   NewBudgetModal,
   NewPlannedTransactionModal,
+  NewWishlistItemModal,
+  PurchaseListModal,
+  PurchaseWishlistItemModal,
 } from '@/components/modals';
 
 export function DashboardPage() {
   const [activeModal, setActiveModal] = useState<string | null>(null);
+  const [listTemplate, setListTemplate] = useState<ShoppingList | null>(null);
+  const [purchaseList, setPurchaseList] = useState<ShoppingList | null>(null);
+  const [purchaseItem, setPurchaseItem] = useState<WishlistItem | null>(null);
   const { income, expenses } = useTransactionsQuery();
   useBudgetsQuery();
 
   const handleFabAction = useCallback((actionId: string) => {
+    setListTemplate(null);
     setActiveModal(actionId);
+  }, []);
+
+  const handleCreateFromList = useCallback((list: ShoppingList) => {
+    setListTemplate(list);
+    setActiveModal('shopping');
+  }, []);
+
+  const handleApproveList = useCallback((list: ShoppingList) => {
+    setPurchaseList(list);
+    setActiveModal('purchaseList');
+  }, []);
+
+  const handlePurchaseItem = useCallback((item: WishlistItem) => {
+    setPurchaseItem(item);
+    setActiveModal('purchaseWishlistItem');
   }, []);
 
   const handleModalChange = useCallback((open: boolean) => {
@@ -80,6 +110,19 @@ export function DashboardPage() {
         <BudgetProgress onCreateBudget={() => setActiveModal('budget')} />
       </div>
 
+      {/* Shopping lists and wishlist */}
+      <div className="mb-6 space-y-4 animate-fade-in stagger-3">
+        <ShoppingListsSection
+          onCreate={() => {
+            setListTemplate(null);
+            setActiveModal('shopping');
+          }}
+          onCreateFromList={handleCreateFromList}
+          onApprove={handleApproveList}
+        />
+        <WishlistSection onPurchase={handlePurchaseItem} />
+      </div>
+
       {/* Recent transactions */}
       <div className="animate-fade-in stagger-4">
         <RecentTransactions />
@@ -93,12 +136,30 @@ export function DashboardPage() {
         open={activeModal === 'transaction'}
         onOpenChange={handleModalChange}
       />
-      <NewLoanModal
-        open={activeModal === 'loan'}
+      <NewCreditModal
+        open={activeModal === 'credit'}
         onOpenChange={handleModalChange}
       />
       <NewShoppingListModal
+        key={listTemplate?.id ?? 'new'}
         open={activeModal === 'shopping'}
+        onOpenChange={handleModalChange}
+        template={listTemplate}
+      />
+      <NewWishlistItemModal
+        open={activeModal === 'wishlist'}
+        onOpenChange={handleModalChange}
+      />
+      <PurchaseListModal
+        key={purchaseList?.id ?? 'none'}
+        list={purchaseList}
+        open={activeModal === 'purchaseList'}
+        onOpenChange={handleModalChange}
+      />
+      <PurchaseWishlistItemModal
+        key={purchaseItem?.id ?? 'none'}
+        item={purchaseItem}
+        open={activeModal === 'purchaseWishlistItem'}
         onOpenChange={handleModalChange}
       />
       <NewBudgetModal

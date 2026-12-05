@@ -165,8 +165,10 @@ export type TenantWhereInput = {
   plannedTransactions?: Prisma.PlannedTransactionListRelationFilter
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertListRelationFilter
   shoppingLists?: Prisma.ShoppingListListRelationFilter
+  wishlistItems?: Prisma.WishlistItemListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
-  loans?: Prisma.LoanListRelationFilter
+  credits?: Prisma.CreditListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }
 
 export type TenantOrderByWithRelationInput = {
@@ -179,8 +181,10 @@ export type TenantOrderByWithRelationInput = {
   plannedTransactions?: Prisma.PlannedTransactionOrderByRelationAggregateInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertOrderByRelationAggregateInput
   shoppingLists?: Prisma.ShoppingListOrderByRelationAggregateInput
+  wishlistItems?: Prisma.WishlistItemOrderByRelationAggregateInput
   accounts?: Prisma.AccountOrderByRelationAggregateInput
-  loans?: Prisma.LoanOrderByRelationAggregateInput
+  credits?: Prisma.CreditOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
 }
 
 export type TenantWhereUniqueInput = Prisma.AtLeast<{
@@ -196,8 +200,10 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   plannedTransactions?: Prisma.PlannedTransactionListRelationFilter
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertListRelationFilter
   shoppingLists?: Prisma.ShoppingListListRelationFilter
+  wishlistItems?: Prisma.WishlistItemListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
-  loans?: Prisma.LoanListRelationFilter
+  credits?: Prisma.CreditListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }, "id">
 
 export type TenantOrderByWithAggregationInput = {
@@ -226,8 +232,10 @@ export type TenantCreateInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateInput = {
@@ -240,8 +248,10 @@ export type TenantUncheckedCreateInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUpdateInput = {
@@ -254,8 +264,10 @@ export type TenantUpdateInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateInput = {
@@ -268,8 +280,10 @@ export type TenantUncheckedUpdateInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateManyInput = {
@@ -426,18 +440,46 @@ export type TenantUpdateOneRequiredWithoutShoppingListsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutShoppingListsInput, Prisma.TenantUpdateWithoutShoppingListsInput>, Prisma.TenantUncheckedUpdateWithoutShoppingListsInput>
 }
 
-export type TenantCreateNestedOneWithoutLoansInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutLoansInput, Prisma.TenantUncheckedCreateWithoutLoansInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutLoansInput
+export type TenantCreateNestedOneWithoutWishlistItemsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutWishlistItemsInput, Prisma.TenantUncheckedCreateWithoutWishlistItemsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutWishlistItemsInput
   connect?: Prisma.TenantWhereUniqueInput
 }
 
-export type TenantUpdateOneRequiredWithoutLoansNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutLoansInput, Prisma.TenantUncheckedCreateWithoutLoansInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutLoansInput
-  upsert?: Prisma.TenantUpsertWithoutLoansInput
+export type TenantUpdateOneRequiredWithoutWishlistItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutWishlistItemsInput, Prisma.TenantUncheckedCreateWithoutWishlistItemsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutWishlistItemsInput
+  upsert?: Prisma.TenantUpsertWithoutWishlistItemsInput
   connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutLoansInput, Prisma.TenantUpdateWithoutLoansInput>, Prisma.TenantUncheckedUpdateWithoutLoansInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutWishlistItemsInput, Prisma.TenantUpdateWithoutWishlistItemsInput>, Prisma.TenantUncheckedUpdateWithoutWishlistItemsInput>
+}
+
+export type TenantCreateNestedOneWithoutCreditsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutCreditsInput, Prisma.TenantUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutCreditsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutCreditsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutCreditsInput, Prisma.TenantUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutCreditsInput
+  upsert?: Prisma.TenantUpsertWithoutCreditsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutCreditsInput, Prisma.TenantUpdateWithoutCreditsInput>, Prisma.TenantUncheckedUpdateWithoutCreditsInput>
+}
+
+export type TenantCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutNotificationsInput, Prisma.TenantUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutNotificationsInput, Prisma.TenantUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.TenantUpsertWithoutNotificationsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutNotificationsInput, Prisma.TenantUpdateWithoutNotificationsInput>, Prisma.TenantUncheckedUpdateWithoutNotificationsInput>
 }
 
 export type TenantCreateWithoutUsersInput = {
@@ -449,8 +491,10 @@ export type TenantCreateWithoutUsersInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutUsersInput = {
@@ -462,8 +506,10 @@ export type TenantUncheckedCreateWithoutUsersInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutUsersInput = {
@@ -491,8 +537,10 @@ export type TenantUpdateWithoutUsersInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutUsersInput = {
@@ -504,8 +552,10 @@ export type TenantUncheckedUpdateWithoutUsersInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAccountsInput = {
@@ -518,7 +568,9 @@ export type TenantCreateWithoutAccountsInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAccountsInput = {
@@ -531,7 +583,9 @@ export type TenantUncheckedCreateWithoutAccountsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAccountsInput = {
@@ -560,7 +614,9 @@ export type TenantUpdateWithoutAccountsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAccountsInput = {
@@ -573,7 +629,9 @@ export type TenantUncheckedUpdateWithoutAccountsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutTransactionsInput = {
@@ -585,8 +643,10 @@ export type TenantCreateWithoutTransactionsInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutTransactionsInput = {
@@ -598,8 +658,10 @@ export type TenantUncheckedCreateWithoutTransactionsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutTransactionsInput = {
@@ -627,8 +689,10 @@ export type TenantUpdateWithoutTransactionsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutTransactionsInput = {
@@ -640,8 +704,10 @@ export type TenantUncheckedUpdateWithoutTransactionsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutCategoriesInput = {
@@ -653,8 +719,10 @@ export type TenantCreateWithoutCategoriesInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutCategoriesInput = {
@@ -666,8 +734,10 @@ export type TenantUncheckedCreateWithoutCategoriesInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutCategoriesInput = {
@@ -695,8 +765,10 @@ export type TenantUpdateWithoutCategoriesInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutCategoriesInput = {
@@ -708,8 +780,10 @@ export type TenantUncheckedUpdateWithoutCategoriesInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutBudgetsInput = {
@@ -721,8 +795,10 @@ export type TenantCreateWithoutBudgetsInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutBudgetsInput = {
@@ -734,8 +810,10 @@ export type TenantUncheckedCreateWithoutBudgetsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutBudgetsInput = {
@@ -763,8 +841,10 @@ export type TenantUpdateWithoutBudgetsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutBudgetsInput = {
@@ -776,8 +856,10 @@ export type TenantUncheckedUpdateWithoutBudgetsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPlannedTransactionsInput = {
@@ -789,8 +871,10 @@ export type TenantCreateWithoutPlannedTransactionsInput = {
   budgets?: Prisma.BudgetCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPlannedTransactionsInput = {
@@ -802,8 +886,10 @@ export type TenantUncheckedCreateWithoutPlannedTransactionsInput = {
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPlannedTransactionsInput = {
@@ -831,8 +917,10 @@ export type TenantUpdateWithoutPlannedTransactionsInput = {
   budgets?: Prisma.BudgetUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPlannedTransactionsInput = {
@@ -844,8 +932,10 @@ export type TenantUncheckedUpdateWithoutPlannedTransactionsInput = {
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPlannedTransactionAlertsInput = {
@@ -857,8 +947,10 @@ export type TenantCreateWithoutPlannedTransactionAlertsInput = {
   budgets?: Prisma.BudgetCreateNestedManyWithoutTenantInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPlannedTransactionAlertsInput = {
@@ -870,8 +962,10 @@ export type TenantUncheckedCreateWithoutPlannedTransactionAlertsInput = {
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPlannedTransactionAlertsInput = {
@@ -899,8 +993,10 @@ export type TenantUpdateWithoutPlannedTransactionAlertsInput = {
   budgets?: Prisma.BudgetUpdateManyWithoutTenantNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPlannedTransactionAlertsInput = {
@@ -912,8 +1008,10 @@ export type TenantUncheckedUpdateWithoutPlannedTransactionAlertsInput = {
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutShoppingListsInput = {
@@ -925,8 +1023,10 @@ export type TenantCreateWithoutShoppingListsInput = {
   budgets?: Prisma.BudgetCreateNestedManyWithoutTenantInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutShoppingListsInput = {
@@ -938,8 +1038,10 @@ export type TenantUncheckedCreateWithoutShoppingListsInput = {
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutShoppingListsInput = {
@@ -967,8 +1069,10 @@ export type TenantUpdateWithoutShoppingListsInput = {
   budgets?: Prisma.BudgetUpdateManyWithoutTenantNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutShoppingListsInput = {
@@ -980,11 +1084,13 @@ export type TenantUncheckedUpdateWithoutShoppingListsInput = {
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
 }
 
-export type TenantCreateWithoutLoansInput = {
+export type TenantCreateWithoutWishlistItemsInput = {
   id?: string
   name: string
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
@@ -995,9 +1101,11 @@ export type TenantCreateWithoutLoansInput = {
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
 }
 
-export type TenantUncheckedCreateWithoutLoansInput = {
+export type TenantUncheckedCreateWithoutWishlistItemsInput = {
   id?: string
   name: string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
@@ -1008,25 +1116,27 @@ export type TenantUncheckedCreateWithoutLoansInput = {
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
   shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
 }
 
-export type TenantCreateOrConnectWithoutLoansInput = {
+export type TenantCreateOrConnectWithoutWishlistItemsInput = {
   where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutLoansInput, Prisma.TenantUncheckedCreateWithoutLoansInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutWishlistItemsInput, Prisma.TenantUncheckedCreateWithoutWishlistItemsInput>
 }
 
-export type TenantUpsertWithoutLoansInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutLoansInput, Prisma.TenantUncheckedUpdateWithoutLoansInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutLoansInput, Prisma.TenantUncheckedCreateWithoutLoansInput>
+export type TenantUpsertWithoutWishlistItemsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutWishlistItemsInput, Prisma.TenantUncheckedUpdateWithoutWishlistItemsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutWishlistItemsInput, Prisma.TenantUncheckedCreateWithoutWishlistItemsInput>
   where?: Prisma.TenantWhereInput
 }
 
-export type TenantUpdateToOneWithWhereWithoutLoansInput = {
+export type TenantUpdateToOneWithWhereWithoutWishlistItemsInput = {
   where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutLoansInput, Prisma.TenantUncheckedUpdateWithoutLoansInput>
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutWishlistItemsInput, Prisma.TenantUncheckedUpdateWithoutWishlistItemsInput>
 }
 
-export type TenantUpdateWithoutLoansInput = {
+export type TenantUpdateWithoutWishlistItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
@@ -1037,9 +1147,11 @@ export type TenantUpdateWithoutLoansInput = {
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
 }
 
-export type TenantUncheckedUpdateWithoutLoansInput = {
+export type TenantUncheckedUpdateWithoutWishlistItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
@@ -1050,6 +1162,160 @@ export type TenantUncheckedUpdateWithoutLoansInput = {
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
   shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutCreditsInput = {
+  id?: string
+  name: string
+  users?: Prisma.UserCreateNestedManyWithoutTenantInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutTenantInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutTenantInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutTenantInput
+  plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
+  shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutCreditsInput = {
+  id?: string
+  name: string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutTenantInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutTenantInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutTenantInput
+  plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
+  shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutCreditsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutCreditsInput, Prisma.TenantUncheckedCreateWithoutCreditsInput>
+}
+
+export type TenantUpsertWithoutCreditsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutCreditsInput, Prisma.TenantUncheckedUpdateWithoutCreditsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutCreditsInput, Prisma.TenantUncheckedCreateWithoutCreditsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutCreditsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutCreditsInput, Prisma.TenantUncheckedUpdateWithoutCreditsInput>
+}
+
+export type TenantUpdateWithoutCreditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUpdateManyWithoutTenantNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutTenantNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutTenantNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutTenantNestedInput
+  plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
+  shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutCreditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutTenantNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutTenantNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutTenantNestedInput
+  plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
+  shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  users?: Prisma.UserCreateNestedManyWithoutTenantInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutTenantInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutTenantInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutTenantInput
+  plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutTenantInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutTenantInput
+  shoppingLists?: Prisma.ShoppingListCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutTenantInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutTenantInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutTenantInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutTenantInput
+  plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutTenantInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutTenantInput
+  shoppingLists?: Prisma.ShoppingListUncheckedCreateNestedManyWithoutTenantInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutTenantInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutTenantInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutNotificationsInput, Prisma.TenantUncheckedCreateWithoutNotificationsInput>
+}
+
+export type TenantUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutNotificationsInput, Prisma.TenantUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutNotificationsInput, Prisma.TenantUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutNotificationsInput, Prisma.TenantUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type TenantUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUpdateManyWithoutTenantNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutTenantNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutTenantNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutTenantNestedInput
+  plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutTenantNestedInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutTenantNestedInput
+  shoppingLists?: Prisma.ShoppingListUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutTenantNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutTenantNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutTenantNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutTenantNestedInput
+  plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutTenantNestedInput
+  shoppingLists?: Prisma.ShoppingListUncheckedUpdateManyWithoutTenantNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutTenantNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutTenantNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 
@@ -1065,8 +1331,10 @@ export type TenantCountOutputType = {
   plannedTransactions: number
   plannedTransactionAlerts: number
   shoppingLists: number
+  wishlistItems: number
   accounts: number
-  loans: number
+  credits: number
+  notifications: number
 }
 
 export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1077,8 +1345,10 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   plannedTransactions?: boolean | TenantCountOutputTypeCountPlannedTransactionsArgs
   plannedTransactionAlerts?: boolean | TenantCountOutputTypeCountPlannedTransactionAlertsArgs
   shoppingLists?: boolean | TenantCountOutputTypeCountShoppingListsArgs
+  wishlistItems?: boolean | TenantCountOutputTypeCountWishlistItemsArgs
   accounts?: boolean | TenantCountOutputTypeCountAccountsArgs
-  loans?: boolean | TenantCountOutputTypeCountLoansArgs
+  credits?: boolean | TenantCountOutputTypeCountCreditsArgs
+  notifications?: boolean | TenantCountOutputTypeCountNotificationsArgs
 }
 
 /**
@@ -1143,6 +1413,13 @@ export type TenantCountOutputTypeCountShoppingListsArgs<ExtArgs extends runtime.
 /**
  * TenantCountOutputType without action
  */
+export type TenantCountOutputTypeCountWishlistItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WishlistItemWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
 export type TenantCountOutputTypeCountAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AccountWhereInput
 }
@@ -1150,8 +1427,15 @@ export type TenantCountOutputTypeCountAccountsArgs<ExtArgs extends runtime.Types
 /**
  * TenantCountOutputType without action
  */
-export type TenantCountOutputTypeCountLoansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.LoanWhereInput
+export type TenantCountOutputTypeCountCreditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
 }
 
 
@@ -1165,8 +1449,10 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   plannedTransactions?: boolean | Prisma.Tenant$plannedTransactionsArgs<ExtArgs>
   plannedTransactionAlerts?: boolean | Prisma.Tenant$plannedTransactionAlertsArgs<ExtArgs>
   shoppingLists?: boolean | Prisma.Tenant$shoppingListsArgs<ExtArgs>
+  wishlistItems?: boolean | Prisma.Tenant$wishlistItemsArgs<ExtArgs>
   accounts?: boolean | Prisma.Tenant$accountsArgs<ExtArgs>
-  loans?: boolean | Prisma.Tenant$loansArgs<ExtArgs>
+  credits?: boolean | Prisma.Tenant$creditsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Tenant$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenant"]>
 
@@ -1194,8 +1480,10 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   plannedTransactions?: boolean | Prisma.Tenant$plannedTransactionsArgs<ExtArgs>
   plannedTransactionAlerts?: boolean | Prisma.Tenant$plannedTransactionAlertsArgs<ExtArgs>
   shoppingLists?: boolean | Prisma.Tenant$shoppingListsArgs<ExtArgs>
+  wishlistItems?: boolean | Prisma.Tenant$wishlistItemsArgs<ExtArgs>
   accounts?: boolean | Prisma.Tenant$accountsArgs<ExtArgs>
-  loans?: boolean | Prisma.Tenant$loansArgs<ExtArgs>
+  credits?: boolean | Prisma.Tenant$creditsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Tenant$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TenantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1211,8 +1499,10 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     plannedTransactions: Prisma.$PlannedTransactionPayload<ExtArgs>[]
     plannedTransactionAlerts: Prisma.$PlannedTransactionAlertPayload<ExtArgs>[]
     shoppingLists: Prisma.$ShoppingListPayload<ExtArgs>[]
+    wishlistItems: Prisma.$WishlistItemPayload<ExtArgs>[]
     accounts: Prisma.$AccountPayload<ExtArgs>[]
-    loans: Prisma.$LoanPayload<ExtArgs>[]
+    credits: Prisma.$CreditPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1618,8 +1908,10 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   plannedTransactions<T extends Prisma.Tenant$plannedTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$plannedTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlannedTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   plannedTransactionAlerts<T extends Prisma.Tenant$plannedTransactionAlertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$plannedTransactionAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlannedTransactionAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shoppingLists<T extends Prisma.Tenant$shoppingListsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$shoppingListsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShoppingListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wishlistItems<T extends Prisma.Tenant$wishlistItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$wishlistItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WishlistItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accounts<T extends Prisma.Tenant$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  loans<T extends Prisma.Tenant$loansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$loansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  credits<T extends Prisma.Tenant$creditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$creditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.Tenant$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2212,6 +2504,30 @@ export type Tenant$shoppingListsArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * Tenant.wishlistItems
+ */
+export type Tenant$wishlistItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WishlistItem
+   */
+  select?: Prisma.WishlistItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WishlistItem
+   */
+  omit?: Prisma.WishlistItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WishlistItemInclude<ExtArgs> | null
+  where?: Prisma.WishlistItemWhereInput
+  orderBy?: Prisma.WishlistItemOrderByWithRelationInput | Prisma.WishlistItemOrderByWithRelationInput[]
+  cursor?: Prisma.WishlistItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WishlistItemScalarFieldEnum | Prisma.WishlistItemScalarFieldEnum[]
+}
+
+/**
  * Tenant.accounts
  */
 export type Tenant$accountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2236,27 +2552,51 @@ export type Tenant$accountsArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Tenant.loans
+ * Tenant.credits
  */
-export type Tenant$loansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Tenant$creditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Loan
+   * Select specific fields to fetch from the Credit
    */
-  select?: Prisma.LoanSelect<ExtArgs> | null
+  select?: Prisma.CreditSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Loan
+   * Omit specific fields from the Credit
    */
-  omit?: Prisma.LoanOmit<ExtArgs> | null
+  omit?: Prisma.CreditOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.LoanInclude<ExtArgs> | null
-  where?: Prisma.LoanWhereInput
-  orderBy?: Prisma.LoanOrderByWithRelationInput | Prisma.LoanOrderByWithRelationInput[]
-  cursor?: Prisma.LoanWhereUniqueInput
+  include?: Prisma.CreditInclude<ExtArgs> | null
+  where?: Prisma.CreditWhereInput
+  orderBy?: Prisma.CreditOrderByWithRelationInput | Prisma.CreditOrderByWithRelationInput[]
+  cursor?: Prisma.CreditWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.LoanScalarFieldEnum | Prisma.LoanScalarFieldEnum[]
+  distinct?: Prisma.CreditScalarFieldEnum | Prisma.CreditScalarFieldEnum[]
+}
+
+/**
+ * Tenant.notifications
+ */
+export type Tenant$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**

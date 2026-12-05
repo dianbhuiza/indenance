@@ -1,4 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type {
+  CreateAccountPayload,
+  UpdateAccountPayload,
+} from '@indenance/contracts';
 import { api } from '../api/client';
 import { useIsAuthenticated } from '../auth/session';
 import type { Account } from '../types';
@@ -10,12 +14,21 @@ async function fetchAccounts(): Promise<Account[]> {
   return data;
 }
 
-async function createAccount(payload: {
-  name: string;
-  currency: string;
-  balance?: number;
-}): Promise<Account> {
+async function createAccount(
+  payload: CreateAccountPayload,
+): Promise<Account> {
   const { data } = await api.post<Account>('/accounts', payload);
+  return data;
+}
+
+async function updateAccount(args: {
+  id: string;
+  payload: UpdateAccountPayload;
+}): Promise<Account> {
+  const { data } = await api.patch<Account>(
+    `/accounts/${args.id}`,
+    args.payload,
+  );
   return data;
 }
 
@@ -34,6 +47,17 @@ export function useCreateAccountMutation() {
 
   return useMutation({
     mutationFn: createAccount,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.accounts });
+    },
+  });
+}
+
+export function useUpdateAccountMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: updateAccount,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.accounts });
     },

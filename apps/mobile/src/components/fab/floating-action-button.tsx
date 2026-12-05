@@ -2,6 +2,7 @@ import {
   ArrowRightLeft,
   CalendarClock,
   HandCoins,
+  Heart,
   PiggyBank,
   Plus,
   ShoppingCart,
@@ -24,14 +25,14 @@ interface FabAction {
 const ACTIONS: FabAction[] = [
   {
     id: 'transaction',
-    label: 'Transacción',
+    label: 'TransacciÃ³n',
     icon: ArrowRightLeft,
     color: '#0f766e',
     background: 'rgba(20,184,166,0.18)',
   },
   {
-    id: 'loan',
-    label: 'Préstamo',
+    id: 'credit',
+    label: 'Cr\u00e9dito',
     icon: HandCoins,
     color: '#1d4ed8',
     background: 'rgba(59,130,246,0.18)',
@@ -44,6 +45,13 @@ const ACTIONS: FabAction[] = [
     background: 'rgba(249,115,22,0.18)',
   },
   {
+    id: 'wishlist',
+    label: 'Agregar a wishlist',
+    icon: Heart,
+    color: '#6d28d9',
+    background: 'rgba(139,92,246,0.18)',
+  },
+  {
     id: 'budget',
     label: 'Presupuesto',
     icon: PiggyBank,
@@ -52,7 +60,7 @@ const ACTIONS: FabAction[] = [
   },
   {
     id: 'planned',
-    label: 'Transacción planeada',
+    label: 'TransacciÃ³n planeada',
     icon: CalendarClock,
     color: '#b45309',
     background: 'rgba(245,158,11,0.18)',
@@ -149,7 +157,7 @@ export function FloatingActionButton({
         <Pressable
           style={styles.backdrop}
           onPress={() => setOpen(false)}
-          accessibilityLabel="Cerrar menú"
+          accessibilityLabel="Cerrar menÃº"
         />
       )}
 

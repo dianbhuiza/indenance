@@ -26,6 +26,7 @@ export interface ShoppingListWithItemsResponse extends ShoppingListResponse {
 export interface CreateShoppingListPayload {
   name: string;
   favorite?: boolean;
+  items?: CreateShoppingListItemPayload[];
 }
 
 export type UpdateShoppingListPayload = Partial<CreateShoppingListPayload>;

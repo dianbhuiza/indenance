@@ -211,7 +211,7 @@ export function NewPlannedTransactionModal({
           />
         </View>
 
-        <Button size="lg" loading={isSubmitting} onPress={handleSubmit(onSubmit)}>
+        <Button size="lg" loading={isSubmitting} onPress={() => void handleSubmit(onSubmit)()}>
           Programar transacción
         </Button>
       </View>

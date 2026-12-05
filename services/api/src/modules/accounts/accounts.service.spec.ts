@@ -70,6 +70,10 @@ describe('AccountsService', () => {
           name: 'Tarjeta de crédito',
           currency: 'MXN',
           balance: 50000,
+          kind: 'DEBIT',
+          creditLimit: null,
+          statementCutoffDay: null,
+          paymentDueDay: null,
         },
       });
       expect(result).toEqual(accountMock);
@@ -93,6 +97,10 @@ describe('AccountsService', () => {
           name: 'Efectivo',
           currency: 'MXN',
           balance: 0,
+          kind: 'DEBIT',
+          creditLimit: null,
+          statementCutoffDay: null,
+          paymentDueDay: null,
         },
       });
     });

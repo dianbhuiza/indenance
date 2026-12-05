@@ -188,7 +188,8 @@ export type CategoryWhereInput = {
   plannedTransactions?: Prisma.PlannedTransactionListRelationFilter
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertListRelationFilter
   shoppingListItems?: Prisma.ShoppingListItemListRelationFilter
-  loans?: Prisma.LoanListRelationFilter
+  wishlistItems?: Prisma.WishlistItemListRelationFilter
+  credits?: Prisma.CreditListRelationFilter
 }
 
 export type CategoryOrderByWithRelationInput = {
@@ -203,7 +204,8 @@ export type CategoryOrderByWithRelationInput = {
   plannedTransactions?: Prisma.PlannedTransactionOrderByRelationAggregateInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertOrderByRelationAggregateInput
   shoppingListItems?: Prisma.ShoppingListItemOrderByRelationAggregateInput
-  loans?: Prisma.LoanOrderByRelationAggregateInput
+  wishlistItems?: Prisma.WishlistItemOrderByRelationAggregateInput
+  credits?: Prisma.CreditOrderByRelationAggregateInput
 }
 
 export type CategoryWhereUniqueInput = Prisma.AtLeast<{
@@ -221,7 +223,8 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<{
   plannedTransactions?: Prisma.PlannedTransactionListRelationFilter
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertListRelationFilter
   shoppingListItems?: Prisma.ShoppingListItemListRelationFilter
-  loans?: Prisma.LoanListRelationFilter
+  wishlistItems?: Prisma.WishlistItemListRelationFilter
+  credits?: Prisma.CreditListRelationFilter
 }, "id">
 
 export type CategoryOrderByWithAggregationInput = {
@@ -257,7 +260,8 @@ export type CategoryCreateInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateInput = {
@@ -271,7 +275,8 @@ export type CategoryUncheckedCreateInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUpdateInput = {
@@ -285,7 +290,8 @@ export type CategoryUpdateInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateInput = {
@@ -299,7 +305,8 @@ export type CategoryUncheckedUpdateInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateManyInput = {
@@ -490,20 +497,36 @@ export type CategoryUpdateOneWithoutShoppingListItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutShoppingListItemsInput, Prisma.CategoryUpdateWithoutShoppingListItemsInput>, Prisma.CategoryUncheckedUpdateWithoutShoppingListItemsInput>
 }
 
-export type CategoryCreateNestedOneWithoutLoansInput = {
-  create?: Prisma.XOR<Prisma.CategoryCreateWithoutLoansInput, Prisma.CategoryUncheckedCreateWithoutLoansInput>
-  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutLoansInput
+export type CategoryCreateNestedOneWithoutWishlistItemsInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutWishlistItemsInput, Prisma.CategoryUncheckedCreateWithoutWishlistItemsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutWishlistItemsInput
   connect?: Prisma.CategoryWhereUniqueInput
 }
 
-export type CategoryUpdateOneWithoutLoansNestedInput = {
-  create?: Prisma.XOR<Prisma.CategoryCreateWithoutLoansInput, Prisma.CategoryUncheckedCreateWithoutLoansInput>
-  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutLoansInput
-  upsert?: Prisma.CategoryUpsertWithoutLoansInput
+export type CategoryUpdateOneWithoutWishlistItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutWishlistItemsInput, Prisma.CategoryUncheckedCreateWithoutWishlistItemsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutWishlistItemsInput
+  upsert?: Prisma.CategoryUpsertWithoutWishlistItemsInput
   disconnect?: Prisma.CategoryWhereInput | boolean
   delete?: Prisma.CategoryWhereInput | boolean
   connect?: Prisma.CategoryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutLoansInput, Prisma.CategoryUpdateWithoutLoansInput>, Prisma.CategoryUncheckedUpdateWithoutLoansInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutWishlistItemsInput, Prisma.CategoryUpdateWithoutWishlistItemsInput>, Prisma.CategoryUncheckedUpdateWithoutWishlistItemsInput>
+}
+
+export type CategoryCreateNestedOneWithoutCreditsInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutCreditsInput, Prisma.CategoryUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutCreditsInput
+  connect?: Prisma.CategoryWhereUniqueInput
+}
+
+export type CategoryUpdateOneWithoutCreditsNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutCreditsInput, Prisma.CategoryUncheckedCreateWithoutCreditsInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutCreditsInput
+  upsert?: Prisma.CategoryUpsertWithoutCreditsInput
+  disconnect?: Prisma.CategoryWhereInput | boolean
+  delete?: Prisma.CategoryWhereInput | boolean
+  connect?: Prisma.CategoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutCreditsInput, Prisma.CategoryUpdateWithoutCreditsInput>, Prisma.CategoryUncheckedUpdateWithoutCreditsInput>
 }
 
 export type CategoryCreateWithoutTenantInput = {
@@ -516,7 +539,8 @@ export type CategoryCreateWithoutTenantInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutTenantInput = {
@@ -529,7 +553,8 @@ export type CategoryUncheckedCreateWithoutTenantInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutTenantInput = {
@@ -579,7 +604,8 @@ export type CategoryCreateWithoutTransactionsInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutTransactionsInput = {
@@ -592,7 +618,8 @@ export type CategoryUncheckedCreateWithoutTransactionsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutTransactionsInput = {
@@ -621,7 +648,8 @@ export type CategoryUpdateWithoutTransactionsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutTransactionsInput = {
@@ -634,7 +662,8 @@ export type CategoryUncheckedUpdateWithoutTransactionsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateWithoutBudgetsInput = {
@@ -647,7 +676,8 @@ export type CategoryCreateWithoutBudgetsInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutBudgetsInput = {
@@ -660,7 +690,8 @@ export type CategoryUncheckedCreateWithoutBudgetsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutBudgetsInput = {
@@ -689,7 +720,8 @@ export type CategoryUpdateWithoutBudgetsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutBudgetsInput = {
@@ -702,7 +734,8 @@ export type CategoryUncheckedUpdateWithoutBudgetsInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateWithoutPlannedTransactionsInput = {
@@ -715,7 +748,8 @@ export type CategoryCreateWithoutPlannedTransactionsInput = {
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutPlannedTransactionsInput = {
@@ -728,7 +762,8 @@ export type CategoryUncheckedCreateWithoutPlannedTransactionsInput = {
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutPlannedTransactionsInput = {
@@ -757,7 +792,8 @@ export type CategoryUpdateWithoutPlannedTransactionsInput = {
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutPlannedTransactionsInput = {
@@ -770,7 +806,8 @@ export type CategoryUncheckedUpdateWithoutPlannedTransactionsInput = {
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateWithoutPlannedTransactionAlertsInput = {
@@ -783,7 +820,8 @@ export type CategoryCreateWithoutPlannedTransactionAlertsInput = {
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutPlannedTransactionAlertsInput = {
@@ -796,7 +834,8 @@ export type CategoryUncheckedCreateWithoutPlannedTransactionAlertsInput = {
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutPlannedTransactionAlertsInput = {
@@ -825,7 +864,8 @@ export type CategoryUpdateWithoutPlannedTransactionAlertsInput = {
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutPlannedTransactionAlertsInput = {
@@ -838,7 +878,8 @@ export type CategoryUncheckedUpdateWithoutPlannedTransactionAlertsInput = {
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateWithoutShoppingListItemsInput = {
@@ -851,7 +892,8 @@ export type CategoryCreateWithoutShoppingListItemsInput = {
   budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutShoppingListItemsInput = {
@@ -864,7 +906,8 @@ export type CategoryUncheckedCreateWithoutShoppingListItemsInput = {
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutCategoryInput
-  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutShoppingListItemsInput = {
@@ -893,7 +936,8 @@ export type CategoryUpdateWithoutShoppingListItemsInput = {
   budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutShoppingListItemsInput = {
@@ -906,10 +950,11 @@ export type CategoryUncheckedUpdateWithoutShoppingListItemsInput = {
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
-export type CategoryCreateWithoutLoansInput = {
+export type CategoryCreateWithoutWishlistItemsInput = {
   id?: string
   name: string
   icon?: $Enums.CategoryIcon
@@ -920,9 +965,10 @@ export type CategoryCreateWithoutLoansInput = {
   plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditCreateNestedManyWithoutCategoryInput
 }
 
-export type CategoryUncheckedCreateWithoutLoansInput = {
+export type CategoryUncheckedCreateWithoutWishlistItemsInput = {
   id?: string
   name: string
   icon?: $Enums.CategoryIcon
@@ -933,25 +979,26 @@ export type CategoryUncheckedCreateWithoutLoansInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutCategoryInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutCategoryInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedCreateNestedManyWithoutCategoryInput
+  credits?: Prisma.CreditUncheckedCreateNestedManyWithoutCategoryInput
 }
 
-export type CategoryCreateOrConnectWithoutLoansInput = {
+export type CategoryCreateOrConnectWithoutWishlistItemsInput = {
   where: Prisma.CategoryWhereUniqueInput
-  create: Prisma.XOR<Prisma.CategoryCreateWithoutLoansInput, Prisma.CategoryUncheckedCreateWithoutLoansInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutWishlistItemsInput, Prisma.CategoryUncheckedCreateWithoutWishlistItemsInput>
 }
 
-export type CategoryUpsertWithoutLoansInput = {
-  update: Prisma.XOR<Prisma.CategoryUpdateWithoutLoansInput, Prisma.CategoryUncheckedUpdateWithoutLoansInput>
-  create: Prisma.XOR<Prisma.CategoryCreateWithoutLoansInput, Prisma.CategoryUncheckedCreateWithoutLoansInput>
+export type CategoryUpsertWithoutWishlistItemsInput = {
+  update: Prisma.XOR<Prisma.CategoryUpdateWithoutWishlistItemsInput, Prisma.CategoryUncheckedUpdateWithoutWishlistItemsInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutWishlistItemsInput, Prisma.CategoryUncheckedCreateWithoutWishlistItemsInput>
   where?: Prisma.CategoryWhereInput
 }
 
-export type CategoryUpdateToOneWithWhereWithoutLoansInput = {
+export type CategoryUpdateToOneWithWhereWithoutWishlistItemsInput = {
   where?: Prisma.CategoryWhereInput
-  data: Prisma.XOR<Prisma.CategoryUpdateWithoutLoansInput, Prisma.CategoryUncheckedUpdateWithoutLoansInput>
+  data: Prisma.XOR<Prisma.CategoryUpdateWithoutWishlistItemsInput, Prisma.CategoryUncheckedUpdateWithoutWishlistItemsInput>
 }
 
-export type CategoryUpdateWithoutLoansInput = {
+export type CategoryUpdateWithoutWishlistItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.EnumCategoryIconFieldUpdateOperationsInput | $Enums.CategoryIcon
@@ -962,9 +1009,10 @@ export type CategoryUpdateWithoutLoansInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutCategoryNestedInput
 }
 
-export type CategoryUncheckedUpdateWithoutLoansInput = {
+export type CategoryUncheckedUpdateWithoutWishlistItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.EnumCategoryIconFieldUpdateOperationsInput | $Enums.CategoryIcon
@@ -975,6 +1023,79 @@ export type CategoryUncheckedUpdateWithoutLoansInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryCreateWithoutCreditsInput = {
+  id?: string
+  name: string
+  icon?: $Enums.CategoryIcon
+  color?: string
+  tenant: Prisma.TenantCreateNestedOneWithoutCategoriesInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutCategoryInput
+  plannedTransactions?: Prisma.PlannedTransactionCreateNestedManyWithoutCategoryInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertCreateNestedManyWithoutCategoryInput
+  shoppingListItems?: Prisma.ShoppingListItemCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryUncheckedCreateWithoutCreditsInput = {
+  id?: string
+  name: string
+  icon?: $Enums.CategoryIcon
+  color?: string
+  tenantId: string
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCategoryInput
+  plannedTransactions?: Prisma.PlannedTransactionUncheckedCreateNestedManyWithoutCategoryInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedCreateNestedManyWithoutCategoryInput
+  shoppingListItems?: Prisma.ShoppingListItemUncheckedCreateNestedManyWithoutCategoryInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryCreateOrConnectWithoutCreditsInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutCreditsInput, Prisma.CategoryUncheckedCreateWithoutCreditsInput>
+}
+
+export type CategoryUpsertWithoutCreditsInput = {
+  update: Prisma.XOR<Prisma.CategoryUpdateWithoutCreditsInput, Prisma.CategoryUncheckedUpdateWithoutCreditsInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutCreditsInput, Prisma.CategoryUncheckedCreateWithoutCreditsInput>
+  where?: Prisma.CategoryWhereInput
+}
+
+export type CategoryUpdateToOneWithWhereWithoutCreditsInput = {
+  where?: Prisma.CategoryWhereInput
+  data: Prisma.XOR<Prisma.CategoryUpdateWithoutCreditsInput, Prisma.CategoryUncheckedUpdateWithoutCreditsInput>
+}
+
+export type CategoryUpdateWithoutCreditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.EnumCategoryIconFieldUpdateOperationsInput | $Enums.CategoryIcon
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutCategoriesNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutCategoryNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutCategoryNestedInput
+  plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutCategoryNestedInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutCategoryNestedInput
+  shoppingListItems?: Prisma.ShoppingListItemUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryUncheckedUpdateWithoutCreditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.EnumCategoryIconFieldUpdateOperationsInput | $Enums.CategoryIcon
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCategoryNestedInput
+  plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutCategoryNestedInput
+  plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutCategoryNestedInput
+  shoppingListItems?: Prisma.ShoppingListItemUncheckedUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateManyTenantInput = {
@@ -994,7 +1115,8 @@ export type CategoryUpdateWithoutTenantInput = {
   plannedTransactions?: Prisma.PlannedTransactionUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutTenantInput = {
@@ -1007,7 +1129,8 @@ export type CategoryUncheckedUpdateWithoutTenantInput = {
   plannedTransactions?: Prisma.PlannedTransactionUncheckedUpdateManyWithoutCategoryNestedInput
   plannedTransactionAlerts?: Prisma.PlannedTransactionAlertUncheckedUpdateManyWithoutCategoryNestedInput
   shoppingListItems?: Prisma.ShoppingListItemUncheckedUpdateManyWithoutCategoryNestedInput
-  loans?: Prisma.LoanUncheckedUpdateManyWithoutCategoryNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutCategoryNestedInput
+  credits?: Prisma.CreditUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateManyWithoutTenantInput = {
@@ -1028,7 +1151,8 @@ export type CategoryCountOutputType = {
   plannedTransactions: number
   plannedTransactionAlerts: number
   shoppingListItems: number
-  loans: number
+  wishlistItems: number
+  credits: number
 }
 
 export type CategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1037,7 +1161,8 @@ export type CategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   plannedTransactions?: boolean | CategoryCountOutputTypeCountPlannedTransactionsArgs
   plannedTransactionAlerts?: boolean | CategoryCountOutputTypeCountPlannedTransactionAlertsArgs
   shoppingListItems?: boolean | CategoryCountOutputTypeCountShoppingListItemsArgs
-  loans?: boolean | CategoryCountOutputTypeCountLoansArgs
+  wishlistItems?: boolean | CategoryCountOutputTypeCountWishlistItemsArgs
+  credits?: boolean | CategoryCountOutputTypeCountCreditsArgs
 }
 
 /**
@@ -1088,8 +1213,15 @@ export type CategoryCountOutputTypeCountShoppingListItemsArgs<ExtArgs extends ru
 /**
  * CategoryCountOutputType without action
  */
-export type CategoryCountOutputTypeCountLoansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.LoanWhereInput
+export type CategoryCountOutputTypeCountWishlistItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WishlistItemWhereInput
+}
+
+/**
+ * CategoryCountOutputType without action
+ */
+export type CategoryCountOutputTypeCountCreditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditWhereInput
 }
 
 
@@ -1105,7 +1237,8 @@ export type CategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   plannedTransactions?: boolean | Prisma.Category$plannedTransactionsArgs<ExtArgs>
   plannedTransactionAlerts?: boolean | Prisma.Category$plannedTransactionAlertsArgs<ExtArgs>
   shoppingListItems?: boolean | Prisma.Category$shoppingListItemsArgs<ExtArgs>
-  loans?: boolean | Prisma.Category$loansArgs<ExtArgs>
+  wishlistItems?: boolean | Prisma.Category$wishlistItemsArgs<ExtArgs>
+  credits?: boolean | Prisma.Category$creditsArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["category"]>
 
@@ -1143,7 +1276,8 @@ export type CategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   plannedTransactions?: boolean | Prisma.Category$plannedTransactionsArgs<ExtArgs>
   plannedTransactionAlerts?: boolean | Prisma.Category$plannedTransactionAlertsArgs<ExtArgs>
   shoppingListItems?: boolean | Prisma.Category$shoppingListItemsArgs<ExtArgs>
-  loans?: boolean | Prisma.Category$loansArgs<ExtArgs>
+  wishlistItems?: boolean | Prisma.Category$wishlistItemsArgs<ExtArgs>
+  credits?: boolean | Prisma.Category$creditsArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CategoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1162,7 +1296,8 @@ export type $CategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     plannedTransactions: Prisma.$PlannedTransactionPayload<ExtArgs>[]
     plannedTransactionAlerts: Prisma.$PlannedTransactionAlertPayload<ExtArgs>[]
     shoppingListItems: Prisma.$ShoppingListItemPayload<ExtArgs>[]
-    loans: Prisma.$LoanPayload<ExtArgs>[]
+    wishlistItems: Prisma.$WishlistItemPayload<ExtArgs>[]
+    credits: Prisma.$CreditPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1570,7 +1705,8 @@ export interface Prisma__CategoryClient<T, Null = never, ExtArgs extends runtime
   plannedTransactions<T extends Prisma.Category$plannedTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$plannedTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlannedTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   plannedTransactionAlerts<T extends Prisma.Category$plannedTransactionAlertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$plannedTransactionAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlannedTransactionAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shoppingListItems<T extends Prisma.Category$shoppingListItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$shoppingListItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShoppingListItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  loans<T extends Prisma.Category$loansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$loansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wishlistItems<T extends Prisma.Category$wishlistItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$wishlistItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WishlistItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  credits<T extends Prisma.Category$creditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$creditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2126,27 +2262,51 @@ export type Category$shoppingListItemsArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
- * Category.loans
+ * Category.wishlistItems
  */
-export type Category$loansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Category$wishlistItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Loan
+   * Select specific fields to fetch from the WishlistItem
    */
-  select?: Prisma.LoanSelect<ExtArgs> | null
+  select?: Prisma.WishlistItemSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Loan
+   * Omit specific fields from the WishlistItem
    */
-  omit?: Prisma.LoanOmit<ExtArgs> | null
+  omit?: Prisma.WishlistItemOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.LoanInclude<ExtArgs> | null
-  where?: Prisma.LoanWhereInput
-  orderBy?: Prisma.LoanOrderByWithRelationInput | Prisma.LoanOrderByWithRelationInput[]
-  cursor?: Prisma.LoanWhereUniqueInput
+  include?: Prisma.WishlistItemInclude<ExtArgs> | null
+  where?: Prisma.WishlistItemWhereInput
+  orderBy?: Prisma.WishlistItemOrderByWithRelationInput | Prisma.WishlistItemOrderByWithRelationInput[]
+  cursor?: Prisma.WishlistItemWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.LoanScalarFieldEnum | Prisma.LoanScalarFieldEnum[]
+  distinct?: Prisma.WishlistItemScalarFieldEnum | Prisma.WishlistItemScalarFieldEnum[]
+}
+
+/**
+ * Category.credits
+ */
+export type Category$creditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Credit
+   */
+  select?: Prisma.CreditSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Credit
+   */
+  omit?: Prisma.CreditOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditInclude<ExtArgs> | null
+  where?: Prisma.CreditWhereInput
+  orderBy?: Prisma.CreditOrderByWithRelationInput | Prisma.CreditOrderByWithRelationInput[]
+  cursor?: Prisma.CreditWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditScalarFieldEnum | Prisma.CreditScalarFieldEnum[]
 }
 
 /**

@@ -27,6 +27,7 @@ model User {
   tenantId                 String?
   authMethods              AuthMethod[]
   refreshTokens            RefreshToken[]
+  notifications            Notification[]
 }
 
 enum Role {
@@ -73,7 +74,8 @@ model Tenant {
   shoppingLists       ShoppingList[]
   wishlistItems       WishlistItem[]
   accounts            Account[]
-  loans               Loan[]
+  credits             Credit[]
+  notifications       Notification[]
 }
 
 model Account {
@@ -85,12 +87,22 @@ model Account {
   name                String
   currency            String
   balance             Int                  @default(0)
+  kind                AccountKind          @default(DEBIT)
+  creditLimit         Int?
+  statementCutoffDay  Int?
+  paymentDueDay       Int?
   transactions        Transaction[]
   plannedTransactions PlannedTransaction[]
   plannedTransactionAlerts PlannedTransactionAlert[]
-  loans               Loan[]
+  credits             Credit[]             @relation("CreditAccount")
+  creditPayments      Credit[]             @relation("CreditPaymentAccount")
 
   @@index([userId, tenantId])
+}
+
+enum AccountKind {
+  DEBIT
+  CREDIT
 }
 
 model Transaction {
@@ -105,7 +117,7 @@ model Transaction {
   Tenant     Tenant          @relation(fields: [tenantId], references: [id])
   tenantId   String
   plannedTransactionAlert PlannedTransactionAlert?
-  loanInstallments LoanInstallment[]
+  creditInstallments CreditInstallment[]
 }
 
 enum TransactionType {
@@ -140,7 +152,7 @@ model Category {
   plannedTransactionAlerts PlannedTransactionAlert[]
   shoppingListItems   ShoppingListItem[]
   wishlistItems       WishlistItem[]
-  loans               Loan[]
+  credits             Credit[]
 }
 
 model Budget {
@@ -178,8 +190,8 @@ model PlannedTransaction {
   requiresApproval Boolean          @default(true)
   occurrences Int?
   completedOccurrences Int          @default(0)
-  loan        Loan?                 @relation(fields: [loanId], references: [id])
-  loanId      String?               @unique
+  credit      Credit?               @relation(fields: [creditId], references: [id])
+  creditId    String?               @unique
   alerts      PlannedTransactionAlert[]
 }
 
@@ -217,8 +229,8 @@ model PlannedTransactionAlert {
   status               PlannedTransactionAlertStatus @default(PENDING)
   transactionId        String?                    @unique
   transaction          Transaction?               @relation(fields: [transactionId], references: [id], onDelete: SetNull)
-  loanInstallmentId    String?
-  loanInstallment      LoanInstallment?           @relation(fields: [loanInstallmentId], references: [id], onDelete: SetNull)
+  creditInstallmentId  String?
+  creditInstallment    CreditInstallment?         @relation(fields: [creditInstallmentId], references: [id], onDelete: SetNull)
   createdAt            DateTime                   @default(now())
   resolvedAt           DateTime?
 
@@ -270,56 +282,108 @@ model WishlistItem {
   @@index([tenantId])
 }
 
-enum LoanStatus {
+enum CreditType {
+  PERSONAL
+  CARD
+}
+
+enum InterestType {
+  SIMPLE
+  COMPOUND
+  FIXED_TOTAL
+}
+
+enum CreditStatus {
   ACTIVE
   COMPLETED
   CANCELLED
 }
 
-enum LoanInstallmentStatus {
+enum CreditInstallmentStatus {
   PENDING
   PAID
 }
 
-model Loan {
-  id                String             @id @default(uuid())
-  name              String?
-  accountId         String
-  account           Account            @relation(fields: [accountId], references: [id])
-  tenantId          String
-  tenant            Tenant             @relation(fields: [tenantId], references: [id])
-  principal         Int
-  interestPercent   Float?
-  totalRepayment    Int
-  interestAmount    Int
-  installments      Int
-  installmentAmount Int
-  interval          Interval
-  startDate         DateTime
-  status            LoanStatus         @default(ACTIVE)
-  deletedAt         DateTime?
-  createdAt         DateTime           @default(now())
-  category          Category?          @relation(fields: [categoryId], references: [id])
-  categoryId        String?
-  plannedTransaction PlannedTransaction?
-  installmentRecords LoanInstallment[]
+model Credit {
+  id                   String             @id @default(uuid())
+  name                 String?
+  type                 CreditType         @default(PERSONAL)
+  accountId            String
+  account              Account            @relation("CreditAccount", fields: [accountId], references: [id])
+  paymentAccountId     String?
+  paymentAccount       Account?           @relation("CreditPaymentAccount", fields: [paymentAccountId], references: [id])
+  tenantId             String
+  tenant               Tenant             @relation(fields: [tenantId], references: [id])
+  principal            Int
+  interestType         InterestType       @default(SIMPLE)
+  interestRate         Float?
+  compoundingInterval  Interval?
+  interestPeriods      Int?
+  totalRepayment       Int
+  interestAmount       Int
+  installments         Int
+  installmentAmount    Int
+  interval             Interval
+  startDate            DateTime
+  firstDueDate         DateTime
+  statementCutoffDay   Int?
+  paymentDueDay        Int?
+  reminderDaysBefore   Int                @default(3)
+  status               CreditStatus       @default(ACTIVE)
+  deletedAt            DateTime?
+  createdAt            DateTime           @default(now())
+  category             Category?          @relation(fields: [categoryId], references: [id])
+  categoryId           String?
+  plannedTransaction   PlannedTransaction?
+  installmentRecords   CreditInstallment[]
+  notifications        Notification[]
 
   @@index([tenantId])
+  @@index([accountId])
 }
 
-model LoanInstallment {
-  id             String                @id @default(uuid())
-  loanId         String
-  loan           Loan                  @relation(fields: [loanId], references: [id], onDelete: Cascade)
+model CreditInstallment {
+  id             String                  @id @default(uuid())
+  creditId       String
+  credit         Credit                  @relation(fields: [creditId], references: [id], onDelete: Cascade)
   number         Int
   dueAt          DateTime
   amount         Int
-  status         LoanInstallmentStatus @default(PENDING)
+  status         CreditInstallmentStatus @default(PENDING)
   paidAt         DateTime?
-  transactionId  String?               @unique
-  transaction    Transaction?          @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+  transactionId  String?                 @unique
+  transaction    Transaction?            @relation(fields: [transactionId], references: [id], onDelete: SetNull)
   alerts         PlannedTransactionAlert[]
+  notifications  Notification[]
 
-  @@unique([loanId, number])
-  @@index([loanId, status])
+  @@unique([creditId, number])
+  @@index([creditId, status])
+  @@index([dueAt, status])
+}
+
+enum NotificationType {
+  CREDIT_INSTALLMENT_REMINDER
+  CREDIT_INSTALLMENT_DUE
+}
+
+model Notification {
+  id                  String             @id @default(uuid())
+  userId              String
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenantId            String
+  tenant              Tenant             @relation(fields: [tenantId], references: [id])
+  type                NotificationType
+  title               String
+  body                String
+  creditId            String?
+  credit              Credit?            @relation(fields: [creditId], references: [id], onDelete: Cascade)
+  creditInstallmentId String?
+  creditInstallment   CreditInstallment? @relation(fields: [creditInstallmentId], references: [id], onDelete: Cascade)
+  dueAt               DateTime?
+  readAt              DateTime?
+  createdAt           DateTime           @default(now())
+
+  @@unique([creditInstallmentId, type])
+  @@index([userId, readAt])
+  @@index([tenantId, createdAt])
 }

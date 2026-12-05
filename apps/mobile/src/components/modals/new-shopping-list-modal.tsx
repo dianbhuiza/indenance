@@ -3,9 +3,23 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useToast } from '@/components/toast';
-import { Button, Dialog, DialogHeader, Input } from '@/components/ui';
-import { api } from '@/lib/api';
-import { getApiErrorMessage } from '@indenance/core';
+import {
+  Button,
+  Dialog,
+  DialogHeader,
+  Input,
+  Select,
+  SwitchRow,
+} from '@/components/ui';
+import {
+  formatAmount,
+  getApiErrorMessage,
+  toDateString,
+  useCategoriesQuery,
+  useCreateShoppingListMutation,
+  useShoppingListsQuery,
+  type ShoppingList,
+} from '@indenance/core';
 import { fonts, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
@@ -14,29 +28,70 @@ interface DraftItem {
   name: string;
   quantity: string;
   price: string;
+  categoryId: string;
 }
 
 let keyCounter = 0;
 
+function newItem(): DraftItem {
+  return { key: `item-${keyCounter++}`, name: '', quantity: '1', price: '', categoryId: '' };
+}
+
+function copyName(list: ShoppingList): string {
+  return `copia de ${list.name} ${toDateString(new Date())}`;
+}
+
+function toDraft(item: ShoppingList['items'][number]): DraftItem {
+  return {
+    key: `item-${keyCounter++}`,
+    name: item.name,
+    quantity: String(item.quantity),
+    price: item.price === null ? '' : String(item.price),
+    categoryId: item.categoryId ?? '',
+  };
+}
+
 export function NewShoppingListModal({
   open,
   onClose,
+  template,
 }: {
   open: boolean;
   onClose: () => void;
+  template?: ShoppingList | null;
 }) {
   const theme = useTheme();
   const toast = useToast();
-  const [name, setName] = useState('');
-  const [budget, setBudget] = useState('');
-  const [items, setItems] = useState<DraftItem[]>([]);
+  const source = template ?? null;
+  const { data: favorites = [] } = useShoppingListsQuery(undefined, {
+    enabled: open,
+  });
+  const { data: categories = [] } = useCategoriesQuery({ enabled: open });
+  const createList = useCreateShoppingListMutation();
+
+  const [name, setName] = useState(() => (source ? copyName(source) : ''));
+  const [favorite, setFavorite] = useState(() => source?.favorite ?? false);
+  const [items, setItems] = useState<DraftItem[]>(() =>
+    source?.items.length ? source.items.map(toDraft) : [newItem()],
+  );
+  const [selectedFavorite, setSelectedFavorite] = useState(() => source?.id ?? '');
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const applyFavorite = (id: string) => {
+    setSelectedFavorite(id);
+    const list = favorites.find((entry) => entry.id === id);
+    if (!list) return;
+    setName(copyName(list));
+    setFavorite(list.favorite);
+    setItems(list.items.length ? list.items.map(toDraft) : [newItem()]);
+  };
+
   const close = () => {
     setName('');
-    setBudget('');
-    setItems([]);
+    setFavorite(false);
+    setItems([newItem()]);
+    setSelectedFavorite('');
     setError(null);
     onClose();
   };
@@ -55,17 +110,18 @@ export function NewShoppingListModal({
     setError(null);
     setIsSubmitting(true);
     try {
-      const { data: list } = await api.post<{ id: string }>('/shopping-lists', {
+      await createList.mutateAsync({
         name: name.trim(),
+        favorite,
+        items: items
+          .filter((item) => item.name.trim())
+          .map((item) => ({
+            name: item.name.trim(),
+            quantity: Math.max(1, Number(item.quantity) || 1),
+            ...(item.price ? { price: Number(item.price) } : {}),
+            ...(item.categoryId ? { categoryId: item.categoryId } : {}),
+          })),
       });
-      for (const item of items) {
-        if (!item.name.trim()) continue;
-        await api.post(`/shopping-lists/${list.id}/items`, {
-          name: item.name.trim(),
-          quantity: Math.max(1, Number(item.quantity) || 1),
-          price: Math.max(0, Number(item.price) || 0),
-        });
-      }
       toast.success('Lista de compra creada');
       close();
     } catch (err: unknown) {
@@ -75,6 +131,20 @@ export function NewShoppingListModal({
     }
   };
 
+  const favoriteOptions = favorites
+    .filter((list) => list.favorite)
+    .map((list) => ({ label: list.name, value: list.id }));
+
+  const categoryOptions = categories.map((category: { id: string; name: string }) => ({
+    label: category.name,
+    value: category.id,
+  }));
+
+  const estimated = items.reduce(
+    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1),
+    0,
+  );
+
   return (
     <Dialog open={open} onClose={close}>
       <DialogHeader
@@ -82,11 +152,20 @@ export function NewShoppingListModal({
         iconColor="#ea580c"
         iconBg="rgba(249,115,22,0.16)"
         title="Nueva lista de compra"
-        description="Crea una lista para organizar tus compras"
+        description="Crea una lista desde cero o desde una favorita"
         onClose={close}
       />
 
       <View style={styles.form}>
+        {favoriteOptions.length > 0 && (
+          <Select
+            label="Partir de una favorita"
+            value={selectedFavorite}
+            onValueChange={applyFavorite}
+            options={[{ label: 'Ninguna', value: '' }, ...favoriteOptions]}
+          />
+        )}
+
         <Input
           label="Nombre de la lista"
           placeholder="Ej. Compra semanal"
@@ -95,70 +174,57 @@ export function NewShoppingListModal({
           error={error ?? undefined}
         />
 
-        <Input
-          label="Presupuesto estimado"
-          prefix="$"
-          keyboardType="numeric"
-          placeholder="0"
-          value={budget}
-          onChangeText={setBudget}
+        <SwitchRow
+          label="Guardar como favorita"
+          checked={favorite}
+          onCheckedChange={setFavorite}
         />
 
         <View style={styles.itemsHeader}>
           <Text style={[styles.itemsLabel, { color: theme.text }]}>Artículos</Text>
           <Pressable
             hitSlop={8}
-            onPress={() =>
-              setItems((prev) => [
-                ...prev,
-                { key: `item-${keyCounter++}`, name: '', quantity: '1', price: '' },
-              ])
-            }
+            onPress={() => setItems((prev) => [...prev, newItem()])}
             style={styles.addButton}
             accessibilityRole="button"
           >
             <Plus size={14} color={theme.primary[600]} />
-            <Text style={[styles.addText, { color: theme.primary[600] }]}>
-              Agregar
-            </Text>
+            <Text style={[styles.addText, { color: theme.primary[600] }]}>Agregar</Text>
           </Pressable>
         </View>
 
-        {items.length === 0 ? (
-          <View
-            style={[
-              styles.emptyItems,
-              { borderColor: theme.border, backgroundColor: theme.surfaceRaised },
-            ]}
-          >
-            <Text style={[styles.emptyItemsText, { color: theme.textMuted }]}>
-              Agrega artículos a tu lista
-            </Text>
-          </View>
-        ) : (
-          <View style={styles.items}>
-            {items.map((item) => (
-              <View key={item.key} style={[styles.itemRow, { borderColor: theme.border }]}>
-                <Input
-                  containerStyle={styles.itemName}
-                  placeholder="Artículo"
-                  value={item.name}
-                  onChangeText={(value) => updateItem(item.key, { name: value })}
-                />
-                <Input
-                  containerStyle={styles.itemQty}
-                  placeholder="1"
-                  keyboardType="numeric"
-                  value={item.quantity}
-                  onChangeText={(value) => updateItem(item.key, { quantity: value })}
-                />
-                <Input
-                  containerStyle={styles.itemPrice}
-                  placeholder="$0"
-                  keyboardType="numeric"
-                  value={item.price}
-                  onChangeText={(value) => updateItem(item.key, { price: value })}
-                />
+        <View style={styles.items}>
+          {items.map((item) => (
+            <View key={item.key} style={[styles.itemRow, { borderColor: theme.border }]}>
+              <Input
+                containerStyle={styles.itemName}
+                placeholder="Artículo"
+                value={item.name}
+                onChangeText={(value) => updateItem(item.key, { name: value })}
+              />
+              <Input
+                containerStyle={styles.itemQty}
+                placeholder="1"
+                keyboardType="numeric"
+                value={item.quantity}
+                onChangeText={(value) => updateItem(item.key, { quantity: value })}
+              />
+              <Input
+                containerStyle={styles.itemPrice}
+                placeholder="$0"
+                keyboardType="numeric"
+                value={item.price}
+                onChangeText={(value) => updateItem(item.key, { price: value })}
+              />
+              <View style={styles.itemFooter}>
+                <View style={styles.categorySelect}>
+                  <Select
+                    placeholder="Sin categoría"
+                    value={item.categoryId}
+                    onValueChange={(value) => updateItem(item.key, { categoryId: value })}
+                    options={[{ label: 'Sin categoría', value: '' }, ...categoryOptions]}
+                  />
+                </View>
                 <Pressable
                   hitSlop={8}
                   onPress={() =>
@@ -170,9 +236,13 @@ export function NewShoppingListModal({
                   <X size={16} color={theme.textMuted} />
                 </Pressable>
               </View>
-            ))}
-          </View>
-        )}
+            </View>
+          ))}
+        </View>
+
+        <Text style={[styles.estimated, { color: theme.textMuted }]}>
+          Estimado: ${formatAmount(estimated)}
+        </Text>
 
         <Button size="lg" loading={isSubmitting} onPress={onSubmit}>
           Crear lista
@@ -205,23 +275,10 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.medium,
   },
-  emptyItems: {
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    paddingVertical: spacing.xl,
-    alignItems: 'center',
-  },
-  emptyItemsText: {
-    fontSize: 14,
-    fontFamily: fonts.regular,
-  },
   items: {
     gap: spacing.sm,
   },
   itemRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
     gap: spacing.sm,
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: radius.lg,
@@ -236,7 +293,20 @@ const styles = StyleSheet.create({
   itemPrice: {
     width: 84,
   },
+  itemFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  categorySelect: {
+    flex: 1,
+  },
   removeButton: {
     paddingHorizontal: 4,
+  },
+  estimated: {
+    textAlign: 'right',
+    fontSize: 12,
+    fontFamily: fonts.medium,
   },
 });

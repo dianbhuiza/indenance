@@ -133,7 +133,7 @@ export function NewBudgetModal({
           />
         )}
 
-        <Button size="lg" loading={isSubmitting} onPress={handleSubmit(onSubmit)}>
+        <Button size="lg" loading={isSubmitting} onPress={() => void handleSubmit(onSubmit)()}>
           Crear presupuesto
         </Button>
       </View>

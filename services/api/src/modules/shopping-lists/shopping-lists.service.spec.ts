@@ -120,10 +120,57 @@ describe('ShoppingListsService', () => {
       });
 
       expect(prismaMock.shoppingList.create).toHaveBeenCalledWith({
-        data: { name: 'Mercado', tenantId: 'tenant-1' },
+        data: {
+          name: 'Mercado',
+          favorite: false,
+          tenantId: 'tenant-1',
+          items: { create: [] },
+        },
         include: { items: true },
       });
       expect(result).toEqual(listMock);
+    });
+
+    it('creates a favorite list when requested', async () => {
+      prismaMock.shoppingList.create.mockResolvedValue(listMock);
+
+      await service.create('user-1', 'tenant-1', {
+        name: 'Mercado',
+        favorite: true,
+      });
+
+      expect(prismaMock.shoppingList.create).toHaveBeenCalledWith({
+        data: {
+          name: 'Mercado',
+          favorite: true,
+          tenantId: 'tenant-1',
+          items: { create: [] },
+        },
+        include: { items: true },
+      });
+    });
+
+    it('creates the list with nested items', async () => {
+      prismaMock.shoppingList.create.mockResolvedValue(listMock);
+
+      await service.create('user-1', 'tenant-1', {
+        name: 'Mercado',
+        items: [{ name: 'Leche', quantity: 2, price: 50 }],
+      });
+
+      expect(prismaMock.shoppingList.create).toHaveBeenCalledWith({
+        data: {
+          name: 'Mercado',
+          favorite: false,
+          tenantId: 'tenant-1',
+          items: {
+            create: [
+              { name: 'Leche', quantity: 2, price: 50, categoryId: null },
+            ],
+          },
+        },
+        include: { items: true },
+      });
     });
 
     it('rejects users without a tenant', async () => {
@@ -427,6 +474,31 @@ describe('ShoppingListsService', () => {
         include: { items: true },
       });
       expect(result.purchasedAt).toBeInstanceOf(Date);
+    });
+
+    it('marks the list as favorite when purchased with favorite flag', async () => {
+      prismaTxMock.shoppingList.findFirst.mockResolvedValue(listMock);
+      prismaTxMock.shoppingList.updateMany.mockResolvedValue({ count: 1 });
+      eventEmitterMock.emitAsync.mockResolvedValue([transactionMock]);
+      prismaTxMock.shoppingListItem.deleteMany.mockResolvedValue({ count: 1 });
+      prismaTxMock.shoppingList.findUniqueOrThrow.mockResolvedValue(
+        purchasedList,
+      );
+
+      await service.purchase('user-1', 'tenant-1', 'list-1', {
+        accountId: 'account-1',
+        favorite: true,
+      });
+
+      expect(prismaTxMock.shoppingList.updateMany).toHaveBeenCalledWith({
+        where: {
+          id: 'list-1',
+          tenantId: 'tenant-1',
+          deletedAt: null,
+          purchasedAt: null,
+        },
+        data: { purchasedAt: expect.any(Date) as Date, favorite: true },
+      });
     });
 
     it('passes the category to the transaction request', async () => {

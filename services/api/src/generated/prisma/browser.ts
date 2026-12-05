@@ -78,12 +78,22 @@ export type ShoppingList = Prisma.ShoppingListModel
  */
 export type ShoppingListItem = Prisma.ShoppingListItemModel
 /**
- * Model Loan
+ * Model WishlistItem
  * 
  */
-export type Loan = Prisma.LoanModel
+export type WishlistItem = Prisma.WishlistItemModel
 /**
- * Model LoanInstallment
+ * Model Credit
  * 
  */
-export type LoanInstallment = Prisma.LoanInstallmentModel
+export type Credit = Prisma.CreditModel
+/**
+ * Model CreditInstallment
+ * 
+ */
+export type CreditInstallment = Prisma.CreditInstallmentModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel

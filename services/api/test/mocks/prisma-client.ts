@@ -38,28 +38,58 @@ export const PlannedTransactionAlertStatus = {
 export type PlannedTransactionAlertStatus =
   (typeof PlannedTransactionAlertStatus)[keyof typeof PlannedTransactionAlertStatus];
 
-export const LoanStatus = {
+export const AccountKind = {
+  DEBIT: 'DEBIT',
+  CREDIT: 'CREDIT',
+} as const;
+export type AccountKind = (typeof AccountKind)[keyof typeof AccountKind];
+
+export const CreditType = {
+  PERSONAL: 'PERSONAL',
+  CARD: 'CARD',
+} as const;
+export type CreditType = (typeof CreditType)[keyof typeof CreditType];
+
+export const InterestType = {
+  SIMPLE: 'SIMPLE',
+  COMPOUND: 'COMPOUND',
+  FIXED_TOTAL: 'FIXED_TOTAL',
+} as const;
+export type InterestType = (typeof InterestType)[keyof typeof InterestType];
+
+export const CreditStatus = {
   ACTIVE: 'ACTIVE',
   COMPLETED: 'COMPLETED',
   CANCELLED: 'CANCELLED',
 } as const;
-export type LoanStatus = (typeof LoanStatus)[keyof typeof LoanStatus];
+export type CreditStatus = (typeof CreditStatus)[keyof typeof CreditStatus];
 
-export const LoanInstallmentStatus = {
+export const CreditInstallmentStatus = {
   PENDING: 'PENDING',
   PAID: 'PAID',
 } as const;
-export type LoanInstallmentStatus =
-  (typeof LoanInstallmentStatus)[keyof typeof LoanInstallmentStatus];
+export type CreditInstallmentStatus =
+  (typeof CreditInstallmentStatus)[keyof typeof CreditInstallmentStatus];
+
+export const NotificationType = {
+  CREDIT_INSTALLMENT_REMINDER: 'CREDIT_INSTALLMENT_REMINDER',
+  CREDIT_INSTALLMENT_DUE: 'CREDIT_INSTALLMENT_DUE',
+} as const;
+export type NotificationType =
+  (typeof NotificationType)[keyof typeof NotificationType];
 
 export type User = Record<string, any>;
 export type AuthMethod = Record<string, any>;
 export type RefreshToken = Record<string, any>;
+export type Account = Record<string, any>;
+export type Category = Record<string, any>;
 export type PlannedTransaction = Record<string, any>;
 export type PlannedTransactionAlert = Record<string, any>;
 export type ShoppingList = Record<string, any>;
 export type ShoppingListItem = Record<string, any>;
 export type Budget = Record<string, any>;
-export type Loan = Record<string, any>;
-export type LoanInstallment = Record<string, any>;
+export type Credit = Record<string, any>;
+export type CreditInstallment = Record<string, any>;
+export type Notification = Record<string, any>;
+export type Transaction = Record<string, any>;
 export type Prisma = Record<string, any>;

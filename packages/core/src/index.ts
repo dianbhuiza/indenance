@@ -18,7 +18,11 @@ export {
   type ForgotPasswordFormData,
   type ResetPasswordFormData,
 } from './schemas/auth.schema';
-export { accountSchema, type AccountFormData } from './schemas/account.schema';
+export {
+  ACCOUNT_KINDS,
+  accountSchema,
+  type AccountFormData,
+} from './schemas/account.schema';
 export {
   transactionSchema,
   type TransactionFormData,
@@ -27,7 +31,12 @@ export {
   plannedTransactionSchema,
   type PlannedTransactionFormData,
 } from './schemas/planned-transaction.schema';
-export { loanSchema, type LoanFormData } from './schemas/loan.schema';
+export {
+  CREDIT_INTEREST_TYPES,
+  creditSchema,
+  computeCreditPeriods,
+  type CreditFormData,
+} from './schemas/credit.schema';
 
 export { getMonthKey, getMonthLabel, toDateString } from './domain/dates';
 export {
@@ -43,7 +52,11 @@ export {
   type MonthTotals,
 } from './domain/spending';
 export { computeBudgetProgress, type BudgetProgress } from './domain/budgets';
-export { buildLoanPayload, computeLoanSummary, type LoanSummary } from './domain/loan';
+export {
+  buildCreditPayload,
+  computeCreditSummary,
+  type CreditSummary,
+} from './domain/credit';
 export { buildPlannedTransactionPayload } from './domain/planned-transaction';
 
 export {
@@ -65,7 +78,38 @@ export { createAuthStore, type AuthState } from './auth/auth-store';
 
 export { queryKeys } from './queries/keys';
 export type { QueryToggle } from './queries/options';
-export { useAccountsQuery, useCreateAccountMutation } from './queries/accounts';
+export {
+  useAccountsQuery,
+  useCreateAccountMutation,
+  useUpdateAccountMutation,
+} from './queries/accounts';
+export {
+  useCreditsQuery,
+  useCreditQuery,
+  useCreateCreditMutation,
+  useUpdateCreditMutation,
+  useDeleteCreditMutation,
+  usePayCreditInstallmentMutation,
+} from './queries/credits';
+export {
+  useNotificationsQuery,
+  useMarkNotificationReadMutation,
+  useMarkAllNotificationsReadMutation,
+} from './queries/notifications';
 export { useTransactionsQuery } from './queries/transactions';
 export { useCategoriesQuery } from './queries/categories';
 export { useBudgetsQuery } from './queries/budgets';
+export {
+  useShoppingListsQuery,
+  useCreateShoppingListMutation,
+  useUpdateShoppingListMutation,
+  usePurchaseShoppingListMutation,
+  type ShoppingListStatus,
+} from './queries/shopping-lists';
+export {
+  useWishlistQuery,
+  useCreateWishlistItemMutation,
+  useUpdateWishlistItemMutation,
+  useDeleteWishlistItemMutation,
+  usePurchaseWishlistItemMutation,
+} from './queries/wishlist';

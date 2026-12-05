@@ -1,9 +1,10 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Account } from '../../generated/prisma/client';
+import { Account, AccountKind } from '../../generated/prisma/client';
 import { assertTenant } from '../shared/assert-tenant';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateAccountDto } from './dto/create-account.dto';
@@ -19,6 +20,13 @@ export class AccountsService {
     dto: CreateAccountDto,
   ): Promise<Account> {
     assertTenant(tenantId);
+    const kind = dto.kind ?? AccountKind.DEBIT;
+    this.assertCardFields(
+      kind,
+      dto.creditLimit,
+      dto.statementCutoffDay,
+      dto.paymentDueDay,
+    );
     return this.prisma.account.create({
       data: {
         userId,
@@ -26,8 +34,37 @@ export class AccountsService {
         name: dto.name,
         currency: dto.currency,
         balance: dto.balance ?? 0,
+        kind,
+        creditLimit: kind === AccountKind.CREDIT ? dto.creditLimit : null,
+        statementCutoffDay:
+          kind === AccountKind.CREDIT ? (dto.statementCutoffDay ?? null) : null,
+        paymentDueDay:
+          kind === AccountKind.CREDIT ? (dto.paymentDueDay ?? null) : null,
       },
     });
+  }
+
+  private assertCardFields(
+    kind: AccountKind,
+    creditLimit: number | undefined | null,
+    statementCutoffDay: number | undefined | null,
+    paymentDueDay: number | undefined | null,
+  ): void {
+    const hasCardFields =
+      creditLimit !== undefined ||
+      statementCutoffDay !== undefined ||
+      paymentDueDay !== undefined;
+    if (kind === AccountKind.DEBIT) {
+      if (hasCardFields)
+        throw new BadRequestException(
+          'creditLimit, statementCutoffDay and paymentDueDay are only valid for CREDIT accounts',
+        );
+      return;
+    }
+    if (!creditLimit)
+      throw new BadRequestException(
+        'creditLimit is required for CREDIT accounts',
+      );
   }
 
   async findAll(userId: string, tenantId: string | null): Promise<Account[]> {
@@ -59,9 +96,50 @@ export class AccountsService {
     dto: UpdateAccountDto,
   ): Promise<Account> {
     assertTenant(tenantId);
+    const existing = await this.findOne(userId, tenantId, id);
+    const kind = dto.kind ?? existing.kind;
+    const creditLimit =
+      dto.creditLimit !== undefined ? dto.creditLimit : existing.creditLimit;
+    const statementCutoffDay =
+      dto.statementCutoffDay !== undefined
+        ? dto.statementCutoffDay
+        : existing.statementCutoffDay;
+    const paymentDueDay =
+      dto.paymentDueDay !== undefined
+        ? dto.paymentDueDay
+        : existing.paymentDueDay;
+    const touchesCardFields =
+      dto.kind !== undefined ||
+      dto.creditLimit !== undefined ||
+      dto.statementCutoffDay !== undefined ||
+      dto.paymentDueDay !== undefined;
+    if (touchesCardFields)
+      this.assertCardFields(
+        kind,
+        creditLimit,
+        statementCutoffDay,
+        paymentDueDay,
+      );
+
     const updated = await this.prisma.account.updateMany({
       where: { id, userId, tenantId },
-      data: dto,
+      data: {
+        ...(dto.name !== undefined && { name: dto.name }),
+        ...(dto.currency !== undefined && { currency: dto.currency }),
+        ...(dto.kind !== undefined && { kind: dto.kind }),
+        ...(dto.creditLimit !== undefined && { creditLimit: dto.creditLimit }),
+        ...(dto.statementCutoffDay !== undefined && {
+          statementCutoffDay: dto.statementCutoffDay,
+        }),
+        ...(dto.paymentDueDay !== undefined && {
+          paymentDueDay: dto.paymentDueDay,
+        }),
+        ...(kind === AccountKind.DEBIT && {
+          creditLimit: null,
+          statementCutoffDay: null,
+          paymentDueDay: null,
+        }),
+      },
     });
     if (updated.count === 0)
       throw new NotFoundException(`Account with id ${id} not found`);
